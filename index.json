@@ -1,11 +1,27 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-19T19:13:06.1637197+00:00",
+  "generated": "2026-12-19T19:23:21.3996723+00:00",
   "origin": "index",
   "owner": "Lirin111",
   "app": {
     "repo": "Lirin111/LirinsWorkshop",
-    "releases": []
+    "releases": [
+      {
+        "tag": "v0.9.0",
+        "name": "Lirin's Workshop 0.9.0",
+        "date": "2026-12-19T19:22:36+00:00",
+        "prerelease": true,
+        "notes": "Test version for checking the setup and the self-update on a clean Windows.\r\n\r\nDownload: https://github.com/Lirin111/LirinsWorkshop/releases/download/v0.9.0/LirinsWorkshopSetup.exe\r\n\r\nsha256 of LirinsWorkshopSetup.exe: eb0c533f74cc0b3146d99be8ef8034a2935e45f4144e9c75453c59022b7ff132\r\n\r\nTo check it in PowerShell: Get-FileHash LirinsWorkshopSetup.exe\r\n",
+        "assets": [
+          {
+            "name": "LirinsWorkshopSetup.exe",
+            "size": 37031561,
+            "url": "https://github.com/Lirin111/LirinsWorkshop/releases/download/v0.9.0/LirinsWorkshopSetup.exe",
+            "sha256": "eb0c533f74cc0b3146d99be8ef8034a2935e45f4144e9c75453c59022b7ff132"
+          }
+        ]
+      }
+    ]
   },
   "mods": [
     {
