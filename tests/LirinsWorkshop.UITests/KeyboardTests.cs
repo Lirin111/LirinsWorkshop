@@ -15,14 +15,24 @@ public class KeyboardTests
 
     private static AppSession Start()
     {
-        Environment.SetEnvironmentVariable("LW_TEST_INTERACTIVE", "1");
-        var s = new AppSession();
+        var s = new AppSession(interactive: true);
         s.Main.Focus();
         Thread.Sleep(500);
         return s;
     }
 
-    private static string Focused(AppSession s) => s.Automation.FocusedElement()?.AutomationId ?? "";
+    /// <summary>The control that has focus. When the list has focus, UI Automation reports the focused row; that counts as the list.</summary>
+    private static string Focused(AppSession s)
+    {
+        var e = s.Automation.FocusedElement();
+        for (int i = 0; e is not null && i < 4; i++)
+        {
+            var id = e.AutomationId ?? "";
+            if (id.Length > 0 && !id.StartsWith("ListViewItem") && !id.StartsWith("ListViewSubItem")) return id;
+            e = e.Parent;
+        }
+        return "";
+    }
 
     private static void Press(VirtualKeyShort k) { Keyboard.Type(k); Thread.Sleep(250); }
 

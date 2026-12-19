@@ -33,14 +33,17 @@ public sealed class AppSession : IDisposable
         }
     }
 
-    public AppSession(string language = "en", Action<SampleData.Paths>? prepare = null)
+    public AppSession(string language = "en", Action<SampleData.Paths>? prepare = null, bool interactive = false)
     {
         DataDir = Path.Combine(Path.GetTempPath(), "lw-ui", Guid.NewGuid().ToString("N")[..10]);
         Sample = SampleData.Create(DataDir);
         Directory.CreateDirectory(Path.Combine(DataDir, "LirinsWorkshop"));
         File.WriteAllText(Path.Combine(DataDir, "LirinsWorkshop", "settings.json"), $$"""{ "language": "{{language}}" }""");
         prepare?.Invoke(Sample);
-        Process = Process.Start(new ProcessStartInfo(ExePath, $"--test-mode \"{DataDir}\"") { UseShellExecute = false })!;
+        var psi = new ProcessStartInfo(ExePath, $"--test-mode \"{DataDir}\"") { UseShellExecute = false };
+        // Interactive test windows may take focus; only the keyboard tests on the build machine ask for that.
+        psi.Environment["LW_TEST_INTERACTIVE"] = interactive ? "1" : "0";
+        Process = Process.Start(psi)!;
         Main = WaitFor(() => FindWindow("MainForm"), TimeSpan.FromSeconds(30)) ?? throw new TimeoutException("Main window did not appear");
         WaitForStatusNot("Checking");
     }
