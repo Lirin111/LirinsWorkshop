@@ -388,7 +388,8 @@
         "fr": "The Longest Journey Access se lance depuis son propre raccourci, The Longest Journey Access, dans le menu Démarrer ou sur le Bureau, et non depuis Steam ou GOG.",
         "zh-Hant": "請從開始功能表或桌面上的「The Longest Journey Access」捷徑啟動，而不是從 Steam 或 GOG 啟動。"
       },
-      "readme": "README.html"
+      "readme": "README.html",
+      "playable": false
     },
     {
       "schemaVersion": 1,

@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LirinsWorkshop.Core/LirinsWorkshop.Core.csproj" />
+    <Project Path="src/LirinsWorkshop/LirinsWorkshop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LirinsWorkshop.Core.Tests/LirinsWorkshop.Core.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/IndexBuilder/IndexBuilder.csproj" />
+  </Folder>
+</Solution>

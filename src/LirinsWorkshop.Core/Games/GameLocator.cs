@@ -64,7 +64,9 @@ public sealed class GameLocator
         var result = new List<GameCandidate>();
         void Add(GameCandidate c)
         {
-            if (result.Any(r => string.Equals(Normalize(r.Path), Normalize(c.Path), StringComparison.OrdinalIgnoreCase))) return;
+            // Store paths come with forward slashes (Steam) or trailing separators; use one clean form everywhere.
+            c = c with { Path = Normalize(c.Path) };
+            if (result.Any(r => string.Equals(r.Path, c.Path, StringComparison.OrdinalIgnoreCase))) return;
             result.Add(c);
         }
 

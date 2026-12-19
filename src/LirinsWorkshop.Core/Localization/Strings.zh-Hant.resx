@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AccCancelNotPossible" xml:space="preserve"><value>正在複製檔案，此步驟無法取消。</value></data>
+  <data name="AccProgress" xml:space="preserve"><value>進度</value></data>
+  <data name="AppName" xml:space="preserve"><value>Lirin's Workshop</value></data>
+  <data name="AppTitle" xml:space="preserve"><value>Lirin's Workshop {0}</value></data>
+  <data name="AskContinueUpdateAll" xml:space="preserve"><value>要繼續其他更新嗎？</value></data>
+  <data name="AskGameRunning" xml:space="preserve"><value>{0} 正在執行。請關閉遊戲，然後選擇「再試一次」。</value></data>
+  <data name="AskReplaceLoader" xml:space="preserve"><value>{2} 已經有 MelonLoader {0}，且有 {3} 個其他模組檔案在使用它。這個模組需要 MelonLoader {1}。要取代它嗎？其他模組可能會無法運作。舊的 MelonLoader 會先備份，解除安裝此模組時會還原。</value></data>
+  <data name="AskRuntimeMissing" xml:space="preserve"><value>這個遊戲的 MelonLoader 需要 Microsoft 的 .NET 6.0 Desktop Runtime，但目前尚未安裝。MelonLoader 可能會在第一次啟動時嘗試安裝。你也可以現在開啟 Microsoft 的下載頁面。</value></data>
+  <data name="AskSelfUpdateFailedTwice" xml:space="preserve"><value>更新至 Lirin's Workshop {0} 已失敗兩次。要開啟下載頁面自行安裝嗎？</value></data>
+  <data name="AskUninstall" xml:space="preserve"><value>要從 {1} 解除安裝 {0} 嗎？</value></data>
+  <data name="AskWhichCopy" xml:space="preserve"><value>在多個位置找到 {0}。要將模組安裝到哪一個？此選擇會被記住。</value></data>
+  <data name="BtnCancel" xml:space="preserve"><value>取消</value></data>
+  <data name="BtnCheckUpdates" xml:space="preserve"><value>檢查更新(&amp;C)</value></data>
+  <data name="BtnChooseFolder" xml:space="preserve"><value>選擇遊戲資料夾(&amp;F)</value></data>
+  <data name="BtnClose" xml:space="preserve"><value>關閉(&amp;C)</value></data>
+  <data name="BtnContinue" xml:space="preserve"><value>繼續(&amp;O)</value></data>
+  <data name="BtnDownload" xml:space="preserve"><value>下載(&amp;W)</value></data>
+  <data name="BtnHelp" xml:space="preserve"><value>說明(&amp;H)</value></data>
+  <data name="BtnInstall" xml:space="preserve"><value>安裝 {0}(&amp;I)</value></data>
+  <data name="BtnLater" xml:space="preserve"><value>稍後(&amp;L)</value></data>
+  <data name="BtnModPage" xml:space="preserve"><value>在 GitHub 開啟模組頁面(&amp;B)</value></data>
+  <data name="BtnNo" xml:space="preserve"><value>否(&amp;N)</value></data>
+  <data name="BtnOK" xml:space="preserve"><value>確定</value></data>
+  <data name="BtnOpenDownloadPage" xml:space="preserve"><value>開啟下載頁面(&amp;D)</value></data>
+  <data name="BtnOpenLogFolder" xml:space="preserve"><value>開啟記錄資料夾(&amp;O)</value></data>
+  <data name="BtnOpenManual" xml:space="preserve"><value>開啟說明書(&amp;A)</value></data>
+  <data name="BtnPlay" xml:space="preserve"><value>開始遊戲(&amp;P)</value></data>
+  <data name="BtnReinstall" xml:space="preserve"><value>重新安裝 {0}(&amp;R)</value></data>
+  <data name="BtnRemoveFolder" xml:space="preserve"><value>移除(&amp;R)</value></data>
+  <data name="BtnSettings" xml:space="preserve"><value>設定(&amp;G)</value></data>
+  <data name="BtnSkipVersion" xml:space="preserve"><value>略過此版本(&amp;S)</value></data>
+  <data name="BtnStorePage" xml:space="preserve"><value>開啟遊戲的商店頁面(&amp;O)</value></data>
+  <data name="BtnTryAgain" xml:space="preserve"><value>再試一次(&amp;T)</value></data>
+  <data name="BtnUninstall" xml:space="preserve"><value>解除安裝(&amp;N)</value></data>
+  <data name="BtnUpdateAll_few" xml:space="preserve"><value>全部更新，{0} 個模組(&amp;L)</value></data>
+  <data name="BtnUpdateAll_many" xml:space="preserve"><value>全部更新，{0} 個模組(&amp;L)</value></data>
+  <data name="BtnUpdateAll_one" xml:space="preserve"><value>全部更新，{0} 個模組(&amp;L)</value></data>
+  <data name="BtnUpdateAll_other" xml:space="preserve"><value>全部更新，{0} 個模組(&amp;L)</value></data>
+  <data name="BtnUpdateNow" xml:space="preserve"><value>立即更新(&amp;U)</value></data>
+  <data name="BtnUpdateTo" xml:space="preserve"><value>將 {0} 更新至 {1}(&amp;U)</value></data>
+  <data name="BtnYes" xml:space="preserve"><value>是(&amp;Y)</value></data>
+  <data name="ChkCheckAtStart" xml:space="preserve"><value>Lirin's Workshop 啟動時檢查更新(&amp;C)</value></data>
+  <data name="ChkDeleteDownloads" xml:space="preserve"><value>安裝後刪除下載的檔案(&amp;D)</value></data>
+  <data name="ChkSpeakStatus" xml:space="preserve"><value>朗讀狀態訊息(&amp;S)</value></data>
+  <data name="ChkTestVersions" xml:space="preserve"><value>包含模組的測試版本(&amp;T)</value></data>
+  <data name="ChooseFolderDescription" xml:space="preserve"><value>選擇 {0} 的安裝資料夾</value></data>
+  <data name="ColGame" xml:space="preserve"><value>遊戲</value></data>
+  <data name="ColInstalledVersion" xml:space="preserve"><value>已安裝版本</value></data>
+  <data name="ColMod" xml:space="preserve"><value>模組</value></data>
+  <data name="ColNewestVersion" xml:space="preserve"><value>最新版本</value></data>
+  <data name="ColStatus" xml:space="preserve"><value>狀態</value></data>
+  <data name="DetAlsoFound" xml:space="preserve"><value>也找到：{0}</value></data>
+  <data name="DetChanges" xml:space="preserve"><value>最新版本的變更：</value></data>
+  <data name="DetGame" xml:space="preserve"><value>遊戲：{0}</value></data>
+  <data name="DetGameFolder" xml:space="preserve"><value>遊戲資料夾：{0}</value></data>
+  <data name="DetGameFolderNotFound" xml:space="preserve"><value>遊戲資料夾：找不到。如果遊戲已安裝，請使用「選擇遊戲資料夾」。</value></data>
+  <data name="DetGameVersionUnsupported" xml:space="preserve"><value>這個模組只適用於特定版本的遊戲，而已安裝的遊戲是不同版本。</value></data>
+  <data name="DetInactive" xml:space="preserve"><value>遊戲已更新，模組已失效。請重新安裝模組。</value></data>
+  <data name="DetInstalledVersion" xml:space="preserve"><value>已安裝版本：{0}</value></data>
+  <data name="DetLoader" xml:space="preserve"><value>需要 {0} {1}，會自動安裝。</value></data>
+  <data name="DetLoaderIncluded" xml:space="preserve"><value>已內含 {0} {1}。</value></data>
+  <data name="DetManual" xml:space="preserve"><value>Lirin's Workshop 不知道如何安裝這個模組。請使用「下載」，並依照模組頁面上的說明操作。</value></data>
+  <data name="DetNeedsAppUpdate" xml:space="preserve"><value>這個模組需要較新版本的 Lirin's Workshop。請使用「檢查更新」。</value></data>
+  <data name="DetNewestVersion" xml:space="preserve"><value>最新版本：{0}，發布於 {1}</value></data>
+  <data name="DetNoRelease" xml:space="preserve"><value>尚未發布任何版本。</value></data>
+  <data name="DetNotInstalled" xml:space="preserve"><value>已安裝版本：未安裝</value></data>
+  <data name="DetNotes" xml:space="preserve"><value>注意事項：{0}</value></data>
+  <data name="DetOwnSetupWindow" xml:space="preserve"><value>安裝時會開啟模組自己的安裝視窗。</value></data>
+  <data name="DetSize" xml:space="preserve"><value>下載大小：{0}</value></data>
+  <data name="DetStatus" xml:space="preserve"><value>狀態：{0}</value></data>
+  <data name="DetStore" xml:space="preserve"><value>商店：{0}</value></data>
+  <data name="ErrAdminRefused" xml:space="preserve"><value>Windows 要求系統管理員權限但未獲同意，因此沒有執行任何動作。</value></data>
+  <data name="ErrAppUpdateCorrupt" xml:space="preserve"><value>下載的更新已損毀並已刪除，Lirin's Workshop 維持原狀。請稍後再試。</value></data>
+  <data name="ErrAppUpdateDownload" xml:space="preserve"><value>無法下載更新，Lirin's Workshop 維持原狀。請稍後再試。</value></data>
+  <data name="ErrAppUpdateStart" xml:space="preserve"><value>無法啟動更新，Lirin's Workshop 維持原狀。</value></data>
+  <data name="ErrBusy" xml:space="preserve"><value>另一項安裝正在進行。請等它完成。</value></data>
+  <data name="ErrCannotStartGame" xml:space="preserve"><value>無法啟動 {0}。請照常從商店啟動。</value></data>
+  <data name="ErrCannotUninstallManual" xml:space="preserve"><value>{0} 是手動安裝的，Lirin's Workshop 無法確定哪些檔案屬於它。請依照說明書移除，或先在這裡安裝後再解除安裝。</value></data>
+  <data name="ErrCopyFailed" xml:space="preserve"><value>無法複製 {0} 的檔案，因此已全部復原。請關閉遊戲及可能使用其檔案的其他程式後再試一次。</value></data>
+  <data name="ErrDiskFull" xml:space="preserve"><value>磁碟已滿。請釋放一些空間後再試一次，沒有任何變更。</value></data>
+  <data name="ErrDiskFullApp" xml:space="preserve"><value>沒有足夠的空間下載。請在系統磁碟釋放空間後再試一次。</value></data>
+  <data name="ErrDiskFullGame" xml:space="preserve"><value>磁碟 {0} 的可用空間不足。請釋放空間後再試一次。</value></data>
+  <data name="ErrDownloadCorrupt" xml:space="preserve"><value>{0} 的下載檔案已損毀並已刪除，沒有任何變更。請稍後再試。</value></data>
+  <data name="ErrDownloadNetwork" xml:space="preserve"><value>無法下載 {0}。請檢查網路連線後再試一次，沒有任何變更。</value></data>
+  <data name="ErrDownloadNotAllowed" xml:space="preserve"><value>下載位址不在允許的位置之中，因此未使用，沒有任何變更。</value></data>
+  <data name="ErrEmptyPackage" xml:space="preserve"><value>{0} 的套件中沒有可安裝的檔案，沒有任何變更。</value></data>
+  <data name="ErrFolderNotGame" xml:space="preserve"><value>這個資料夾不包含 {0}：缺少檔案 {1}。請選擇含有 {1} 的資料夾。</value></data>
+  <data name="ErrGameNotFound" xml:space="preserve"><value>找不到 {0}。如果已安裝，請使用「選擇遊戲資料夾」。</value></data>
+  <data name="ErrGameUpdating" xml:space="preserve"><value>Steam 正在下載或更新 {0}。請等 Steam 完成後再試一次。</value></data>
+  <data name="ErrGameVersionUnsupported" xml:space="preserve"><value>{0} 不支援已安裝的 {1} 版本，沒有任何變更。必須先針對此遊戲版本更新模組。</value></data>
+  <data name="ErrInstallGeneric" xml:space="preserve"><value>{0} 發生問題，所有變更都已復原。詳細資料記錄在記錄檔中，可從「設定」開啟。</value></data>
+  <data name="ErrLoaderArch" xml:space="preserve"><value>Lirin's Workshop 無法判斷 {0} 是 32 位元還是 64 位元，因此未安裝 MelonLoader，沒有任何變更。</value></data>
+  <data name="ErrLoaderMissing" xml:space="preserve"><value>線上清單中還沒有 MelonLoader {0}。請稍後再試。</value></data>
+  <data name="ErrNoRelease" xml:space="preserve"><value>{0} 沒有可安裝的已發布版本。</value></data>
+  <data name="ErrNoWriteAccess" xml:space="preserve"><value>Lirin's Workshop 無法寫入 {0} 的資料夾，且未取得系統管理員權限，沒有任何變更。</value></data>
+  <data name="ErrOpenLink" xml:space="preserve"><value>無法開啟頁面或資料夾。</value></data>
+  <data name="ErrPackageLayout" xml:space="preserve"><value>{0} 的套件結構與 Lirin's Workshop 預期的不同，因此未安裝，沒有任何變更。請到 GitHub 回報此問題。</value></data>
+  <data name="ErrSetupFailed" xml:space="preserve"><value>{0} 的安裝程式回報問題（代碼 {1}）。請確認遊戲已關閉且安裝正確，然後再試一次。</value></data>
+  <data name="ErrSetupNoResult" xml:space="preserve"><value>{0} 的安裝程式已結束，但在遊戲資料夾中找不到模組。請再試一次，或從模組頁面手動安裝。</value></data>
+  <data name="ErrSetupNotCompleted" xml:space="preserve"><value>{0} 的安裝視窗已關閉，但模組未安裝。如果是你取消的，那沒關係；否則請再試一次。</value></data>
+  <data name="ErrSetupTimeout" xml:space="preserve"><value>{0} 的安裝程式未在時限內完成。請確認它是否在等待某些操作，然後再試一次。</value></data>
+  <data name="ErrUninstallFailed" xml:space="preserve"><value>無法從 {1} 解除安裝 {0}，遊戲維持原狀。詳細資料記錄在記錄檔中。</value></data>
+  <data name="ErrUninstallNotCompleted" xml:space="preserve"><value>{0} 的解除安裝程式已關閉，但模組仍然安裝著。</value></data>
+  <data name="ErrUninstallerMissing" xml:space="preserve"><value>找不到 {0} 的解除安裝程式。請依照說明書的方式移除模組。</value></data>
+  <data name="ErrUnsafePackage" xml:space="preserve"><value>{0} 的套件含有不安全的路徑，因此未安裝，沒有任何變更。請到 GitHub 回報此問題。</value></data>
+  <data name="ErrVerifyFailed" xml:space="preserve"><value>{0} 安裝後的檔案不正確，因此已復原安裝。請再試一次。</value></data>
+  <data name="FilterAll" xml:space="preserve"><value>所有模組</value></data>
+  <data name="FilterGamesNotInstalled" xml:space="preserve"><value>未安裝的遊戲</value></data>
+  <data name="FilterInstalledGames" xml:space="preserve"><value>已安裝的遊戲</value></data>
+  <data name="FilterInstalledMods" xml:space="preserve"><value>已安裝的模組</value></data>
+  <data name="FilterNew" xml:space="preserve"><value>新模組</value></data>
+  <data name="FilterUpdates" xml:space="preserve"><value>有可用的更新</value></data>
+  <data name="HelpText" xml:space="preserve"><value>Lirin's Workshop {0}
+
+Lirin's Workshop 會列出 Lirin111 在 GitHub 上發布的無障礙模組、找出你的遊戲，並安裝、更新與移除模組。本程式與遊戲開發商沒有任何關係。
+
+視窗
+顯示：選擇清單中要顯示哪些模組。
+搜尋：輸入時即時篩選清單。
+模組：清單。每一列包含模組、狀態、已安裝版本、最新版本與遊戲。
+詳細資料：所選模組的所有資訊，可用方向鍵逐行閱讀。
+下方是所選模組的按鈕，接著是「全部更新」、「檢查更新」、「設定」與「說明」。
+狀態：最後一則訊息。可以用 Tab 鍵移到這裡再讀一次。
+
+按鍵
+Tab 與 Shift+Tab：在各控制項之間移動。
+上、下方向鍵、Home、End、Page Up、Page Down，或輸入名稱的開頭字母：在清單中移動。
+在清單中按 Enter：安裝或更新所選模組。
+在清單中按 Delete：解除安裝所選模組，會先詢問。
+應用程式鍵或 Shift+F10：開啟所選模組的所有動作選單。
+F5：重新檢查遊戲、模組與更新。
+Ctrl+F：移到搜尋欄。
+Ctrl+U：更新所有有可用更新的模組。
+Ctrl+L：移到清單。
+Ctrl+逗號：設定。
+F1：本說明。
+Esc：清除搜尋，或關閉對話方塊。
+Alt+F4：關閉 Lirin's Workshop。
+每個按鈕和標籤也都有自己的 Alt 快速鍵字母。
+
+安裝模組
+選取模組後按 Enter，或使用「安裝」按鈕。Lirin's Workshop 會下載模組、檢查下載的檔案、備份每個會被取代的遊戲檔案、在模組需要時安裝 MelonLoader 等模組載入器，並檢查結果。只要有任何步驟失敗，所有變更都會復原。
+有些模組有自己的安裝程式，大多會在背景安靜執行；少數會開啟自己的視窗：完成後請回到 Lirin's Workshop。
+解除安裝會讓遊戲資料夾恢復原狀。你在安裝後修改過的檔案會被保留。
+模組有更新時，狀態會顯示「有可用的更新」。「全部更新」會逐一安裝所有更新。
+
+常見問題
+找不到遊戲：使用「選擇遊戲資料夾」並選擇遊戲所在的資料夾。
+「遊戲正在更新」：Steam 正在下載遊戲。請等它完成後按 F5。
+「遊戲更新後已失效」：遊戲更新後停用了模組。請重新安裝模組。
+「不支援此遊戲版本」：模組只適用於特定版本的遊戲。請等待模組更新。
+Windows 要求權限：遊戲資料夾受到保護，或模組的安裝程式需要系統管理員權限。Lirin's Workshop 本身絕不會以系統管理員身分執行。
+遊戲中沒有語音：請在啟動遊戲前先啟動螢幕閱讀器。
+使用 MelonLoader 的遊戲第一次啟動會比較久且沒有聲音，這是正常的。
+沒有網路：會顯示上次檢查的清單，安裝會等到你連上網路後再進行。
+
+說明與聯絡
+請到 https://github.com/Lirin111/LirinsWorkshop/issues 回報問題與建議。
+記錄檔位於記錄資料夾，可從「設定」開啟；回報時請附上最新的記錄檔。</value></data>
+  <data name="InfoSetupWillOpen" xml:space="preserve"><value>現在會開啟這個模組的安裝程式。完成安裝後請回到這裡。</value></data>
+  <data name="InfoUninstallerWillOpen" xml:space="preserve"><value>現在會開啟這個模組的解除安裝程式。完成後請回到這裡。</value></data>
+  <data name="InfoVerifyGameFiles" xml:space="preserve"><value>若要從 {0} 移除模組，請使用 Steam：在收藏庫中開啟遊戲的內容，前往「已安裝檔案」，選擇「驗證遊戲檔案完整性」。</value></data>
+  <data name="LangWindows" xml:space="preserve"><value>與 Windows 相同</value></data>
+  <data name="LblChanges" xml:space="preserve"><value>變更內容(&amp;C)：</value></data>
+  <data name="LblChosenFolders" xml:space="preserve"><value>你選擇的遊戲資料夾(&amp;G)：</value></data>
+  <data name="LblCurrentStep" xml:space="preserve"><value>目前步驟(&amp;C)：</value></data>
+  <data name="LblDetails" xml:space="preserve"><value>詳細資料(&amp;D)：</value></data>
+  <data name="LblHelpText" xml:space="preserve"><value>說明(&amp;H)：</value></data>
+  <data name="LblLanguage" xml:space="preserve"><value>語言(&amp;L)：</value></data>
+  <data name="LblMods" xml:space="preserve"><value>模組(&amp;M)：</value></data>
+  <data name="LblResult" xml:space="preserve"><value>結果(&amp;R)：</value></data>
+  <data name="LblSearch" xml:space="preserve"><value>搜尋(&amp;E)：</value></data>
+  <data name="LblShow" xml:space="preserve"><value>顯示(&amp;S)：</value></data>
+  <data name="LblStatus" xml:space="preserve"><value>狀態(&amp;T)：</value></data>
+  <data name="ListEmpty" xml:space="preserve"><value>沒有符合此篩選條件的模組</value></data>
+  <data name="ListSeparator" xml:space="preserve"><value>，</value></data>
+  <data name="MsgAppUpdateAvailable" xml:space="preserve"><value>Lirin's Workshop {0} 已推出。你目前的版本是 {1}。</value></data>
+  <data name="MsgAppUpdateStarting" xml:space="preserve"><value>正在安裝更新，Lirin's Workshop 會自行重新啟動。</value></data>
+  <data name="MsgFolderChosen" xml:space="preserve"><value>{0} 的遊戲資料夾已設為 {1}。</value></data>
+  <data name="MsgGameNotInstalled" xml:space="preserve"><value>{0} 未安裝，因此無法安裝模組。如果遊戲在其他位置，請使用「選擇遊戲資料夾」。</value></data>
+  <data name="MsgManualOnly" xml:space="preserve"><value>{0} 需要手動安裝。請使用「下載」並依照說明操作。</value></data>
+  <data name="MsgNeedsAppUpdate" xml:space="preserve"><value>{0} 需要較新版本的 Lirin's Workshop。請使用「檢查更新」。</value></data>
+  <data name="MsgNoUpdates" xml:space="preserve"><value>沒有模組更新。</value></data>
+  <data name="MsgNotInstalled" xml:space="preserve"><value>{0} 未安裝。</value></data>
+  <data name="MsgRecoveredInstall" xml:space="preserve"><value>上次中斷的安裝已復原。</value></data>
+  <data name="MsgSelfUpdateFailed" xml:space="preserve"><value>更新至 {0} 未完成。Lirin's Workshop {1} 仍已安裝且可正常使用。你可以稍後再試。</value></data>
+  <data name="MsgSettingsSaved" xml:space="preserve"><value>設定已儲存。</value></data>
+  <data name="MsgStartingGame" xml:space="preserve"><value>正在啟動 {0}。</value></data>
+  <data name="MsgUpdateLater" xml:space="preserve"><value>之後可以用「檢查更新」安裝 Lirin's Workshop {0}。</value></data>
+  <data name="MsgUpdateSkipped" xml:space="preserve"><value>不會再主動提示 {0} 版本，但「檢查更新」仍會顯示它。</value></data>
+  <data name="MsgUpdatedTo" xml:space="preserve"><value>已更新至 {0}。</value></data>
+  <data name="NoChosenFolders" xml:space="preserve"><value>尚未選擇任何遊戲資料夾</value></data>
+  <data name="NoteKeptChangedFiles_few" xml:space="preserve"><value>有 {0} 個檔案在安裝後被修改，已保留。</value></data>
+  <data name="NoteKeptChangedFiles_many" xml:space="preserve"><value>有 {0} 個檔案在安裝後被修改，已保留。</value></data>
+  <data name="NoteKeptChangedFiles_one" xml:space="preserve"><value>有 {0} 個檔案在安裝後被修改，已保留。</value></data>
+  <data name="NoteKeptChangedFiles_other" xml:space="preserve"><value>有 {0} 個檔案在安裝後被修改，已保留。</value></data>
+  <data name="NoteMelonLoaderFirstStart" xml:space="preserve"><value>第一次啟動可能會安靜地持續幾分鐘，這是正常的。</value></data>
+  <data name="ResultCancelled" xml:space="preserve"><value>已取消安裝 {0}，沒有任何變更。</value></data>
+  <data name="ResultInstalled" xml:space="preserve"><value>{0} {1} 已安裝。請照常啟動遊戲。</value></data>
+  <data name="ResultUninstallCancelled" xml:space="preserve"><value>已取消解除安裝 {0}，沒有任何變更。</value></data>
+  <data name="ResultUninstalled" xml:space="preserve"><value>已從 {1} 解除安裝 {0}。</value></data>
+  <data name="ResultUpdated" xml:space="preserve"><value>{0} 已更新至 {1}。請照常啟動遊戲。</value></data>
+  <data name="SearchResults_few" xml:space="preserve"><value>找到 {0} 個模組</value></data>
+  <data name="SearchResults_many" xml:space="preserve"><value>找到 {0} 個模組</value></data>
+  <data name="SearchResults_one" xml:space="preserve"><value>找到 {0} 個模組</value></data>
+  <data name="SearchResults_other" xml:space="preserve"><value>找到 {0} 個模組</value></data>
+  <data name="SizeKB" xml:space="preserve"><value>{0} KB</value></data>
+  <data name="SizeMB" xml:space="preserve"><value>{0} MB</value></data>
+  <data name="SpokenPercent" xml:space="preserve"><value>百分之 {0}</value></data>
+  <data name="StatusChecking" xml:space="preserve"><value>正在檢查遊戲、模組與更新...</value></data>
+  <data name="StatusCheckingItem" xml:space="preserve"><value>檢查中...</value></data>
+  <data name="StatusGameNotFound" xml:space="preserve"><value>找不到遊戲</value></data>
+  <data name="StatusGameUpdating" xml:space="preserve"><value>遊戲正在更新</value></data>
+  <data name="StatusGameVersionUnsupported" xml:space="preserve"><value>不支援此遊戲版本</value></data>
+  <data name="StatusInactive" xml:space="preserve"><value>遊戲更新後已失效，需要重新安裝</value></data>
+  <data name="StatusInstalled" xml:space="preserve"><value>已安裝</value></data>
+  <data name="StatusInstalledVersionUnknown" xml:space="preserve"><value>已安裝，版本不明</value></data>
+  <data name="StatusManualInstallation" xml:space="preserve"><value>需手動安裝</value></data>
+  <data name="StatusNeedsAppUpdate" xml:space="preserve"><value>需要較新版本的 Lirin's Workshop</value></data>
+  <data name="StatusNewPrefix" xml:space="preserve"><value>新，{0}</value></data>
+  <data name="StatusNotInstalledGameFound" xml:space="preserve"><value>未安裝，已找到遊戲</value></data>
+  <data name="StatusOtherTool" xml:space="preserve"><value>請用 r2modman 安裝</value></data>
+  <data name="StatusReady" xml:space="preserve"><value>已檢查遊戲與模組。</value></data>
+  <data name="StatusUpdateAvailable" xml:space="preserve"><value>有可用的更新</value></data>
+  <data name="StepCancelling" xml:space="preserve"><value>正在取消，並復原變更。</value></data>
+  <data name="StepCheckGameClosed" xml:space="preserve"><value>正在確認遊戲已關閉。</value></data>
+  <data name="StepCheckingDownload" xml:space="preserve"><value>正在檢查下載的檔案。</value></data>
+  <data name="StepCopying" xml:space="preserve"><value>正在將檔案複製到遊戲資料夾。</value></data>
+  <data name="StepDownloading" xml:space="preserve"><value>正在下載 {0}，{1}。</value></data>
+  <data name="StepDownloadingApp" xml:space="preserve"><value>正在下載 Lirin's Workshop {0}。</value></data>
+  <data name="StepDownloadingLoader" xml:space="preserve"><value>正在下載 MelonLoader {0}（{1}）。</value></data>
+  <data name="StepDownloadingPackage" xml:space="preserve"><value>正在下載 {0} {1}，第 {2} 個套件，共 {3} 個。</value></data>
+  <data name="StepPreparing" xml:space="preserve"><value>正在準備檔案。</value></data>
+  <data name="StepRemoving" xml:space="preserve"><value>正在移除模組檔案並還原遊戲檔案。</value></data>
+  <data name="StepRunningSetup" xml:space="preserve"><value>正在執行 {0} 的安裝程式。</value></data>
+  <data name="StepRunningUninstaller" xml:space="preserve"><value>正在執行 {0} 的解除安裝程式。</value></data>
+  <data name="StepUnpacking" xml:space="preserve"><value>正在解壓縮。</value></data>
+  <data name="StepVerifying" xml:space="preserve"><value>正在檢查已安裝的檔案。</value></data>
+  <data name="StepWaitingForSetup" xml:space="preserve"><value>正在等待 {0} 的安裝視窗關閉。</value></data>
+  <data name="StoreFolder" xml:space="preserve"><value>選擇的資料夾</value></data>
+  <data name="SummaryNewMods_few" xml:space="preserve"><value>{0} 個新模組：{1}</value></data>
+  <data name="SummaryNewMods_many" xml:space="preserve"><value>{0} 個新模組：{1}</value></data>
+  <data name="SummaryNewMods_one" xml:space="preserve"><value>{0} 個新模組：{1}</value></data>
+  <data name="SummaryNewMods_other" xml:space="preserve"><value>{0} 個新模組：{1}</value></data>
+  <data name="SummaryOffline" xml:space="preserve"><value>無法連線到 GitHub，因此清單是 {0} 的資料。</value></data>
+  <data name="SummarySentence" xml:space="preserve"><value>{0}。</value></data>
+  <data name="SummaryUpToDate" xml:space="preserve"><value>一切都是最新的。</value></data>
+  <data name="SummaryUpdates_few" xml:space="preserve"><value>{0} 個模組更新</value></data>
+  <data name="SummaryUpdates_many" xml:space="preserve"><value>{0} 個模組更新</value></data>
+  <data name="SummaryUpdates_one" xml:space="preserve"><value>{0} 個模組更新</value></data>
+  <data name="SummaryUpdates_other" xml:space="preserve"><value>{0} 個模組更新</value></data>
+  <data name="TitleAppUpdate" xml:space="preserve"><value>Lirin's Workshop 更新</value></data>
+  <data name="TitleChooseCopy" xml:space="preserve"><value>選擇遊戲</value></data>
+  <data name="TitleChooseFolder" xml:space="preserve"><value>選擇遊戲資料夾</value></data>
+  <data name="TitleHelp" xml:space="preserve"><value>Lirin's Workshop 說明</value></data>
+  <data name="TitleInstalling" xml:space="preserve"><value>正在安裝 {0}</value></data>
+  <data name="TitleProblem" xml:space="preserve"><value>發生問題</value></data>
+  <data name="TitleSettings" xml:space="preserve"><value>設定</value></data>
+  <data name="TitleUninstall" xml:space="preserve"><value>解除安裝</value></data>
+  <data name="TitleUninstalling" xml:space="preserve"><value>正在解除安裝 {0}</value></data>
+  <data name="TitleUpdateAll" xml:space="preserve"><value>全部更新</value></data>
+  <data name="TitleUpdating" xml:space="preserve"><value>正在更新 {0}</value></data>
+  <data name="UpdateAllDone_few" xml:space="preserve"><value>已更新 {0} 個模組。</value></data>
+  <data name="UpdateAllDone_many" xml:space="preserve"><value>已更新 {0} 個模組。</value></data>
+  <data name="UpdateAllDone_one" xml:space="preserve"><value>已更新 {0} 個模組。</value></data>
+  <data name="UpdateAllDone_other" xml:space="preserve"><value>已更新 {0} 個模組。</value></data>
+  <data name="UpdateAllFailed_few" xml:space="preserve"><value>{0} 個更新失敗：</value></data>
+  <data name="UpdateAllFailed_many" xml:space="preserve"><value>{0} 個更新失敗：</value></data>
+  <data name="UpdateAllFailed_one" xml:space="preserve"><value>{0} 個更新失敗：</value></data>
+  <data name="UpdateAllFailed_other" xml:space="preserve"><value>{0} 個更新失敗：</value></data>
+  <data name="VersionUnknown" xml:space="preserve"><value>不明</value></data>
+</root>

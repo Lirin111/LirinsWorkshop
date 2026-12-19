@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AccCancelNotPossible" xml:space="preserve"><value>Files are being copied now; this step cannot be cancelled.</value></data>
+  <data name="AccProgress" xml:space="preserve"><value>Progress</value></data>
+  <data name="AppName" xml:space="preserve"><value>Lirin's Workshop</value></data>
+  <data name="AppTitle" xml:space="preserve"><value>Lirin's Workshop {0}</value></data>
+  <data name="AskContinueUpdateAll" xml:space="preserve"><value>Continue with the other updates?</value></data>
+  <data name="AskGameRunning" xml:space="preserve"><value>{0} is running. Close the game, then choose Try again.</value></data>
+  <data name="AskReplaceLoader" xml:space="preserve"><value>{2} already has MelonLoader {0}, and {3} other mod files use it. This mod needs MelonLoader {1}. Replace it? The other mods may stop working. The old MelonLoader is backed up and comes back when you uninstall this mod.</value></data>
+  <data name="AskRuntimeMissing" xml:space="preserve"><value>MelonLoader needs the .NET 6.0 Desktop Runtime from Microsoft for this game, and it is not installed. MelonLoader may try to install it at the first start. You can also open Microsoft's download page now.</value></data>
+  <data name="AskSelfUpdateFailedTwice" xml:space="preserve"><value>The update to Lirin's Workshop {0} did not work twice. Open the download page to install it yourself?</value></data>
+  <data name="AskUninstall" xml:space="preserve"><value>Uninstall {0} from {1}?</value></data>
+  <data name="AskWhichCopy" xml:space="preserve"><value>{0} was found in more than one place. Which one should the mod be installed to? The choice is remembered.</value></data>
+  <data name="BtnCancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="BtnCheckUpdates" xml:space="preserve"><value>&amp;Check for updates</value></data>
+  <data name="BtnChooseFolder" xml:space="preserve"><value>Choose game &amp;folder</value></data>
+  <data name="BtnClose" xml:space="preserve"><value>&amp;Close</value></data>
+  <data name="BtnContinue" xml:space="preserve"><value>C&amp;ontinue</value></data>
+  <data name="BtnDownload" xml:space="preserve"><value>Do&amp;wnload</value></data>
+  <data name="BtnHelp" xml:space="preserve"><value>&amp;Help</value></data>
+  <data name="BtnInstall" xml:space="preserve"><value>&amp;Install {0}</value></data>
+  <data name="BtnLater" xml:space="preserve"><value>&amp;Later</value></data>
+  <data name="BtnModPage" xml:space="preserve"><value>Open mod page on GitHu&amp;b</value></data>
+  <data name="BtnNo" xml:space="preserve"><value>&amp;No</value></data>
+  <data name="BtnOK" xml:space="preserve"><value>OK</value></data>
+  <data name="BtnOpenDownloadPage" xml:space="preserve"><value>Open &amp;download page</value></data>
+  <data name="BtnOpenLogFolder" xml:space="preserve"><value>Open l&amp;og folder</value></data>
+  <data name="BtnOpenManual" xml:space="preserve"><value>Open m&amp;anual</value></data>
+  <data name="BtnPlay" xml:space="preserve"><value>&amp;Play</value></data>
+  <data name="BtnReinstall" xml:space="preserve"><value>&amp;Reinstall {0}</value></data>
+  <data name="BtnRemoveFolder" xml:space="preserve"><value>&amp;Remove</value></data>
+  <data name="BtnSettings" xml:space="preserve"><value>Settin&amp;gs</value></data>
+  <data name="BtnSkipVersion" xml:space="preserve"><value>&amp;Skip this version</value></data>
+  <data name="BtnStorePage" xml:space="preserve"><value>Open game's st&amp;ore page</value></data>
+  <data name="BtnTryAgain" xml:space="preserve"><value>&amp;Try again</value></data>
+  <data name="BtnUninstall" xml:space="preserve"><value>U&amp;ninstall</value></data>
+  <data name="BtnUpdateAll_few" xml:space="preserve"><value>Update a&amp;ll, {0} mods</value></data>
+  <data name="BtnUpdateAll_many" xml:space="preserve"><value>Update a&amp;ll, {0} mods</value></data>
+  <data name="BtnUpdateAll_one" xml:space="preserve"><value>Update a&amp;ll, {0} mod</value></data>
+  <data name="BtnUpdateAll_other" xml:space="preserve"><value>Update a&amp;ll, {0} mods</value></data>
+  <data name="BtnUpdateNow" xml:space="preserve"><value>&amp;Update now</value></data>
+  <data name="BtnUpdateTo" xml:space="preserve"><value>&amp;Update {0} to {1}</value></data>
+  <data name="BtnYes" xml:space="preserve"><value>&amp;Yes</value></data>
+  <data name="ChkCheckAtStart" xml:space="preserve"><value>&amp;Check for updates when Lirin's Workshop starts</value></data>
+  <data name="ChkDeleteDownloads" xml:space="preserve"><value>&amp;Delete downloaded files after installation</value></data>
+  <data name="ChkSpeakStatus" xml:space="preserve"><value>&amp;Speak status messages</value></data>
+  <data name="ChkTestVersions" xml:space="preserve"><value>Include &amp;test versions of mods</value></data>
+  <data name="ChooseFolderDescription" xml:space="preserve"><value>Choose the folder where {0} is installed</value></data>
+  <data name="ColGame" xml:space="preserve"><value>Game</value></data>
+  <data name="ColInstalledVersion" xml:space="preserve"><value>Installed version</value></data>
+  <data name="ColMod" xml:space="preserve"><value>Mod</value></data>
+  <data name="ColNewestVersion" xml:space="preserve"><value>Newest version</value></data>
+  <data name="ColStatus" xml:space="preserve"><value>Status</value></data>
+  <data name="DetAlsoFound" xml:space="preserve"><value>Also found: {0}</value></data>
+  <data name="DetChanges" xml:space="preserve"><value>Changes in the newest version:</value></data>
+  <data name="DetGame" xml:space="preserve"><value>Game: {0}</value></data>
+  <data name="DetGameFolder" xml:space="preserve"><value>Game folder: {0}</value></data>
+  <data name="DetGameFolderNotFound" xml:space="preserve"><value>Game folder: not found. If the game is installed, use Choose game folder.</value></data>
+  <data name="DetGameVersionUnsupported" xml:space="preserve"><value>This mod works only with one version of the game, and the installed game is a different version.</value></data>
+  <data name="DetInactive" xml:space="preserve"><value>The game was updated and the mod is switched off. Reinstall the mod.</value></data>
+  <data name="DetInstalledVersion" xml:space="preserve"><value>Installed version: {0}</value></data>
+  <data name="DetLoader" xml:space="preserve"><value>Needs {0} {1}, which is installed automatically.</value></data>
+  <data name="DetLoaderIncluded" xml:space="preserve"><value>Includes {0} {1}.</value></data>
+  <data name="DetManual" xml:space="preserve"><value>Lirin's Workshop does not know how to install this mod. Use Download, and follow the instructions on the mod page.</value></data>
+  <data name="DetNeedsAppUpdate" xml:space="preserve"><value>This mod needs a newer version of Lirin's Workshop. Use Check for updates.</value></data>
+  <data name="DetNewestVersion" xml:space="preserve"><value>Newest version: {0}, published {1}</value></data>
+  <data name="DetNoRelease" xml:space="preserve"><value>No published version yet.</value></data>
+  <data name="DetNotInstalled" xml:space="preserve"><value>Installed version: not installed</value></data>
+  <data name="DetNotes" xml:space="preserve"><value>Notes: {0}</value></data>
+  <data name="DetOwnSetupWindow" xml:space="preserve"><value>Installing opens the mod's own setup window.</value></data>
+  <data name="DetSize" xml:space="preserve"><value>Download size: {0}</value></data>
+  <data name="DetStatus" xml:space="preserve"><value>Status: {0}</value></data>
+  <data name="DetStore" xml:space="preserve"><value>Store: {0}</value></data>
+  <data name="ErrAdminRefused" xml:space="preserve"><value>Windows asked for administrator permission and it was not given, so nothing was done.</value></data>
+  <data name="ErrAppUpdateCorrupt" xml:space="preserve"><value>The downloaded update was damaged and has been deleted. Lirin's Workshop stays as it is. Try again later.</value></data>
+  <data name="ErrAppUpdateDownload" xml:space="preserve"><value>The update could not be downloaded. Lirin's Workshop stays as it is. Try again later.</value></data>
+  <data name="ErrAppUpdateStart" xml:space="preserve"><value>The update could not be started. Lirin's Workshop stays as it is.</value></data>
+  <data name="ErrBusy" xml:space="preserve"><value>Another installation is running. Wait until it ends.</value></data>
+  <data name="ErrCannotStartGame" xml:space="preserve"><value>{0} could not be started. Start it from its store as usual.</value></data>
+  <data name="ErrCannotUninstallManual" xml:space="preserve"><value>{0} was installed by hand, so Lirin's Workshop does not know exactly which files belong to it. Remove it as its manual describes, or install it here first and then uninstall it.</value></data>
+  <data name="ErrCopyFailed" xml:space="preserve"><value>The files of {0} could not be copied, so everything was undone. Close the game and other programs that may use its files, then try again.</value></data>
+  <data name="ErrDiskFull" xml:space="preserve"><value>The disk is full. Free some space, then try again. Nothing was changed.</value></data>
+  <data name="ErrDiskFullApp" xml:space="preserve"><value>There is not enough free space for the download. Free some space on the system drive, then try again.</value></data>
+  <data name="ErrDiskFullGame" xml:space="preserve"><value>There is not enough free space on drive {0}. Free some space there, then try again.</value></data>
+  <data name="ErrDownloadCorrupt" xml:space="preserve"><value>The download of {0} was damaged and has been deleted. Nothing was changed. Try again later.</value></data>
+  <data name="ErrDownloadNetwork" xml:space="preserve"><value>{0} could not be downloaded. Check the internet connection, then try again. Nothing was changed.</value></data>
+  <data name="ErrDownloadNotAllowed" xml:space="preserve"><value>The download address is not one of the allowed places, so it was not used. Nothing was changed.</value></data>
+  <data name="ErrEmptyPackage" xml:space="preserve"><value>The package of {0} contains no files to install. Nothing was changed.</value></data>
+  <data name="ErrFolderNotGame" xml:space="preserve"><value>This folder does not contain {0}: the file {1} is missing. Choose the folder that contains {1}.</value></data>
+  <data name="ErrGameNotFound" xml:space="preserve"><value>{0} was not found. If it is installed, use Choose game folder.</value></data>
+  <data name="ErrGameUpdating" xml:space="preserve"><value>Steam is downloading or updating {0}. Wait until Steam has finished, then try again.</value></data>
+  <data name="ErrGameVersionUnsupported" xml:space="preserve"><value>{0} does not support the installed version of {1}. Nothing was changed. The mod has to be updated for this game version first.</value></data>
+  <data name="ErrInstallGeneric" xml:space="preserve"><value>Something went wrong with {0}, and every change was undone. The details are in the log; open it from Settings.</value></data>
+  <data name="ErrLoaderArch" xml:space="preserve"><value>Lirin's Workshop could not tell whether {0} is 32-bit or 64-bit, so MelonLoader was not installed. Nothing was changed.</value></data>
+  <data name="ErrLoaderMissing" xml:space="preserve"><value>MelonLoader {0} is not in the online list yet. Try again later.</value></data>
+  <data name="ErrNoRelease" xml:space="preserve"><value>{0} has no published version that can be installed.</value></data>
+  <data name="ErrNoWriteAccess" xml:space="preserve"><value>Lirin's Workshop may not write to the folder of {0}, and administrator permission was not given. Nothing was changed.</value></data>
+  <data name="ErrOpenLink" xml:space="preserve"><value>The page or folder could not be opened.</value></data>
+  <data name="ErrPackageLayout" xml:space="preserve"><value>The package of {0} is not laid out as Lirin's Workshop expects, so it was not installed. Nothing was changed. Please report this on GitHub.</value></data>
+  <data name="ErrSetupFailed" xml:space="preserve"><value>The setup program of {0} reported a problem (code {1}). Check that the game is closed and installed correctly, then try again.</value></data>
+  <data name="ErrSetupNoResult" xml:space="preserve"><value>The setup program of {0} finished, but the mod was not found in the game folder. Try again, or install it by hand from the mod page.</value></data>
+  <data name="ErrSetupNotCompleted" xml:space="preserve"><value>The setup window of {0} was closed, but the mod is not installed. If you cancelled it, that is fine. Otherwise try again.</value></data>
+  <data name="ErrSetupTimeout" xml:space="preserve"><value>The setup program of {0} did not finish in time. Check whether it is waiting for something, then try again.</value></data>
+  <data name="ErrUninstallFailed" xml:space="preserve"><value>{0} could not be uninstalled from {1}. The game was left as it was. The details are in the log.</value></data>
+  <data name="ErrUninstallNotCompleted" xml:space="preserve"><value>The uninstaller of {0} was closed, but the mod is still installed.</value></data>
+  <data name="ErrUninstallerMissing" xml:space="preserve"><value>The uninstaller of {0} was not found. Remove the mod as its manual describes.</value></data>
+  <data name="ErrUnsafePackage" xml:space="preserve"><value>The package of {0} contains unsafe paths and was not installed. Nothing was changed. Please report this on GitHub.</value></data>
+  <data name="ErrVerifyFailed" xml:space="preserve"><value>The installed files of {0} were not correct, so the installation was undone. Try again.</value></data>
+  <data name="FilterAll" xml:space="preserve"><value>All mods</value></data>
+  <data name="FilterGamesNotInstalled" xml:space="preserve"><value>Games not installed</value></data>
+  <data name="FilterInstalledGames" xml:space="preserve"><value>Installed games</value></data>
+  <data name="FilterInstalledMods" xml:space="preserve"><value>Installed mods</value></data>
+  <data name="FilterNew" xml:space="preserve"><value>New mods</value></data>
+  <data name="FilterUpdates" xml:space="preserve"><value>Updates available</value></data>
+  <data name="HelpText" xml:space="preserve"><value>Lirin's Workshop {0}
+
+Lirin's Workshop lists the accessibility mods published by Lirin111 on GitHub, finds your games, and installs, updates and removes the mods. It is not connected with the makers of the games.
+
+THE WINDOW
+Show: chooses which mods the list shows.
+Search: filters the list while you type.
+Mods: the list. Each row has the mod, its status, the installed version, the newest version and the game.
+Details: everything about the selected mod. Read it line by line with the arrow keys.
+Below are the buttons for the selected mod, then Update all, Check for updates, Settings and Help.
+Status: the last message. You can tab to it to read it again.
+
+KEYS
+Tab and Shift+Tab: move between controls.
+Up, Down, Home, End, Page Up, Page Down, or the first letters of a name: move in the list.
+Enter in the list: install or update the selected mod.
+Delete in the list: uninstall the selected mod. You are asked first.
+Applications key or Shift+F10: menu with all actions for the selected mod.
+F5: check games, mods and updates again.
+Ctrl+F: go to Search.
+Ctrl+U: update all mods that have an update.
+Ctrl+L: go to the list.
+Ctrl+comma: Settings.
+F1: this help.
+Escape: clears the search, or closes a dialog.
+Alt+F4: close Lirin's Workshop.
+Every button and label also has its own Alt letter.
+
+INSTALLING A MOD
+Select the mod and press Enter, or use the Install button. Lirin's Workshop downloads the mod, checks the download, backs up every game file it replaces, installs a mod loader such as MelonLoader if the mod needs one, and checks the result. If anything fails, every change is undone.
+Some mods have their own setup program. For most of them it runs silently. A few open their own window: finish it, then return to Lirin's Workshop.
+Uninstall puts the game folder back as it was. Files that you changed after installing are kept.
+When a mod has an update, its status says "update available". Update all installs every update one after another.
+
+COMMON PROBLEMS
+The game is not found: use Choose game folder and select the folder that contains the game.
+"game is being updated": Steam is downloading the game. Wait until it has finished, then press F5.
+"inactive after a game update": the game was updated and switched the mod off. Install the mod again.
+"game version not supported": the mod works only with one version of the game. Wait for a mod update.
+Windows asks for permission: the game folder is protected, or the mod's own setup needs administrator rights. Lirin's Workshop itself never runs as administrator.
+No speech in the game: start your screen reader before the game.
+The first start of a game with MelonLoader is slow and silent. This is normal.
+No internet: the list from the last check is shown, and installing waits until you are online.
+
+HELP AND CONTACT
+Report problems and ideas at https://github.com/Lirin111/LirinsWorkshop/issues
+The log files are in the log folder; open it from Settings and attach the newest log to your report.</value></data>
+  <data name="InfoSetupWillOpen" xml:space="preserve"><value>The setup program of this mod will open now. Finish it, then return here.</value></data>
+  <data name="InfoUninstallerWillOpen" xml:space="preserve"><value>The uninstaller of this mod will open now. Finish it, then return here.</value></data>
+  <data name="InfoVerifyGameFiles" xml:space="preserve"><value>To remove the mod from {0}, use Steam: in your library open the game's properties, go to Installed Files and choose Verify integrity of game files.</value></data>
+  <data name="LangWindows" xml:space="preserve"><value>Same as Windows</value></data>
+  <data name="LblChanges" xml:space="preserve"><value>&amp;Changes:</value></data>
+  <data name="LblChosenFolders" xml:space="preserve"><value>&amp;Game folders you chose:</value></data>
+  <data name="LblCurrentStep" xml:space="preserve"><value>&amp;Current step:</value></data>
+  <data name="LblDetails" xml:space="preserve"><value>&amp;Details:</value></data>
+  <data name="LblHelpText" xml:space="preserve"><value>&amp;Help:</value></data>
+  <data name="LblLanguage" xml:space="preserve"><value>&amp;Language:</value></data>
+  <data name="LblMods" xml:space="preserve"><value>&amp;Mods:</value></data>
+  <data name="LblResult" xml:space="preserve"><value>&amp;Result:</value></data>
+  <data name="LblSearch" xml:space="preserve"><value>S&amp;earch:</value></data>
+  <data name="LblShow" xml:space="preserve"><value>&amp;Show:</value></data>
+  <data name="LblStatus" xml:space="preserve"><value>S&amp;tatus:</value></data>
+  <data name="ListEmpty" xml:space="preserve"><value>No mods match this filter</value></data>
+  <data name="ListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="MsgAppUpdateAvailable" xml:space="preserve"><value>Lirin's Workshop {0} is available. You have {1}.</value></data>
+  <data name="MsgAppUpdateStarting" xml:space="preserve"><value>The update is being installed. Lirin's Workshop starts again by itself.</value></data>
+  <data name="MsgFolderChosen" xml:space="preserve"><value>Game folder for {0} set to {1}.</value></data>
+  <data name="MsgGameNotInstalled" xml:space="preserve"><value>{0} is not installed, so the mod cannot be installed. If the game is somewhere else, use Choose game folder.</value></data>
+  <data name="MsgManualOnly" xml:space="preserve"><value>{0} must be installed by hand. Use Download and follow its instructions.</value></data>
+  <data name="MsgNeedsAppUpdate" xml:space="preserve"><value>{0} needs a newer Lirin's Workshop. Use Check for updates.</value></data>
+  <data name="MsgNoUpdates" xml:space="preserve"><value>There are no mod updates.</value></data>
+  <data name="MsgNotInstalled" xml:space="preserve"><value>{0} is not installed.</value></data>
+  <data name="MsgRecoveredInstall" xml:space="preserve"><value>An installation was interrupted last time and has been undone.</value></data>
+  <data name="MsgSelfUpdateFailed" xml:space="preserve"><value>The update to {0} did not finish. Lirin's Workshop {1} is still installed and works. You can try again later.</value></data>
+  <data name="MsgSettingsSaved" xml:space="preserve"><value>Settings saved.</value></data>
+  <data name="MsgStartingGame" xml:space="preserve"><value>Starting {0}.</value></data>
+  <data name="MsgUpdateLater" xml:space="preserve"><value>Lirin's Workshop {0} can be installed later with Check for updates.</value></data>
+  <data name="MsgUpdateSkipped" xml:space="preserve"><value>Version {0} will not be offered again. Check for updates still shows it.</value></data>
+  <data name="MsgUpdatedTo" xml:space="preserve"><value>Updated to {0}.</value></data>
+  <data name="NoChosenFolders" xml:space="preserve"><value>No game folders chosen</value></data>
+  <data name="NoteKeptChangedFiles_few" xml:space="preserve"><value>{0} files were changed after the installation and were kept.</value></data>
+  <data name="NoteKeptChangedFiles_many" xml:space="preserve"><value>{0} files were changed after the installation and were kept.</value></data>
+  <data name="NoteKeptChangedFiles_one" xml:space="preserve"><value>{0} file was changed after the installation and was kept.</value></data>
+  <data name="NoteKeptChangedFiles_other" xml:space="preserve"><value>{0} files were changed after the installation and were kept.</value></data>
+  <data name="NoteMelonLoaderFirstStart" xml:space="preserve"><value>The first start can take a few minutes in silence. This is normal.</value></data>
+  <data name="ResultCancelled" xml:space="preserve"><value>Installation of {0} was cancelled. Nothing was changed.</value></data>
+  <data name="ResultInstalled" xml:space="preserve"><value>{0} {1} is installed. Start the game as usual.</value></data>
+  <data name="ResultUninstallCancelled" xml:space="preserve"><value>Uninstalling {0} was cancelled. Nothing was changed.</value></data>
+  <data name="ResultUninstalled" xml:space="preserve"><value>{0} is uninstalled from {1}.</value></data>
+  <data name="ResultUpdated" xml:space="preserve"><value>{0} is updated to {1}. Start the game as usual.</value></data>
+  <data name="SearchResults_few" xml:space="preserve"><value>{0} mods found</value></data>
+  <data name="SearchResults_many" xml:space="preserve"><value>{0} mods found</value></data>
+  <data name="SearchResults_one" xml:space="preserve"><value>{0} mod found</value></data>
+  <data name="SearchResults_other" xml:space="preserve"><value>{0} mods found</value></data>
+  <data name="SizeKB" xml:space="preserve"><value>{0} KB</value></data>
+  <data name="SizeMB" xml:space="preserve"><value>{0} MB</value></data>
+  <data name="SpokenPercent" xml:space="preserve"><value>{0} percent</value></data>
+  <data name="StatusChecking" xml:space="preserve"><value>Checking games, mods and updates...</value></data>
+  <data name="StatusCheckingItem" xml:space="preserve"><value>checking...</value></data>
+  <data name="StatusGameNotFound" xml:space="preserve"><value>game not found</value></data>
+  <data name="StatusGameUpdating" xml:space="preserve"><value>game is being updated</value></data>
+  <data name="StatusGameVersionUnsupported" xml:space="preserve"><value>game version not supported</value></data>
+  <data name="StatusInactive" xml:space="preserve"><value>inactive after a game update, reinstall needed</value></data>
+  <data name="StatusInstalled" xml:space="preserve"><value>installed</value></data>
+  <data name="StatusInstalledVersionUnknown" xml:space="preserve"><value>installed, version unknown</value></data>
+  <data name="StatusManualInstallation" xml:space="preserve"><value>manual installation</value></data>
+  <data name="StatusNeedsAppUpdate" xml:space="preserve"><value>needs a newer Lirin's Workshop</value></data>
+  <data name="StatusNewPrefix" xml:space="preserve"><value>new, {0}</value></data>
+  <data name="StatusNotInstalledGameFound" xml:space="preserve"><value>not installed, game found</value></data>
+  <data name="StatusOtherTool" xml:space="preserve"><value>install with r2modman</value></data>
+  <data name="StatusReady" xml:space="preserve"><value>Games and mods checked.</value></data>
+  <data name="StatusUpdateAvailable" xml:space="preserve"><value>update available</value></data>
+  <data name="StepCancelling" xml:space="preserve"><value>Cancelling. Changes are being undone.</value></data>
+  <data name="StepCheckGameClosed" xml:space="preserve"><value>Checking that the game is closed.</value></data>
+  <data name="StepCheckingDownload" xml:space="preserve"><value>Checking the download.</value></data>
+  <data name="StepCopying" xml:space="preserve"><value>Copying files into the game folder.</value></data>
+  <data name="StepDownloading" xml:space="preserve"><value>Downloading {0}, {1}.</value></data>
+  <data name="StepDownloadingApp" xml:space="preserve"><value>Downloading Lirin's Workshop {0}.</value></data>
+  <data name="StepDownloadingLoader" xml:space="preserve"><value>Downloading MelonLoader {0} ({1}).</value></data>
+  <data name="StepDownloadingPackage" xml:space="preserve"><value>Downloading {0} {1}, package {2} of {3}.</value></data>
+  <data name="StepPreparing" xml:space="preserve"><value>Preparing the files.</value></data>
+  <data name="StepRemoving" xml:space="preserve"><value>Removing the mod's files and restoring the game's files.</value></data>
+  <data name="StepRunningSetup" xml:space="preserve"><value>Running the setup program of {0}.</value></data>
+  <data name="StepRunningUninstaller" xml:space="preserve"><value>Running the uninstaller of {0}.</value></data>
+  <data name="StepUnpacking" xml:space="preserve"><value>Unpacking.</value></data>
+  <data name="StepVerifying" xml:space="preserve"><value>Checking the installed files.</value></data>
+  <data name="StepWaitingForSetup" xml:space="preserve"><value>Waiting until the setup window of {0} is closed.</value></data>
+  <data name="StoreFolder" xml:space="preserve"><value>chosen folder</value></data>
+  <data name="SummaryNewMods_few" xml:space="preserve"><value>{0} new mods: {1}</value></data>
+  <data name="SummaryNewMods_many" xml:space="preserve"><value>{0} new mods: {1}</value></data>
+  <data name="SummaryNewMods_one" xml:space="preserve"><value>{0} new mod: {1}</value></data>
+  <data name="SummaryNewMods_other" xml:space="preserve"><value>{0} new mods: {1}</value></data>
+  <data name="SummaryOffline" xml:space="preserve"><value>GitHub could not be reached, so the list is from {0}.</value></data>
+  <data name="SummarySentence" xml:space="preserve"><value>{0}.</value></data>
+  <data name="SummaryUpToDate" xml:space="preserve"><value>Everything is up to date.</value></data>
+  <data name="SummaryUpdates_few" xml:space="preserve"><value>{0} mod updates</value></data>
+  <data name="SummaryUpdates_many" xml:space="preserve"><value>{0} mod updates</value></data>
+  <data name="SummaryUpdates_one" xml:space="preserve"><value>{0} mod update</value></data>
+  <data name="SummaryUpdates_other" xml:space="preserve"><value>{0} mod updates</value></data>
+  <data name="TitleAppUpdate" xml:space="preserve"><value>Lirin's Workshop update</value></data>
+  <data name="TitleChooseCopy" xml:space="preserve"><value>Choose the game</value></data>
+  <data name="TitleChooseFolder" xml:space="preserve"><value>Choose game folder</value></data>
+  <data name="TitleHelp" xml:space="preserve"><value>Help for Lirin's Workshop</value></data>
+  <data name="TitleInstalling" xml:space="preserve"><value>Installing {0}</value></data>
+  <data name="TitleProblem" xml:space="preserve"><value>Problem</value></data>
+  <data name="TitleSettings" xml:space="preserve"><value>Settings</value></data>
+  <data name="TitleUninstall" xml:space="preserve"><value>Uninstall</value></data>
+  <data name="TitleUninstalling" xml:space="preserve"><value>Uninstalling {0}</value></data>
+  <data name="TitleUpdateAll" xml:space="preserve"><value>Update all</value></data>
+  <data name="TitleUpdating" xml:space="preserve"><value>Updating {0}</value></data>
+  <data name="UpdateAllDone_few" xml:space="preserve"><value>{0} mods updated.</value></data>
+  <data name="UpdateAllDone_many" xml:space="preserve"><value>{0} mods updated.</value></data>
+  <data name="UpdateAllDone_one" xml:space="preserve"><value>{0} mod updated.</value></data>
+  <data name="UpdateAllDone_other" xml:space="preserve"><value>{0} mods updated.</value></data>
+  <data name="UpdateAllFailed_few" xml:space="preserve"><value>{0} updates failed:</value></data>
+  <data name="UpdateAllFailed_many" xml:space="preserve"><value>{0} updates failed:</value></data>
+  <data name="UpdateAllFailed_one" xml:space="preserve"><value>{0} update failed:</value></data>
+  <data name="UpdateAllFailed_other" xml:space="preserve"><value>{0} updates failed:</value></data>
+  <data name="VersionUnknown" xml:space="preserve"><value>unknown</value></data>
+</root>

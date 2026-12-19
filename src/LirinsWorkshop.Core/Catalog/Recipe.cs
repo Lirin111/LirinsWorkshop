@@ -35,6 +35,8 @@ public sealed class Recipe
     public string? Readme { get; set; }
     public bool Hidden { get; set; }
     public string? MinAppVersion { get; set; }
+    /// <summary>False when the mod is started some other way (for example its own shortcut), so Play is not offered.</summary>
+    public bool Playable { get; set; } = true;
 
     [JsonIgnore]
     public IEnumerable<string> AllRepos => new[] { Repo }.Concat(ExtraRepos).Where(r => !string.IsNullOrWhiteSpace(r));

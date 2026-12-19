@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>LirinsWorkshop</RootNamespace>
+    <AssemblyName>LirinsWorkshop</AssemblyName>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishTrimmed>false</PublishTrimmed>
+    <PublishAot>false</PublishAot>
+    <PublishSingleFile>false</PublishSingleFile>
+    <StartupHookSupport>false</StartupHookSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationVisualStyles>true</ApplicationVisualStyles>
+    <ApplicationUseCompatibleTextRendering>false</ApplicationUseCompatibleTextRendering>
+    <Description>Lirin's Workshop: installs, updates and removes Lirin's accessibility mods</Description>
+    <Title>Lirin's Workshop</Title>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LirinsWorkshop.Core\LirinsWorkshop.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\third_party\tolk\Tolk.dll" Link="Tolk.dll" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\third_party\tolk\nvdaControllerClient64.dll" Link="nvdaControllerClient64.dll" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\third_party\tolk\SAAPI64.dll" Link="SAAPI64.dll" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\THIRD-PARTY-NOTICES.txt" Link="THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\THIRD-PARTY-NOTICES.txt')" />
+    <EmbeddedResource Include="BuiltIn\index.json" LogicalName="LirinsWorkshop.BuiltIn.index.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="LirinsWorkshop.UITests" />
+  </ItemGroup>
+</Project>
