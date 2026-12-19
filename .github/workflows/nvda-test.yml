@@ -1,0 +1,71 @@
+name: NVDA speech test
+
+# Runs the real app with a portable NVDA on a runner. NVDA's debug log records everything it speaks,
+# so this checks the real speech output: the start-up summary must be spoken exactly once.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  nvda:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build the app
+        run: dotnet build src/LirinsWorkshop -c Release
+
+      - name: Get NVDA and make a portable copy
+        shell: pwsh
+        run: |
+          $info = Invoke-RestMethod 'https://api.nvaccess.org/nvdaUpdateCheck?versionType=stable'
+          $lines = $info -split "`n" | Where-Object { $_ -match ':' }
+          $map = @{}; foreach ($l in $lines) { $k, $v = $l -split ':\s*', 2; $map[$k.Trim()] = $v.Trim() }
+          "NVDA $($map['version'])"
+          $exe = "$env:RUNNER_TEMP\nvda.exe"
+          Invoke-WebRequest $map['launcherUrl'] -OutFile $exe
+          $sha1 = (Get-FileHash $exe -Algorithm SHA1).Hash.ToLowerInvariant()
+          if ($sha1 -ne $map['launcherHash']) { throw "NVDA download hash mismatch: $sha1" }
+          $p = Start-Process $exe -ArgumentList '--create-portable-silent', '--portable-path=C:\nvda' -PassThru
+          if (-not $p.WaitForExit(300000)) { throw 'Creating the portable copy did not finish' }
+          for ($i = 0; $i -lt 60 -and -not (Test-Path 'C:\nvda\nvda.exe'); $i++) { Start-Sleep 1 }
+          if (-not (Test-Path 'C:\nvda\nvda.exe')) { throw 'Portable NVDA not created' }
+
+      - name: Run NVDA, then the app, and read NVDA's speech log
+        shell: pwsh
+        run: |
+          Start-Process 'C:\nvda\nvda.exe' -ArgumentList '--debug-logging', '--log-file=C:\nvda\nvda.log', '-m'
+          Start-Sleep 20
+          $app = Start-Process 'src/LirinsWorkshop/bin/Release/net10.0-windows/win-x64/LirinsWorkshop.exe' -PassThru
+          $deadline = (Get-Date).AddSeconds(90)
+          while ((Get-Date) -lt $deadline) {
+            Start-Sleep 3
+            if ((Get-Content 'C:\nvda\nvda.log' -Raw -ErrorAction SilentlyContinue) -match 'up to date|mod update|new mod') { break }
+          }
+          Start-Sleep 5
+          Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue
+          Start-Process 'C:\nvda\nvda.exe' -ArgumentList '-q' -Wait
+          $log = Get-Content 'C:\nvda\nvda.log' -Raw
+          $speaking = Select-String -Path 'C:\nvda\nvda.log' -Pattern 'Speaking \[' | ForEach-Object { $_.Line }
+          "--- What NVDA spoke ---"
+          $speaking | Select-Object -Last 60
+          Get-ChildItem "$env:LOCALAPPDATA\LirinsWorkshop\logs" | ForEach-Object { Get-Content $_.FullName | Select-String 'screen reader|Status:' }
+          $summary = ($speaking | Where-Object { $_ -match 'Everything is up to date|mod update|new mod' }).Count
+          "Summary spoken $summary time(s)"
+          if ($summary -ne 1) { throw "The start-up summary should be spoken exactly once, it was spoken $summary times" }
+
+      - name: Keep NVDA's log
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nvda-log
+          path: C:\nvda\nvda.log
+          if-no-files-found: ignore
