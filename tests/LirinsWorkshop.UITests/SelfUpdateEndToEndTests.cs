@@ -49,7 +49,11 @@ public class SelfUpdateEndToEndTests
         var dialog = AppSession.WaitFor(() => FindWindow(first.Id, "UpdateForm"), TimeSpan.FromMinutes(3))
                      ?? throw new TimeoutException("The update dialog did not appear");
         var text = dialog.FindFirstDescendant(cf.ByAutomationId("ChangesBox")).AsTextBox().Text;
-        Assert.Contains($"Lirin's Workshop {to} is available. You have {from}.", text);
+        // Older versions showed "1.0" for "1.0.0", so compare the numbers, not the exact text.
+        var m = System.Text.RegularExpressions.Regex.Match(text, @"Lirin's Workshop ([0-9][0-9.]*) is available\. You have ([0-9][0-9.]*)\.");
+        Assert.True(m.Success, "Unexpected dialog text: " + text);
+        Assert.Equal(Core.Versioning.ModVersion.Parse(to), Core.Versioning.ModVersion.Parse(m.Groups[1].Value));
+        Assert.Equal(Core.Versioning.ModVersion.Parse(from), Core.Versioning.ModVersion.Parse(m.Groups[2].Value));
         dialog.FindFirstDescendant(cf.ByAutomationId("UpdateNowButton")).Patterns.Invoke.Pattern.Invoke();
 
         // The app downloads and checks the setup, starts it and closes; the setup replaces it and starts it again.
@@ -60,7 +64,7 @@ public class SelfUpdateEndToEndTests
         var main = AppSession.WaitFor(() => FindWindow(second.Id, "MainForm"), TimeSpan.FromMinutes(1))!;
         Assert.Contains(to, main.Title);
         var status = main.FindFirstDescendant(cf.ByAutomationId("StatusBox")).AsTextBox();
-        AppSession.WaitUntil(() => status.Text.Contains($"Updated to {to}") || File.ReadAllText(LatestLog()).Contains($"Status: Updated to {to}"),
+        AppSession.WaitUntil(() => status.Text.Contains("Updated to " + to) || File.ReadAllText(LatestLog()).Contains("Status: Updated to " + to),
             TimeSpan.FromMinutes(2), "the message Updated to " + to);
         second.Kill();
     }
