@@ -9,6 +9,15 @@ public class BaseForm : Form
     /// <summary>Set once at start when the app runs with --test-mode.</summary>
     public static bool TestMode { get; set; }
 
+    /// <summary>
+    /// Test mode on a build machine (environment variable LW_TEST_INTERACTIVE=1): windows are on screen and may take focus,
+    /// so that real keyboard tests can run. Never used on a user's PC.
+    /// </summary>
+    public static bool Interactive { get; set; }
+
+    /// <summary>Test mode where windows stay off screen and never take focus.</summary>
+    public static bool Silent => TestMode && !Interactive;
+
     public BaseForm()
     {
         AutoScaleMode = AutoScaleMode.Font;
@@ -16,7 +25,7 @@ public class BaseForm : Form
         ShowIcon = true;
         Icon = AppIcon;
         KeyPreview = true;
-        if (TestMode)
+        if (Silent)
         {
             StartPosition = FormStartPosition.Manual;
             var vs = SystemInformation.VirtualScreen;
@@ -37,14 +46,14 @@ public class BaseForm : Form
         }
     }
 
-    protected override bool ShowWithoutActivation => TestMode;
+    protected override bool ShowWithoutActivation => Silent;
 
     protected override CreateParams CreateParams
     {
         get
         {
             var cp = base.CreateParams;
-            if (TestMode) cp.ExStyle |= 0x08000000; // WS_EX_NOACTIVATE: never take focus from Lirin's programs during tests
+            if (Silent) cp.ExStyle |= 0x08000000; // WS_EX_NOACTIVATE: never take focus from Lirin's programs during tests
             return cp;
         }
     }
@@ -55,7 +64,7 @@ public class BaseForm : Form
     /// </summary>
     public static Task<DialogResult> ShowModalAsync(Form dialog, Form? owner)
     {
-        if (!TestMode) return Task.FromResult(owner is null ? dialog.ShowDialog() : dialog.ShowDialog(owner));
+        if (!Silent) return Task.FromResult(owner is null ? dialog.ShowDialog() : dialog.ShowDialog(owner));
         var tcs = new TaskCompletionSource<DialogResult>();
         if (owner is not null) owner.Enabled = false;
         dialog.FormClosed += (_, _) =>
@@ -74,11 +83,8 @@ public class BaseForm : Form
     public void FocusControl(Control? c)
     {
         if (c is null) return;
-        if (TestMode)
-        {
-            if (FocusLogFile is not null) File.AppendAllText(FocusLogFile, $"{Name}: {c.Name}{Environment.NewLine}");
-            return;
-        }
+        if (FocusLogFile is not null) File.AppendAllText(FocusLogFile, $"{Name}: {c.Name}{Environment.NewLine}");
+        if (Silent) return;
         if (c.CanFocus) c.Focus();
     }
 

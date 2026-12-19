@@ -1,0 +1,69 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Lirin111/LirinsWorkshop/main/catalog/workshop.schema.json",
+  "schemaVersion": 1,
+  "id": "silence-access",
+  "name": "Silence Access",
+  "gameName": "Silence",
+  "repo": "Silence---Access",
+  "description": {
+    "en": "Makes all puzzles of Silence playable for blind players, with text-to-speech, audio cues and auto-aim assistance. MelonLoader 0.5.4 (32-bit) is installed automatically.",
+    "pl": "Sprawia, że wszystkie zagadki w Silence są dostępne dla osób niewidomych, dzięki syntezie mowy, sygnałom dźwiękowym i automatycznemu celowaniu. MelonLoader 0.5.4 (32-bitowy) instaluje się automatycznie.",
+    "fr": "Rend toutes les énigmes de Silence jouables pour les joueurs aveugles, avec synthèse vocale, repères sonores et visée automatique. MelonLoader 0.5.4 (32 bits) est installé automatiquement.",
+    "zh-Hant": "讓全盲玩家能玩《Silence》的所有謎題，提供文字轉語音、音效提示與自動瞄準輔助。MelonLoader 0.5.4（32 位元）會自動安裝。"
+  },
+  "stores": {
+    "steam": [
+      "314790"
+    ],
+    "gog": [],
+    "epic": []
+  },
+  "gameCheck": {
+    "anyOf": [
+      [
+        "Silence.exe"
+      ]
+    ]
+  },
+  "gameExe": "Silence.exe",
+  "asset": {
+    "include": [
+      "SilenceAccessibilityMod_*.zip"
+    ],
+    "exclude": []
+  },
+  "install": {
+    "type": "extract",
+    "skip": [
+      "README.md"
+    ],
+    "stripTopFolder": true
+  },
+  "loader": {
+    "name": "MelonLoader",
+    "version": "0.5.4",
+    "architecture": "auto",
+    "included": false
+  },
+  "installedCheck": {
+    "files": [
+      "Mods/SilenceAccessibilityMod.dll"
+    ],
+    "knownHashes": [
+      {
+        "file": "Mods/SilenceAccessibilityMod.dll",
+        "sha256": "77e1bb9b16165f50593808eb724f754c91e375033d863e424ae774a2b578890b",
+        "version": "1.1"
+      },
+      {
+        "file": "Mods/SilenceAccessibilityMod.dll",
+        "sha256": "f5becf653132173f1976f419e06c04ce71df05185e614c8ab84b33fe870f2154",
+        "version": "1.0"
+      }
+    ]
+  },
+  "processNames": [
+    "Silence"
+  ],
+  "readme": "README.md"
+}

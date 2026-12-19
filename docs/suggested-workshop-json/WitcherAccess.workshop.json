@@ -1,0 +1,84 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Lirin111/LirinsWorkshop/main/catalog/workshop.schema.json",
+  "schemaVersion": 1,
+  "id": "witcher-access",
+  "name": "Witcher Access",
+  "gameName": "The Witcher: Enhanced Edition",
+  "repo": "WitcherAccess",
+  "description": {
+    "en": "Accessibility mod for blind players of The Witcher: Enhanced Edition. The mod also checks for its own updates when the game starts.",
+    "pl": "Modyfikacja dostępności dla niewidomych graczy The Witcher: Enhanced Edition. Mod sprawdza też własne aktualizacje przy uruchomieniu gry.",
+    "fr": "Mod d'accessibilité pour les joueurs aveugles de The Witcher: Enhanced Edition. Le mod vérifie aussi ses propres mises à jour au lancement du jeu.",
+    "zh-Hant": "為全盲玩家打造的《巫師 加強版》無障礙模組。遊戲啟動時，模組也會自行檢查更新。"
+  },
+  "stores": {
+    "steam": [
+      "20900"
+    ],
+    "gog": [
+      "1207658924"
+    ],
+    "epic": []
+  },
+  "gameCheck": {
+    "anyOf": [
+      [
+        "System/witcher.exe"
+      ]
+    ]
+  },
+  "gameExe": "System/witcher.exe",
+  "asset": {
+    "include": [
+      "WitcherAccess_*.zip"
+    ],
+    "exclude": []
+  },
+  "install": {
+    "type": "setup",
+    "setup": {
+      "path": "WitcherAccessSetup.exe",
+      "silentArgs": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /NOCANCEL /NOCLOSEAPPLICATIONS /NORESTARTAPPLICATIONS /LANG={lang} \"/DIR={gameDir}\" \"/LOG={logFile}\"",
+      "languageMap": {
+        "en": "en",
+        "pl": "pl",
+        "fr": "fr"
+      },
+      "successExitCodes": [
+        0
+      ],
+      "needsAdmin": true,
+      "uninstall": {
+        "method": "registry",
+        "registryKey": "{6E2B1C4F-3A9D-4E57-9B0C-7A51D2E8F903}_is1",
+        "args": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+        "successExitCodes": [
+          0
+        ]
+      }
+    }
+  },
+  "installedCheck": {
+    "files": [
+      "System/WitcherAccess.asi"
+    ],
+    "registryKey": "{6E2B1C4F-3A9D-4E57-9B0C-7A51D2E8F903}_is1",
+    "knownHashes": [
+      {
+        "file": "System/WitcherAccess.asi",
+        "sha256": "d82d91299a1fd17b6e98fa27fdcf842ef7850dae7ede63fba07dcef43a40273a",
+        "version": "1.0.3"
+      }
+    ]
+  },
+  "processNames": [
+    "witcher"
+  ],
+  "notes": {
+    "en": "Windows asks for administrator rights while this mod installs. That is expected for this mod.",
+    "pl": "Podczas instalacji tego moda Windows prosi o uprawnienia administratora. Tak ma być w przypadku tego moda.",
+    "fr": "Windows demande les droits d'administrateur pendant l'installation de ce mod. C'est normal pour ce mod.",
+    "zh-Hant": "安裝這個模組時，Windows 會要求系統管理員權限，這是正常的。"
+  },
+  "readme": "WitcherAccess_README.html"
+}

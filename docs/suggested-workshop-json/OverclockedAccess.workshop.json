@@ -1,0 +1,72 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Lirin111/LirinsWorkshop/main/catalog/workshop.schema.json",
+  "schemaVersion": 1,
+  "id": "overclocked-access",
+  "name": "Overclocked Access",
+  "gameName": "Overclocked: A History of Violence",
+  "repo": "OverclockedAccess",
+  "description": {
+    "en": "Makes Overclocked: A History of Violence fully playable for blind players, keyboard only, with screen reader speech.",
+    "pl": "Sprawia, że Overclocked: A History of Violence jest w pełni grywalny dla osób niewidomych, tylko z klawiatury, z mową czytnika ekranu.",
+    "fr": "Rend Overclocked: A History of Violence entièrement jouable pour les joueurs aveugles, uniquement au clavier, avec la synthèse vocale du lecteur d'écran.",
+    "zh-Hant": "讓全盲玩家只用鍵盤就能完整遊玩《Overclocked: A History of Violence》，並由螢幕閱讀器朗讀。"
+  },
+  "stores": {
+    "steam": [
+      "339850"
+    ],
+    "gog": [
+      "1438770870"
+    ],
+    "epic": []
+  },
+  "gameCheck": {
+    "anyOf": [
+      [
+        "ocd.exe"
+      ]
+    ]
+  },
+  "gameExe": "ocd.exe",
+  "asset": {
+    "include": [
+      "OverclockedAccess-*.zip"
+    ],
+    "exclude": []
+  },
+  "install": {
+    "type": "setup",
+    "setup": {
+      "path": "OverclockedAccess_Setup.exe",
+      "silentArgs": "/S /noreadme /D=\"{gameDir}\"",
+      "successExitCodes": [
+        0
+      ],
+      "uninstall": {
+        "method": "setupArgs",
+        "args": "/uninstall /S /D=\"{gameDir}\"",
+        "successExitCodes": [
+          0
+        ]
+      }
+    }
+  },
+  "installedCheck": {
+    "files": [
+      "d3d9.dll",
+      "OverclockedAccess.ini"
+    ],
+    "knownHashes": [
+      {
+        "file": "d3d9.dll",
+        "sha256": "a00dedc159cc14671ff598aa9ef93d81c3e043e315434ebe993bb25149d7214f",
+        "version": "1.0"
+      }
+    ]
+  },
+  "processNames": [
+    "ocd",
+    "launcher"
+  ],
+  "readme": "README.html"
+}

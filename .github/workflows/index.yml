@@ -1,0 +1,76 @@
+name: Index
+
+# Builds index.json (the online mod list) and commits it to the branch "index".
+# If GitHub switched this off after 60 days without activity, see docs/index.md.
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'catalog/**'
+      - 'tools/IndexBuilder/**'
+      - 'src/LirinsWorkshop.Core/Index/**'
+      - 'src/LirinsWorkshop.Core/Catalog/**'
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: index
+  cancel-in-progress: false
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Get the previous index
+        run: |
+          mkdir -p previous out
+          if git fetch --depth=1 origin index; then
+            git show FETCH_HEAD:index.json > previous/index.json || rm -f previous/index.json
+          fi
+
+      - name: Build the index
+        id: build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          prev=""
+          if [ -s previous/index.json ]; then prev="--previous previous/index.json"; fi
+          dotnet run --project tools/IndexBuilder -c Release -- --catalog catalog/mods.json --out out/index.json $prev --owner Lirin111
+
+      - name: Commit to the index branch
+        if: steps.build.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf ../indexbranch
+          if git ls-remote --exit-code --heads origin index >/dev/null; then
+            git worktree add ../indexbranch FETCH_HEAD
+            cd ../indexbranch
+            git checkout -B index
+          else
+            git worktree add --detach ../indexbranch
+            cd ../indexbranch
+            git checkout --orphan index
+            git rm -rf . >/dev/null
+          fi
+          cp "$GITHUB_WORKSPACE/out/index.json" index.json
+          printf 'This branch holds index.json, the online mod list of Lirin'"'"'s Workshop. It is written by .github/workflows/index.yml.\n' > README.md
+          git add index.json README.md
+          git commit -m "Update index.json" || exit 0
+          git push origin index

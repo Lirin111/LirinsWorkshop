@@ -16,5 +16,6 @@
   <ItemGroup>
     <None Include="..\..\catalog\**\*" LinkBase="catalog" CopyToOutputDirectory="PreserveNewest" />
     <None Include="TestData\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\docs\**\*.json" LinkBase="docs" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

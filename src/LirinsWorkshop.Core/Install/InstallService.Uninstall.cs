@@ -39,7 +39,19 @@ public sealed partial class InstallService
 
             var plan = NewPlan(gameDir, entry.Id + "-uninstall");
             var kept = new List<string>();
-            if (receipt is not null) AddReceiptRemovalOps(receipt.Files, receipt.CreatedDirs, gameDir, plan, kept, "mod");
+            var receiptFiles = receipt?.Files ?? [];
+            if (receipt is not null && recipe.Install.Thunderstore is { } tsKeep && ForeignThunderstorePlugins(recipe, receipt, gameDir))
+            {
+                // Other plugins still need the loader and its setting file: leave those in place.
+                var baseRel = (recipe.Install.TargetFolder ?? "").Trim('/');
+                string U(string rel) => baseRel.Length == 0 ? rel : baseRel + "/" + rel;
+                var shared = tsKeep.LoaderPackages.SelectMany(l => l.Files).Select(f => U(f.To))
+                    .Concat(tsKeep.WriteFiles.Select(w => U(w.Path))).Concat(tsKeep.AppFiles.Select(a => U(a.To)))
+                    .ToHashSet(StringComparer.OrdinalIgnoreCase);
+                receiptFiles = receiptFiles.Where(f => !shared.Contains(f.Path)).ToList();
+                Log.Info("Other plugins remain; the loader files are kept: " + string.Join(", ", shared));
+            }
+            if (receipt is not null) AddReceiptRemovalOps(receiptFiles, receipt.CreatedDirs, gameDir, plan, kept, "mod");
             else if (recipe.InstalledCheck.ExactFiles.Count > 0)
             {
                 foreach (var f in recipe.InstalledCheck.ExactFiles)
@@ -80,17 +92,13 @@ public sealed partial class InstallService
             if (recipe.Install.Thunderstore is { } ts && receipt is not null)
             {
                 var baseRel = (recipe.Install.TargetFolder ?? "").Trim('/');
-                string Under(string rel) => baseRel.Length == 0 ? rel : baseRel + "/" + rel;
-                var pluginsRel = Under(ts.PluginsFolder.Trim('/'));
-                var ours = receipt.ThunderstorePackages.Select(p => p[..p.LastIndexOf('-')]).ToHashSet(StringComparer.OrdinalIgnoreCase);
-                var pluginsDir = FileUtil.CombineInside(gameDir, pluginsRel);
-                bool foreign = pluginsDir is not null && Directory.Exists(pluginsDir) &&
-                    Directory.EnumerateDirectories(pluginsDir).Select(Path.GetFileName).Any(n => n is not null && !ours.Contains(n) && !n.EndsWith("-GLOBAL", StringComparison.OrdinalIgnoreCase));
-                if (!foreign)
+                if (!ForeignThunderstorePlugins(recipe, receipt, gameDir))
                     foreach (var g in ts.GeneratedFolders)
-                        plan.Ops.Insert(plan.Ops.FindIndex(o => o.Kind == PlanOpKind.RemoveDirIfEmpty) is var k && k >= 0 ? k : plan.Ops.Count,
-                            new PlanOp { Kind = PlanOpKind.RemoveTree, Target = Under(g) });
-                else Log.Info("Other plugins remain; the loader's folders are kept");
+                    {
+                        int k = plan.Ops.FindIndex(o => o.Kind == PlanOpKind.RemoveDirIfEmpty);
+                        plan.Ops.Insert(k >= 0 ? k : plan.Ops.Count,
+                            new PlanOp { Kind = PlanOpKind.RemoveTree, Target = baseRel.Length == 0 ? g : baseRel + "/" + g });
+                    }
             }
 
             ui.Step(L.T("StepRemoving"));
@@ -120,6 +128,19 @@ public sealed partial class InstallService
             return OperationResult.Fail(L.T("ErrUninstallFailed", entry.Name, entry.GameName));
         }
         finally { OneAtATime.Release(); }
+    }
+
+    /// <summary>True when plugin folders that are not this mod's packages exist (generated -GLOBAL folders do not count).</summary>
+    private static bool ForeignThunderstorePlugins(Recipe recipe, Receipt receipt, string gameDir)
+    {
+        var ts = recipe.Install.Thunderstore!;
+        var baseRel = (recipe.Install.TargetFolder ?? "").Trim('/');
+        var pluginsRel = (baseRel.Length == 0 ? "" : baseRel + "/") + ts.PluginsFolder.Trim('/');
+        var ours = receipt.ThunderstorePackages.Select(p => p[..p.LastIndexOf('-')]).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var pluginsDir = FileUtil.CombineInside(gameDir, pluginsRel);
+        return pluginsDir is not null && Directory.Exists(pluginsDir) &&
+            Directory.EnumerateDirectories(pluginsDir).Select(Path.GetFileName)
+                .Any(n => n is not null && !ours.Contains(n) && !n.EndsWith("-GLOBAL", StringComparison.OrdinalIgnoreCase));
     }
 
     /// <summary>

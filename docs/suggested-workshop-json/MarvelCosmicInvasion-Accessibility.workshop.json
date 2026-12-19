@@ -1,0 +1,79 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Lirin111/LirinsWorkshop/main/catalog/workshop.schema.json",
+  "schemaVersion": 1,
+  "id": "marvel-cosmic-invasion-accessibility",
+  "name": "MARVEL Cosmic Invasion Accessibility",
+  "gameName": "MARVEL Cosmic Invasion",
+  "repo": "MarvelCosmicInvasion-Accessibility",
+  "description": {
+    "en": "Screen reader accessibility mod for MARVEL Cosmic Invasion. It patches the game, so after a game update it must be installed again.",
+    "pl": "Modyfikacja dostępności z obsługą czytnika ekranu dla MARVEL Cosmic Invasion. Modyfikuje pliki gry, więc po aktualizacji gry trzeba ją zainstalować ponownie.",
+    "fr": "Mod d'accessibilité avec lecteur d'écran pour MARVEL Cosmic Invasion. Il modifie le jeu, il faut donc le réinstaller après une mise à jour du jeu.",
+    "zh-Hant": "為《MARVEL Cosmic Invasion》提供螢幕閱讀器支援的無障礙模組。它會修改遊戲檔案，因此遊戲更新後需要重新安裝。"
+  },
+  "stores": {
+    "steam": [
+      "2753970"
+    ],
+    "gog": [],
+    "epic": []
+  },
+  "gameCheck": {
+    "anyOf": [
+      [
+        "Game.exe",
+        "ParisEngine.dll",
+        "Launcher.exe"
+      ]
+    ]
+  },
+  "gameExe": "Game.exe",
+  "asset": {
+    "include": [
+      "MCIAccessibilityInstaller.exe"
+    ],
+    "exclude": []
+  },
+  "install": {
+    "type": "setup",
+    "setup": {
+      "path": "",
+      "silentArgs": null,
+      "successExitCodes": [
+        0
+      ],
+      "uninstall": {
+        "method": "manual",
+        "instructions": {
+          "en": "This mod has no uninstaller. To remove it, use Steam: in your library open the properties of MARVEL Cosmic Invasion, go to Installed Files and choose Verify integrity of game files. The mod's files that stay in the folder are not used any more.",
+          "pl": "Ten mod nie ma deinstalatora. Aby go usunąć, użyj Steama: w bibliotece otwórz właściwości MARVEL Cosmic Invasion, przejdź do Zainstalowanych plików i wybierz Sprawdź spójność plików gry. Pliki moda, które zostaną w folderze, nie będą już używane.",
+          "fr": "Ce mod n'a pas de programme de désinstallation. Pour le retirer, utilisez Steam : dans votre bibliothèque, ouvrez les propriétés de MARVEL Cosmic Invasion, allez dans Fichiers installés et choisissez Vérifier l'intégrité des fichiers du jeu. Les fichiers du mod qui restent dans le dossier ne sont plus utilisés.",
+          "zh-Hant": "這個模組沒有解除安裝程式。若要移除，請使用 Steam：在收藏庫中開啟 MARVEL Cosmic Invasion 的內容，前往「已安裝檔案」，選擇「驗證遊戲檔案完整性」。留在資料夾中的模組檔案將不再被使用。"
+        }
+      }
+    }
+  },
+  "installedCheck": {
+    "files": [
+      "AccessibilityMod.dll"
+    ],
+    "knownHashes": [
+      {
+        "file": "AccessibilityMod.dll",
+        "sha256": "fac6a96d6d2ae579489068c4ecc5ccfd931e507cf7096be7f54d3894cda443d7",
+        "version": "1.0.0"
+      }
+    ],
+    "activeChecks": [
+      {
+        "file": "Game.exe",
+        "contains": "AccessibilityMod"
+      }
+    ]
+  },
+  "processNames": [
+    "Game",
+    "Launcher"
+  ],
+  "readme": "https://github.com/Lirin111/MarvelCosmicInvasion-Accessibility#readme"
+}

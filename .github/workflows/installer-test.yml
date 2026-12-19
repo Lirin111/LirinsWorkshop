@@ -1,0 +1,95 @@
+name: Installer test
+
+# Installs a published setup silently on a clean runner, starts the app, lets it update itself to a newer
+# published version through its own self-update, then uninstalls it.
+
+on:
+  workflow_dispatch:
+    inputs:
+      from_tag:
+        description: 'Older published version to install first, for example v0.9.0'
+        required: true
+      to_tag:
+        description: 'Newer published version the app must update itself to, for example v0.9.1'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build the test project
+        run: dotnet build tests/LirinsWorkshop.UITests -c Release
+
+      - name: Download the older setup through its public link and check its sha256
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = '${{ inputs.from_tag }}'
+          $url = "https://github.com/Lirin111/LirinsWorkshop/releases/download/$tag/LirinsWorkshopSetup.exe"
+          Invoke-WebRequest $url -OutFile "$env:RUNNER_TEMP\setup.exe"
+          $notes = gh release view $tag --repo Lirin111/LirinsWorkshop --json body --jq .body
+          $m = [regex]::Match($notes, 'sha256 of LirinsWorkshopSetup\.exe: ([0-9a-f]{64})')
+          $actual = (Get-FileHash "$env:RUNNER_TEMP\setup.exe" -Algorithm SHA256).Hash.ToLowerInvariant()
+          if (-not $m.Success -or $m.Groups[1].Value -ne $actual) { throw "sha256 mismatch: notes $($m.Groups[1].Value), file $actual" }
+          "sha256 ok: $actual"
+
+      - name: Install silently for the current user
+        shell: pwsh
+        run: |
+          $p = Start-Process "$env:RUNNER_TEMP\setup.exe" -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/LOG=$env:RUNNER_TEMP\install.log" -PassThru -Wait
+          if ($p.ExitCode -ne 0) { Get-Content "$env:RUNNER_TEMP\install.log" -Tail 40; throw "Setup exit code $($p.ExitCode)" }
+          $exe = "$env:LOCALAPPDATA\Programs\LirinsWorkshop\LirinsWorkshop.exe"
+          if (-not (Test-Path $exe)) { throw "Not installed to $exe" }
+          (Get-Item $exe).VersionInfo | Format-List FileVersion, ProductName, CompanyName
+          $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{75178AB8-DF73-4339-AD04-71BDA5762E1E}_is1'
+          if (-not (Test-Path $key)) { throw 'No entry in Windows Settings, Apps (HKCU uninstall key missing)' }
+          Get-ItemProperty $key | Format-List DisplayName, DisplayVersion, Publisher, InstallLocation
+          if (-not (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Lirin's Workshop.lnk")) { throw 'No Start menu entry' }
+          Select-String -Path "$env:RUNNER_TEMP\install.log" -Pattern 'administrative|elevat' | Select-Object -First 5
+
+      - name: Prepare settings (English, include test versions)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\LirinsWorkshop" | Out-Null
+          '{ "language": "en", "includeTestVersions": true }' | Set-Content -Encoding utf8 "$env:LOCALAPPDATA\LirinsWorkshop\settings.json"
+
+      - name: Self-update from the older to the newer version
+        env:
+          LW_E2E: '1'
+          LW_E2E_FROM: ${{ inputs.from_tag }}
+          LW_E2E_TO: ${{ inputs.to_tag }}
+        run: dotnet test --project tests/LirinsWorkshop.UITests -c Release --no-build -- --filter-class "*SelfUpdateEndToEnd*"
+
+      - name: Logs of the app
+        if: always()
+        shell: pwsh
+        run: Get-ChildItem "$env:LOCALAPPDATA\LirinsWorkshop\logs" -ErrorAction SilentlyContinue | ForEach-Object { "== $($_.Name)"; Get-Content $_.FullName -Tail 80 }
+
+      - name: Uninstall silently
+        shell: pwsh
+        run: |
+          Get-Process LirinsWorkshop -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Sleep 2
+          $un = "$env:LOCALAPPDATA\Programs\LirinsWorkshop\unins000.exe"
+          $p = Start-Process $un -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -PassThru -Wait
+          for ($i = 0; $i -lt 30 -and (Test-Path "$env:LOCALAPPDATA\Programs\LirinsWorkshop\LirinsWorkshop.exe"); $i++) { Start-Sleep 1 }
+          if (Test-Path "$env:LOCALAPPDATA\Programs\LirinsWorkshop\LirinsWorkshop.exe") { throw 'The app was not removed' }
+          if (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Lirin's Workshop.lnk") { throw 'Start menu entry was not removed' }
+          if (Test-Path "$env:LOCALAPPDATA\LirinsWorkshop\downloads") { throw 'Downloads were not removed' }
+          if (-not (Test-Path "$env:LOCALAPPDATA\LirinsWorkshop\settings.json")) { throw 'Silent uninstall must keep settings (the default answer is No)' }
+          'Uninstalled; settings kept as expected.'

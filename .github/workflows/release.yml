@@ -1,0 +1,121 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to build and release, for example v1.0.0'
+        required: true
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - name: Work out the version
+        id: ver
+        shell: pwsh
+        run: |
+          $tag = if ($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch') { '${{ inputs.tag }}' } else { $env:GITHUB_REF_NAME }
+          if ($tag -notmatch '^v(\d+\.\d+\.\d+)(-.+)?$') { throw "Tag $tag is not like v1.2.3" }
+          $version = $Matches[1]
+          $pre = ($version.StartsWith('0.') -or $Matches[2]) ? 'true' : 'false'
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "prerelease=$pre" >> $env:GITHUB_OUTPUT
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.ver.outputs.tag }}
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Use the current online index as the built-in copy (for a first start without internet)
+        shell: pwsh
+        run: |
+          try {
+            Invoke-WebRequest 'https://raw.githubusercontent.com/Lirin111/LirinsWorkshop/index/index.json' -OutFile "$env:RUNNER_TEMP\index.json"
+            $j = Get-Content "$env:RUNNER_TEMP\index.json" -Raw | ConvertFrom-Json
+            if ($j.schemaVersion -eq 1 -and $j.mods.Count -ge 10) { Copy-Item "$env:RUNNER_TEMP\index.json" src/LirinsWorkshop/BuiltIn/index.json -Force; "Built-in index updated ($($j.mods.Count) entries)" }
+            else { "The online index looks wrong; keeping the committed copy" }
+          } catch { "The online index is not reachable; keeping the committed copy" }
+
+      - name: Build
+        run: dotnet build LirinsWorkshop.slnx -c Release -p:Version=${{ steps.ver.outputs.version }}
+
+      - name: Unit tests
+        run: dotnet test --project tests/LirinsWorkshop.Core.Tests -c Release --no-build
+
+      - name: Interface tests
+        env:
+          LW_KEYBOARD_TESTS: '1'
+        run: dotnet test --project tests/LirinsWorkshop.UITests -c Release --no-build
+
+      - name: Publish the app (self-contained, win-x64, no trimming)
+        run: dotnet publish src/LirinsWorkshop -c Release -o publish -p:Version=${{ steps.ver.outputs.version }} -p:DebugType=none
+
+      - name: Install Inno Setup 7.1.1
+        shell: pwsh
+        timeout-minutes: 10
+        run: |
+          $url = 'https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe'
+          Invoke-WebRequest $url -OutFile "$env:RUNNER_TEMP\is.exe"
+          $hash = (Get-FileHash "$env:RUNNER_TEMP\is.exe" -Algorithm SHA256).Hash
+          if ($hash -ne '8A5A6711C3766A6E5FB74F280BA0E3551E719CE94538D901FDBD1F8F9920B3F0') { throw "Inno Setup download has the wrong sha256: $hash" }
+          $p = Start-Process "$env:RUNNER_TEMP\is.exe" -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-','/DIR=C:\Inno7' -PassThru
+          if (-not $p.WaitForExit(300000)) { $p.Kill(); throw 'Inno Setup installation did not finish' }
+          if (-not (Test-Path 'C:\Inno7\ISCC.exe')) { throw 'ISCC.exe not found' }
+          & 'C:\Inno7\ISCC.exe' 2>&1 | Select-Object -First 1
+
+      - name: Build the setup
+        shell: pwsh
+        run: |
+          & 'C:\Inno7\ISCC.exe' /Q "/DAppVersion=${{ steps.ver.outputs.version }}" "/DSourceDir=..\publish" installer\LirinsWorkshop.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed" }
+          Get-Item installer\Output\LirinsWorkshopSetup.exe
+
+      - name: Release notes with sha256
+        id: notes
+        shell: pwsh
+        run: |
+          $setup = 'installer\Output\LirinsWorkshopSetup.exe'
+          $sha = (Get-FileHash $setup -Algorithm SHA256).Hash.ToLowerInvariant()
+          $v = '${{ steps.ver.outputs.version }}'
+          $log = Get-Content CHANGELOG.md -Raw
+          $m = [regex]::Match($log, "(?ms)^## $([regex]::Escape($v))\s*\r?\n(.*?)(?=^## |\z)")
+          $body = if ($m.Success) { $m.Groups[1].Value.Trim() } else { "Lirin's Workshop $v." }
+          $notes = @"
+          $body
+
+          Download: https://github.com/Lirin111/LirinsWorkshop/releases/download/${{ steps.ver.outputs.tag }}/LirinsWorkshopSetup.exe
+
+          sha256 of LirinsWorkshopSetup.exe: $sha
+
+          To check it in PowerShell: Get-FileHash LirinsWorkshopSetup.exe
+          "@
+          $notes -replace '(?m)^ {10}', '' | Set-Content -Encoding utf8 "$env:RUNNER_TEMP\notes.md"
+          Get-Content "$env:RUNNER_TEMP\notes.md"
+
+      - name: Create the GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ghArgs = @('release', 'create', '${{ steps.ver.outputs.tag }}', 'installer\Output\LirinsWorkshopSetup.exe',
+                    '--title', "Lirin's Workshop ${{ steps.ver.outputs.version }}", '--notes-file', "$env:RUNNER_TEMP\notes.md", '--verify-tag')
+          if ('${{ steps.ver.outputs.prerelease }}' -eq 'true') { $ghArgs += '--prerelease' } else { $ghArgs += '--latest' }
+          gh @ghArgs
+          if ($LASTEXITCODE -ne 0) { throw 'gh release create failed' }
+
+      - name: Refresh the online mod list so the app sees this release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run index.yml --ref main

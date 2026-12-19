@@ -50,6 +50,7 @@ internal static class Program
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
         BaseForm.TestMode = testDir is not null;
+        BaseForm.Interactive = testDir is not null && Environment.GetEnvironmentVariable("LW_TEST_INTERACTIVE") == "1";
 
         using var services = new AppServices(testDir);
         L.SetLanguage(L.ResolveLanguage(services.Settings.Language));

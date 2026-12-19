@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Lirin111/LirinsWorkshop/main/catalog/workshop.schema.json",
+  "schemaVersion": 1,
+  "id": "monkey-island-access",
+  "name": "Monkey Island Access",
+  "gameName": "The Secret of Monkey Island: Special Edition",
+  "repo": "MonkeyIslandAccess",
+  "description": {
+    "en": "Makes The Secret of Monkey Island: Special Edition fully playable for blind players: screen reader speech, full keyboard play in both the Special Edition and classic modes, audio descriptions, 6 languages.",
+    "pl": "Sprawia, że The Secret of Monkey Island: Special Edition jest w pełni grywalny dla osób niewidomych: mowa czytnika ekranu, pełna obsługa klawiaturą w trybie Special Edition i klasycznym, audiodeskrypcja, 6 języków.",
+    "fr": "Rend The Secret of Monkey Island: Special Edition entièrement jouable pour les joueurs aveugles : synthèse vocale par le lecteur d'écran, jeu entièrement au clavier en mode Special Edition et classique, audiodescription, 6 langues.",
+    "zh-Hant": "讓全盲玩家能完整遊玩《猴島小英雄 特別版》：螢幕閱讀器語音、特別版與經典模式皆可完整鍵盤操作、口述影像，支援 6 種語言。"
+  },
+  "stores": {
+    "steam": [
+      "32360"
+    ],
+    "gog": [
+      "1207666253"
+    ],
+    "epic": []
+  },
+  "gameCheck": {
+    "anyOf": [
+      [
+        "MISE.exe"
+      ]
+    ]
+  },
+  "gameExe": "MISE.exe",
+  "asset": {
+    "include": [
+      "MonkeyIslandAccess-*.zip"
+    ],
+    "exclude": []
+  },
+  "install": {
+    "type": "setup",
+    "setup": {
+      "path": "MonkeyIslandAccessibilitySetup.exe",
+      "silentArgs": "/install \"{gameDir}\" /quiet /lang {lang}",
+      "languageMap": {
+        "en": "en",
+        "pl": "pl",
+        "fr": "fr"
+      },
+      "successExitCodes": [
+        0
+      ],
+      "uninstall": {
+        "method": "setupArgs",
+        "args": "/uninstall \"{gameDir}\" /quiet",
+        "successExitCodes": [
+          0
+        ]
+      }
+    }
+  },
+  "installedCheck": {
+    "files": [
+      "d3d9.dll",
+      "A11y/lang/en.json"
+    ],
+    "knownHashes": [
+      {
+        "file": "d3d9.dll",
+        "sha256": "1ee7c9126dc98307eb0c14677979304b32bde673ebe605b2b986aa421db66241",
+        "version": "1.0.1"
+      },
+      {
+        "file": "d3d9.dll",
+        "sha256": "1b4fe0f25d2ed1c626526c54cc76b464c9539e81f7da21bbd3322643678e8097",
+        "version": "1.0"
+      }
+    ]
+  },
+  "processNames": [
+    "MISE"
+  ],
+  "readme": "Monkey Island accessibility readme.html"
+}

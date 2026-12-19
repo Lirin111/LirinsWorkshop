@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Lirin111/LirinsWorkshop/main/catalog/workshop.schema.json",
+  "schemaVersion": 1,
+  "id": "gibbous-access",
+  "name": "Gibbous Access",
+  "gameName": "Gibbous - A Cthulhu Adventure",
+  "repo": "GibbousAccess",
+  "description": {
+    "en": "Makes Gibbous - A Cthulhu Adventure fully playable for blind players: screen reader speech, full keyboard play, audio descriptions, 14 languages.",
+    "pl": "Sprawia, że Gibbous - A Cthulhu Adventure jest w pełni grywalny dla osób niewidomych: mowa czytnika ekranu, pełna obsługa klawiaturą, audiodeskrypcja, 14 języków.",
+    "fr": "Rend Gibbous - A Cthulhu Adventure entièrement jouable pour les joueurs aveugles : synthèse vocale par le lecteur d'écran, jeu entièrement au clavier, audiodescription, 14 langues.",
+    "zh-Hant": "讓全盲玩家能完整遊玩《Gibbous - A Cthulhu Adventure》：螢幕閱讀器語音、完整鍵盤操作、口述影像，支援 14 種語言。"
+  },
+  "stores": {
+    "steam": [
+      "914020"
+    ],
+    "gog": [
+      "1376056537"
+    ],
+    "epic": []
+  },
+  "gameCheck": {
+    "anyOf": [
+      [
+        "Gibbous - A Cthulhu Adventure.exe"
+      ]
+    ]
+  },
+  "gameExe": "Gibbous - A Cthulhu Adventure.exe",
+  "asset": {
+    "include": [
+      "GibbousAccess-*.zip"
+    ],
+    "exclude": []
+  },
+  "install": {
+    "type": "setup",
+    "setup": {
+      "path": "GibbousAccessSetup.exe",
+      "silentArgs": "--silent --dir \"{gameDir}\"",
+      "successExitCodes": [
+        0
+      ],
+      "uninstall": {
+        "method": "setupArgs",
+        "args": "--silent --action uninstall --dir \"{gameDir}\"",
+        "successExitCodes": [
+          0
+        ]
+      }
+    }
+  },
+  "installedCheck": {
+    "files": [
+      "version.dll",
+      "A11y/GibbousAccess.dll"
+    ],
+    "knownHashes": [
+      {
+        "file": "A11y/GibbousAccess.dll",
+        "sha256": "2c47a7ee9247a10abd2bca474c0bf0f0175912429a1b8bf6366643bff2f9a941",
+        "version": "1.0.2"
+      },
+      {
+        "file": "A11y/GibbousAccess.dll",
+        "sha256": "1b5a995158679c9db2c73b8187861627383596d291e80d56dd05134a668c2685",
+        "version": "1.0.1"
+      },
+      {
+        "file": "A11y/GibbousAccess.dll",
+        "sha256": "d203f1d598bfc0d7f7f5ff5642107eaa57c6178abb97e9856bb805052d4eaaf4",
+        "version": "1.0.0"
+      }
+    ]
+  },
+  "processNames": [
+    "Gibbous - A Cthulhu Adventure"
+  ],
+  "readme": "Gibbous accessibility readme.html"
+}

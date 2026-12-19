@@ -1,0 +1,87 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Lirin111/LirinsWorkshop/main/catalog/workshop.schema.json",
+  "schemaVersion": 1,
+  "id": "broken-sword-reforged-access",
+  "name": "Broken Sword Reforged Access",
+  "gameName": "Broken Sword - Shadow of the Templars: Reforged",
+  "repo": "BrokenSwordReforgedAccess",
+  "description": {
+    "en": "Makes Broken Sword - Shadow of the Templars: Reforged fully playable for blind players: screen reader speech, keyboard and controller play, audio descriptions, 12 languages.",
+    "pl": "Sprawia, że Broken Sword - Shadow of the Templars: Reforged jest w pełni grywalny dla osób niewidomych: mowa czytnika ekranu, gra klawiaturą i padem, audiodeskrypcja, 12 języków.",
+    "fr": "Rend Broken Sword - Shadow of the Templars: Reforged entièrement jouable pour les joueurs aveugles : synthèse vocale par le lecteur d'écran, jeu au clavier et à la manette, audiodescription, 12 langues.",
+    "zh-Hant": "讓全盲玩家能完整遊玩《斷劍：聖殿騎士之影 重鑄版》：螢幕閱讀器語音、鍵盤與手把操作、口述影像，支援 12 種語言。"
+  },
+  "stores": {
+    "steam": [
+      "2544110"
+    ],
+    "gog": [
+      "1612971969"
+    ],
+    "epic": []
+  },
+  "gameCheck": {
+    "anyOf": [
+      [
+        "BS1R.exe"
+      ]
+    ]
+  },
+  "gameExe": "BS1R.exe",
+  "asset": {
+    "include": [
+      "BrokenSwordReforgedAccess-*.zip"
+    ],
+    "exclude": []
+  },
+  "install": {
+    "type": "setup",
+    "setup": {
+      "path": "BS1RAccessSetup.exe",
+      "silentArgs": "\"/install={gameDir}\" \"/log={logFile}\" /lang={lang}",
+      "languageMap": {
+        "en": "en",
+        "pl": "pl",
+        "fr": "fr",
+        "zh-Hant": "zht"
+      },
+      "successExitCodes": [
+        0
+      ],
+      "uninstall": {
+        "method": "setupArgs",
+        "args": "\"/uninstall={gameDir}\"",
+        "successExitCodes": [
+          0
+        ]
+      }
+    }
+  },
+  "installedCheck": {
+    "files": [
+      "version.dll",
+      "A11y/install.txt"
+    ],
+    "knownHashes": [
+      {
+        "file": "version.dll",
+        "sha256": "237efcebf27537709ed1a8e5d48c9cb2fdd170a16072daf8601dea0b1a4d7a6d",
+        "version": "1.1.0"
+      },
+      {
+        "file": "version.dll",
+        "sha256": "5d6419b44380f2c66fe318b88ccbc1fa7363823dd42a2c94c9aabd3382ccaa52",
+        "version": "1.0.1"
+      },
+      {
+        "file": "version.dll",
+        "sha256": "681ad7cf35bbd08cfd0fcb4fc5b177b7d88aca838e584c102891f06b586be81e",
+        "version": "1.0"
+      }
+    ]
+  },
+  "processNames": [
+    "BS1R"
+  ],
+  "readme": "readme.html"
+}

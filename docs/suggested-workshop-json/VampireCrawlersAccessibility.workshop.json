@@ -1,0 +1,79 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Lirin111/LirinsWorkshop/main/catalog/workshop.schema.json",
+  "schemaVersion": 1,
+  "id": "vampire-crawlers-accessibility",
+  "name": "Vampire Crawlers Accessibility",
+  "gameName": "Vampire Crawlers",
+  "repo": "VampireCrawlersAccessibility",
+  "description": {
+    "en": "Full accessibility mod for Vampire Crawlers for totally blind players. MelonLoader is included.",
+    "pl": "Pełna modyfikacja dostępności Vampire Crawlers dla całkowicie niewidomych graczy. MelonLoader jest dołączony.",
+    "fr": "Mod d'accessibilité complet de Vampire Crawlers pour les joueurs totalement aveugles. MelonLoader est inclus.",
+    "zh-Hant": "為全盲玩家打造的《Vampire Crawlers》完整無障礙模組。已內含 MelonLoader。"
+  },
+  "stores": {
+    "steam": [
+      "3265700"
+    ],
+    "gog": [],
+    "epic": []
+  },
+  "gameCheck": {
+    "anyOf": [
+      [
+        "Vampire Crawlers.exe",
+        "GameAssembly.dll"
+      ]
+    ]
+  },
+  "gameExe": "Vampire Crawlers.exe",
+  "asset": {
+    "include": [
+      "VC_Access*.zip",
+      "*.zip"
+    ],
+    "exclude": []
+  },
+  "install": {
+    "type": "extract",
+    "skip": [
+      "MelonLoader/Latest.log",
+      "MelonLoader/Logs/**",
+      "readme.html",
+      "changelog.txt"
+    ],
+    "stripTopFolder": true
+  },
+  "loader": {
+    "name": "MelonLoader",
+    "version": "0.7.3",
+    "architecture": "x64",
+    "included": true
+  },
+  "installedCheck": {
+    "files": [
+      "Mods/VampireCrawlersAccessibility.dll"
+    ],
+    "knownHashes": [
+      {
+        "file": "Mods/VampireCrawlersAccessibility.dll",
+        "sha256": "2af82c61c3ab2b007694089c87969478056897204f0f1a4cfadfed3715edbf11",
+        "version": "1.2"
+      },
+      {
+        "file": "Mods/VampireCrawlersAccessibility.dll",
+        "sha256": "386b884b0f97162ec269932644f3dc15c3bec00aae98474d19c258ef9f9df9ec",
+        "version": "1.0"
+      }
+    ]
+  },
+  "keepOnUpdate": [
+    "UserData/MelonPreferences.cfg",
+    "UserData/Loader.cfg",
+    "UserData/VampireCrawlersAccessibility/**"
+  ],
+  "processNames": [
+    "Vampire Crawlers"
+  ],
+  "readme": "readme.html"
+}

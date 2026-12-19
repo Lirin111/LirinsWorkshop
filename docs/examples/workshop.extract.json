@@ -1,0 +1,68 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Lirin111/LirinsWorkshop/main/catalog/workshop.schema.json",
+  "schemaVersion": 1,
+  "id": "example-extract-access",
+  "name": "Example Extract Access",
+  "gameName": "Example Game",
+  "repo": "ExampleGameAccess",
+  "description": {
+    "en": "Makes Example Game fully playable for blind players.",
+    "pl": "Sprawia, że Example Game jest w pełni grywalny dla osób niewidomych.",
+    "fr": "Rend Example Game entièrement jouable pour les joueurs aveugles.",
+    "zh-Hant": "讓全盲玩家能完整遊玩 Example Game。"
+  },
+  "stores": {
+    "steam": [
+      "123456"
+    ],
+    "gog": [],
+    "epic": []
+  },
+  "gameCheck": {
+    "anyOf": [
+      [
+        "ExampleGame.exe"
+      ]
+    ]
+  },
+  "gameExe": "ExampleGame.exe",
+  "asset": {
+    "include": [
+      "ExampleGameAccess-*.zip"
+    ],
+    "exclude": []
+  },
+  "install": {
+    "type": "extract",
+    "stripTopFolder": true,
+    "skip": [
+      "MelonLoader/Latest.log",
+      "MelonLoader/Logs/**",
+      "README.md"
+    ]
+  },
+  "loader": {
+    "name": "MelonLoader",
+    "version": "0.7.3",
+    "architecture": "x64",
+    "included": true
+  },
+  "installedCheck": {
+    "files": [
+      "Mods/ExampleGameAccess.dll"
+    ]
+  },
+  "keepOnUpdate": [
+    "UserData/**"
+  ],
+  "processNames": [
+    "ExampleGame"
+  ],
+  "readme": "README.md",
+  "notes": {
+    "en": "Turn on subtitles in the game's options.",
+    "pl": "Włącz napisy w opcjach gry.",
+    "fr": "Activez les sous-titres dans les options du jeu.",
+    "zh-Hant": "請在遊戲選項中開啟字幕。"
+  }
+}

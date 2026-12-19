@@ -15,6 +15,7 @@ public static class Dialogs
         if (DialogLogFile is not null) File.AppendAllText(DialogLogFile, $"{title}: {text}{Environment.NewLine}");
         if (BaseForm.TestMode)
         {
+            // Test mode always uses the simple form, so tests can read and answer it.
             using var q = new QuestionForm(title, text, buttons, defaultIndex, cancelIndex);
             await BaseForm.ShowModalAsync(q, owner);
             return q.Chosen < 0 ? cancelIndex : q.Chosen;

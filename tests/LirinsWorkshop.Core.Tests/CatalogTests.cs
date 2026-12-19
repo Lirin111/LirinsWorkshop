@@ -30,7 +30,7 @@ public class CatalogTests
     [Fact]
     public void AllCatalogRecipesMatchTheJsonSchema()
     {
-        var schema = JsonSchema.FromText(File.ReadAllText(Path.Combine(Base, "catalog", "workshop.schema.json")));
+        var schema = SchemaHolder.Schema;
         foreach (var m in Catalog.Mods)
         {
             var result = schema.Evaluate(m, new EvaluationOptions { OutputFormat = OutputFormat.List });

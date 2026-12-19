@@ -1,0 +1,70 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Lirin111/LirinsWorkshop/main/catalog/workshop.schema.json",
+  "schemaVersion": 1,
+  "id": "the-longest-journey-access",
+  "name": "The Longest Journey Access",
+  "gameName": "The Longest Journey",
+  "repo": "The-Longest-Journey-Access",
+  "description": {
+    "en": "Makes The Longest Journey fully playable for blind players: keyboard-only play, screen reader speech and audio descriptions, in 13 languages. It installs its own modified ScummVM and does not change the game folder.",
+    "pl": "Sprawia, że The Longest Journey jest w pełni grywalny dla osób niewidomych: gra tylko z klawiatury, mowa czytnika ekranu i audiodeskrypcja w 13 językach. Instaluje własny, zmodyfikowany ScummVM i nie zmienia folderu gry.",
+    "fr": "Rend The Longest Journey entièrement jouable pour les joueurs aveugles : jeu uniquement au clavier, synthèse vocale par le lecteur d'écran et audiodescription, en 13 langues. Il installe sa propre version modifiée de ScummVM et ne modifie pas le dossier du jeu.",
+    "zh-Hant": "讓全盲玩家能完整遊玩《The Longest Journey》：只用鍵盤操作、螢幕閱讀器語音與口述影像，支援 13 種語言。它會安裝自己修改過的 ScummVM，不會更動遊戲資料夾。"
+  },
+  "stores": {
+    "steam": [
+      "6310"
+    ],
+    "gog": [
+      "1207658794"
+    ],
+    "epic": []
+  },
+  "gameCheck": {
+    "anyOf": [
+      [
+        "x.xarc",
+        "chapters.ini"
+      ]
+    ]
+  },
+  "asset": {
+    "include": [
+      "TLJAccess-v*.zip"
+    ],
+    "exclude": [
+      "*source*"
+    ]
+  },
+  "install": {
+    "type": "setup",
+    "setup": {
+      "path": "TLJAccess-Setup.exe",
+      "silentArgs": null,
+      "successExitCodes": [
+        0
+      ],
+      "uninstall": {
+        "method": "registry",
+        "registryKey": "TLJAccess",
+        "successExitCodes": [
+          0
+        ]
+      }
+    }
+  },
+  "installedCheck": {
+    "registryKey": "TLJAccess"
+  },
+  "processNames": [
+    "scummvm"
+  ],
+  "notes": {
+    "en": "The Longest Journey Access is started from its own shortcut, The Longest Journey Access, in the Start menu or on the desktop, not from Steam or GOG.",
+    "pl": "The Longest Journey Access uruchamia się z własnego skrótu The Longest Journey Access w menu Start lub na pulpicie, a nie ze Steama ani GOG.",
+    "fr": "The Longest Journey Access se lance depuis son propre raccourci, The Longest Journey Access, dans le menu Démarrer ou sur le Bureau, et non depuis Steam ou GOG.",
+    "zh-Hant": "請從開始功能表或桌面上的「The Longest Journey Access」捷徑啟動，而不是從 Steam 或 GOG 啟動。"
+  },
+  "readme": "README.html",
+  "playable": false
+}

@@ -1,0 +1,108 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Lirin111/LirinsWorkshop/main/catalog/workshop.schema.json",
+  "schemaVersion": 1,
+  "id": "jitsu-squad-accessibility",
+  "name": "Jitsu Squad Accessibility",
+  "gameName": "Jitsu Squad",
+  "repo": "jitsu-squad-accessibility",
+  "description": {
+    "en": "Full screen reader and audio cue support for Jitsu Squad: menus, dialogue, combat information and spatial audio cues.",
+    "pl": "Pełna obsługa czytnika ekranu i sygnałów dźwiękowych w Jitsu Squad: menu, dialogi, informacje o walce i przestrzenne sygnały dźwiękowe.",
+    "fr": "Prise en charge complète du lecteur d'écran et des repères sonores dans Jitsu Squad : menus, dialogues, informations de combat et repères sonores spatialisés.",
+    "zh-Hant": "為《Jitsu Squad》加入完整的螢幕閱讀器與音效提示支援：選單、對話、戰鬥資訊與空間音效提示。"
+  },
+  "stores": {
+    "steam": [
+      "1522080"
+    ],
+    "gog": [],
+    "epic": []
+  },
+  "gameCheck": {
+    "anyOf": [
+      [
+        "Jitsu Squad.exe",
+        "data.win"
+      ]
+    ]
+  },
+  "gameExe": "Jitsu Squad.exe",
+  "asset": {
+    "include": [
+      "JitsuSquad_Accessibility_Installer.zip"
+    ],
+    "exclude": []
+  },
+  "install": {
+    "type": "setup",
+    "compatibleFiles": [
+      {
+        "file": "data.win",
+        "sha256": [
+          "51416266b0c08c2605788bae125b6f066ed7dbdc99071b47b27c95647a9f8195",
+          "865ac44079854ed46bac84f77b5905ecaec7aaab2de1816f17300c9f432002dd"
+        ]
+      }
+    ],
+    "setup": {
+      "path": "JitsuSquad_Accessibility_Installer.exe",
+      "silentArgs": null,
+      "successExitCodes": [
+        0
+      ],
+      "uninstall": {
+        "method": "setupArgs",
+        "args": "",
+        "onlyIfHashes": [
+          {
+            "file": "data.win",
+            "sha256": [
+              "865ac44079854ed46bac84f77b5905ecaec7aaab2de1816f17300c9f432002dd"
+            ]
+          },
+          {
+            "file": "data.win.backup",
+            "sha256": [
+              "51416266b0c08c2605788bae125b6f066ed7dbdc99071b47b27c95647a9f8195"
+            ]
+          }
+        ],
+        "hint": {
+          "en": "In that window choose Uninstall / Restore Original, then close it.",
+          "pl": "W tym oknie wybierz Uninstall / Restore Original, a potem je zamknij.",
+          "fr": "Dans cette fenêtre, choisissez Uninstall / Restore Original, puis fermez-la.",
+          "zh-Hant": "請在該視窗選擇「Uninstall / Restore Original」，然後關閉視窗。"
+        },
+        "instructions": {
+          "en": "Jitsu Squad was updated by Steam after the mod was installed, so its old backup must not be restored. To remove the mod, use Steam: in your library open the properties of Jitsu Squad, go to Installed Files and choose Verify integrity of game files.",
+          "pl": "Jitsu Squad został zaktualizowany przez Steam po instalacji moda, więc nie wolno przywracać jego starej kopii zapasowej. Aby usunąć mod, użyj Steama: w bibliotece otwórz właściwości Jitsu Squad, przejdź do Zainstalowanych plików i wybierz Sprawdź spójność plików gry.",
+          "fr": "Jitsu Squad a été mis à jour par Steam après l'installation du mod, son ancienne sauvegarde ne doit donc pas être restaurée. Pour retirer le mod, utilisez Steam : dans votre bibliothèque, ouvrez les propriétés de Jitsu Squad, allez dans Fichiers installés et choisissez Vérifier l'intégrité des fichiers du jeu.",
+          "zh-Hant": "安裝模組後，Steam 已更新過 Jitsu Squad，因此不能還原舊的備份。若要移除模組，請使用 Steam：在收藏庫中開啟 Jitsu Squad 的內容，前往「已安裝檔案」，選擇「驗證遊戲檔案完整性」。"
+        }
+      }
+    }
+  },
+  "installedCheck": {
+    "files": [
+      "tolk_gm.dll"
+    ],
+    "knownHashes": [
+      {
+        "file": "data.win",
+        "sha256": "865ac44079854ed46bac84f77b5905ecaec7aaab2de1816f17300c9f432002dd",
+        "version": "1.0"
+      }
+    ],
+    "activeChecks": [
+      {
+        "file": "data.win",
+        "sha256": [
+          "865ac44079854ed46bac84f77b5905ecaec7aaab2de1816f17300c9f432002dd"
+        ]
+      }
+    ]
+  },
+  "processNames": [
+    "Jitsu Squad"
+  ]
+}
