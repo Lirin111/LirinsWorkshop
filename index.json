@@ -1,11 +1,26 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-19T19:26:04.3510851+00:00",
+  "generated": "2026-12-19T19:52:55.503042+00:00",
   "origin": "index",
   "owner": "Lirin111",
   "app": {
     "repo": "Lirin111/LirinsWorkshop",
     "releases": [
+      {
+        "tag": "v1.0.0",
+        "name": "Lirin's Workshop 1.0.0",
+        "date": "2026-12-19T19:52:23+00:00",
+        "prerelease": false,
+        "notes": "First stable release.\r\n\r\n- Lists every accessibility mod of Lirin111, with its status in words, installed version, newest version and game.\r\n- Finds games in Steam (all libraries), GOG, Epic and chosen folders.\r\n- Installs, updates and uninstalls 18 mods with one key press: mods copied into the game folder, mods that need MelonLoader (installed automatically in the right version and 32 or 64 bit), mods with their own setup program, and Hades II from Thunderstore with Hell2Modding.\r\n- Every installation backs up the files it replaces, is checked afterwards, and is undone completely if anything fails.\r\n- Checks at every start for a new version of itself, mod updates and new mods, and says the result in one sentence.\r\n- New mods appear without a new version of the app.\r\n- Updates itself after asking, and checks the download before installing it.\r\n- English, Polish, French and Traditional Chinese.\r\n- Works completely from the keyboard and with NVDA, JAWS and Narrator.\r\n\r\nDownload: https://github.com/Lirin111/LirinsWorkshop/releases/download/v1.0.0/LirinsWorkshopSetup.exe\r\n\r\nsha256 of LirinsWorkshopSetup.exe: c60d2b2e8ffe01c7c30900839e822575880176d866b59af5b030430b9ecdc3a0\r\n\r\nTo check it in PowerShell: Get-FileHash LirinsWorkshopSetup.exe\r\n",
+        "assets": [
+          {
+            "name": "LirinsWorkshopSetup.exe",
+            "size": 37039387,
+            "url": "https://github.com/Lirin111/LirinsWorkshop/releases/download/v1.0.0/LirinsWorkshopSetup.exe",
+            "sha256": "c60d2b2e8ffe01c7c30900839e822575880176d866b59af5b030430b9ecdc3a0"
+          }
+        ]
+      },
       {
         "tag": "v0.9.1",
         "name": "Lirin's Workshop 0.9.1",
