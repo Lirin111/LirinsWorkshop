@@ -174,6 +174,7 @@ public sealed partial class MainForm : BaseForm
 
     private void WireEvents()
     {
+        Load += (_, _) => PopulateBeforeShowing();
         Shown += async (_, _) => await OnFirstShownAsync();
         _cboShow.SelectedIndexChanged += (_, _) => { if (_entries.Count > 0) RefreshListContents(resort: true); };
         _txtSearch.TextChanged += (_, _) =>
@@ -274,19 +275,21 @@ public sealed partial class MainForm : BaseForm
 
     // ------------------------------------------------------------------ start and checks
 
-    private async Task OnFirstShownAsync()
+    /// <summary>
+    /// Fills the list before the window appears, so that focus arrives on an already selected row and screen readers
+    /// read it once. On the very first start (nothing saved yet) games are detected first, for at most 3 seconds.
+    /// </summary>
+    private void PopulateBeforeShowing()
     {
         var restored = LoadSnapshot();
         _entries = ModCatalog.VisibleMods(_index).Select(m => new ModEntry { Index = m, Recipe = m.GetRecipe(), Newest = ReleaseSelector.Newest(m, _s.Settings.IncludeTestVersions) }).ToList();
         foreach (var e in _entries) e.IsNew = _s.State.NewModIds.Contains(e.Id, StringComparer.OrdinalIgnoreCase);
         if (restored is null)
         {
-            // Very first start: nothing saved yet. Detect games first (local work only, at most 3 seconds) so that the
-            // rows are complete when focus reaches them and screen readers do not read a row twice.
             var settings = _s.Settings;
             var state = _s.State;
             var detect = Task.Run(() => _s.Catalog.Build(_index, settings, state));
-            if (await Task.WhenAny(detect, Task.Delay(3000)) == detect && detect.IsCompletedSuccessfully) _entries = detect.Result;
+            if (detect.Wait(3000) && detect.IsCompletedSuccessfully) _entries = detect.Result;
             else
             {
                 restored = new Dictionary<string, SnapshotRow>(StringComparer.OrdinalIgnoreCase);
@@ -295,9 +298,13 @@ public sealed partial class MainForm : BaseForm
         }
         RefreshListContents(resort: true, snapshot: restored);
         if (_list.Items.Count > 0) { _list.Items[0].Selected = true; _list.Items[0].Focused = true; }
-        // The list is already the active control; focusing it again would make screen readers read the row twice.
-        if (!_list.Focused) FocusControl(_list);
+    }
 
+    private async Task OnFirstShownAsync()
+    {
+        // The list is already the active control with its first row selected; focusing it again would make
+        // screen readers read the row twice.
+        if (!_list.Focused) FocusControl(_list);
         HandlePendingSelfUpdate();
         await RunChecksAsync(userRequested: false);
     }
