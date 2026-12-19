@@ -1,0 +1,11 @@
+bin/
+obj/
+*.user
+.vs/
+.vscode/
+TestResults/
+artifacts/
+publish/
+*.log
+.sixth/
+installer/Output/

@@ -1,0 +1,1467 @@
+{
+  "schemaVersion": 1,
+  "hidden": [
+    "Vampire-Crawlers-Accessibility-",
+    "LirinsWorkshop"
+  ],
+  "mods": [
+    {
+      "schemaVersion": 1,
+      "id": "broken-sword-reforged-access",
+      "name": "Broken Sword Reforged Access",
+      "gameName": "Broken Sword - Shadow of the Templars: Reforged",
+      "repo": "BrokenSwordReforgedAccess",
+      "description": {
+        "en": "Makes Broken Sword - Shadow of the Templars: Reforged fully playable for blind players: screen reader speech, keyboard and controller play, audio descriptions, 12 languages.",
+        "pl": "Sprawia, że Broken Sword - Shadow of the Templars: Reforged jest w pełni grywalny dla osób niewidomych: mowa czytnika ekranu, gra klawiaturą i padem, audiodeskrypcja, 12 języków.",
+        "fr": "Rend Broken Sword - Shadow of the Templars: Reforged entièrement jouable pour les joueurs aveugles : synthèse vocale par le lecteur d'écran, jeu au clavier et à la manette, audiodescription, 12 langues.",
+        "zh-Hant": "讓全盲玩家能完整遊玩《斷劍：聖殿騎士之影 重鑄版》：螢幕閱讀器語音、鍵盤與手把操作、口述影像，支援 12 種語言。"
+      },
+      "stores": {
+        "steam": [
+          "2544110"
+        ],
+        "gog": [
+          "1612971969"
+        ],
+        "epic": []
+      },
+      "gameCheck": {
+        "anyOf": [
+          [
+            "BS1R.exe"
+          ]
+        ]
+      },
+      "gameExe": "BS1R.exe",
+      "asset": {
+        "include": [
+          "BrokenSwordReforgedAccess-*.zip"
+        ],
+        "exclude": []
+      },
+      "install": {
+        "type": "setup",
+        "setup": {
+          "path": "BS1RAccessSetup.exe",
+          "silentArgs": "\"/install={gameDir}\" \"/log={logFile}\" /lang={lang}",
+          "languageMap": {
+            "en": "en",
+            "pl": "pl",
+            "fr": "fr",
+            "zh-Hant": "zht"
+          },
+          "successExitCodes": [
+            0
+          ],
+          "uninstall": {
+            "method": "setupArgs",
+            "args": "\"/uninstall={gameDir}\"",
+            "successExitCodes": [
+              0
+            ]
+          }
+        }
+      },
+      "installedCheck": {
+        "files": [
+          "version.dll",
+          "A11y/install.txt"
+        ],
+        "knownHashes": [
+          {
+            "file": "version.dll",
+            "sha256": "237efcebf27537709ed1a8e5d48c9cb2fdd170a16072daf8601dea0b1a4d7a6d",
+            "version": "1.1.0"
+          },
+          {
+            "file": "version.dll",
+            "sha256": "5d6419b44380f2c66fe318b88ccbc1fa7363823dd42a2c94c9aabd3382ccaa52",
+            "version": "1.0.1"
+          },
+          {
+            "file": "version.dll",
+            "sha256": "681ad7cf35bbd08cfd0fcb4fc5b177b7d88aca838e584c102891f06b586be81e",
+            "version": "1.0"
+          }
+        ]
+      },
+      "processNames": [
+        "BS1R"
+      ],
+      "readme": "readme.html"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "gibbous-access",
+      "name": "Gibbous Access",
+      "gameName": "Gibbous - A Cthulhu Adventure",
+      "repo": "GibbousAccess",
+      "description": {
+        "en": "Makes Gibbous - A Cthulhu Adventure fully playable for blind players: screen reader speech, full keyboard play, audio descriptions, 14 languages.",
+        "pl": "Sprawia, że Gibbous - A Cthulhu Adventure jest w pełni grywalny dla osób niewidomych: mowa czytnika ekranu, pełna obsługa klawiaturą, audiodeskrypcja, 14 języków.",
+        "fr": "Rend Gibbous - A Cthulhu Adventure entièrement jouable pour les joueurs aveugles : synthèse vocale par le lecteur d'écran, jeu entièrement au clavier, audiodescription, 14 langues.",
+        "zh-Hant": "讓全盲玩家能完整遊玩《Gibbous - A Cthulhu Adventure》：螢幕閱讀器語音、完整鍵盤操作、口述影像，支援 14 種語言。"
+      },
+      "stores": {
+        "steam": [
+          "914020"
+        ],
+        "gog": [
+          "1376056537"
+        ],
+        "epic": []
+      },
+      "gameCheck": {
+        "anyOf": [
+          [
+            "Gibbous - A Cthulhu Adventure.exe"
+          ]
+        ]
+      },
+      "gameExe": "Gibbous - A Cthulhu Adventure.exe",
+      "asset": {
+        "include": [
+          "GibbousAccess-*.zip"
+        ],
+        "exclude": []
+      },
+      "install": {
+        "type": "setup",
+        "setup": {
+          "path": "GibbousAccessSetup.exe",
+          "silentArgs": "--silent --dir \"{gameDir}\"",
+          "successExitCodes": [
+            0
+          ],
+          "uninstall": {
+            "method": "setupArgs",
+            "args": "--silent --action uninstall --dir \"{gameDir}\"",
+            "successExitCodes": [
+              0
+            ]
+          }
+        }
+      },
+      "installedCheck": {
+        "files": [
+          "version.dll",
+          "A11y/GibbousAccess.dll"
+        ],
+        "knownHashes": [
+          {
+            "file": "A11y/GibbousAccess.dll",
+            "sha256": "2c47a7ee9247a10abd2bca474c0bf0f0175912429a1b8bf6366643bff2f9a941",
+            "version": "1.0.2"
+          },
+          {
+            "file": "A11y/GibbousAccess.dll",
+            "sha256": "1b5a995158679c9db2c73b8187861627383596d291e80d56dd05134a668c2685",
+            "version": "1.0.1"
+          },
+          {
+            "file": "A11y/GibbousAccess.dll",
+            "sha256": "d203f1d598bfc0d7f7f5ff5642107eaa57c6178abb97e9856bb805052d4eaaf4",
+            "version": "1.0.0"
+          }
+        ]
+      },
+      "processNames": [
+        "Gibbous - A Cthulhu Adventure"
+      ],
+      "readme": "Gibbous accessibility readme.html"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "monkey-island-access",
+      "name": "Monkey Island Access",
+      "gameName": "The Secret of Monkey Island: Special Edition",
+      "repo": "MonkeyIslandAccess",
+      "description": {
+        "en": "Makes The Secret of Monkey Island: Special Edition fully playable for blind players: screen reader speech, full keyboard play in both the Special Edition and classic modes, audio descriptions, 6 languages.",
+        "pl": "Sprawia, że The Secret of Monkey Island: Special Edition jest w pełni grywalny dla osób niewidomych: mowa czytnika ekranu, pełna obsługa klawiaturą w trybie Special Edition i klasycznym, audiodeskrypcja, 6 języków.",
+        "fr": "Rend The Secret of Monkey Island: Special Edition entièrement jouable pour les joueurs aveugles : synthèse vocale par le lecteur d'écran, jeu entièrement au clavier en mode Special Edition et classique, audiodescription, 6 langues.",
+        "zh-Hant": "讓全盲玩家能完整遊玩《猴島小英雄 特別版》：螢幕閱讀器語音、特別版與經典模式皆可完整鍵盤操作、口述影像，支援 6 種語言。"
+      },
+      "stores": {
+        "steam": [
+          "32360"
+        ],
+        "gog": [
+          "1207666253"
+        ],
+        "epic": []
+      },
+      "gameCheck": {
+        "anyOf": [
+          [
+            "MISE.exe"
+          ]
+        ]
+      },
+      "gameExe": "MISE.exe",
+      "asset": {
+        "include": [
+          "MonkeyIslandAccess-*.zip"
+        ],
+        "exclude": []
+      },
+      "install": {
+        "type": "setup",
+        "setup": {
+          "path": "MonkeyIslandAccessibilitySetup.exe",
+          "silentArgs": "/install \"{gameDir}\" /quiet /lang {lang}",
+          "languageMap": {
+            "en": "en",
+            "pl": "pl",
+            "fr": "fr"
+          },
+          "successExitCodes": [
+            0
+          ],
+          "uninstall": {
+            "method": "setupArgs",
+            "args": "/uninstall \"{gameDir}\" /quiet",
+            "successExitCodes": [
+              0
+            ]
+          }
+        }
+      },
+      "installedCheck": {
+        "files": [
+          "d3d9.dll",
+          "A11y/lang/en.json"
+        ],
+        "knownHashes": [
+          {
+            "file": "d3d9.dll",
+            "sha256": "1ee7c9126dc98307eb0c14677979304b32bde673ebe605b2b986aa421db66241",
+            "version": "1.0.1"
+          },
+          {
+            "file": "d3d9.dll",
+            "sha256": "1b4fe0f25d2ed1c626526c54cc76b464c9539e81f7da21bbd3322643678e8097",
+            "version": "1.0"
+          }
+        ]
+      },
+      "processNames": [
+        "MISE"
+      ],
+      "readme": "Monkey Island accessibility readme.html"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "overclocked-access",
+      "name": "Overclocked Access",
+      "gameName": "Overclocked: A History of Violence",
+      "repo": "OverclockedAccess",
+      "description": {
+        "en": "Makes Overclocked: A History of Violence fully playable for blind players, keyboard only, with screen reader speech.",
+        "pl": "Sprawia, że Overclocked: A History of Violence jest w pełni grywalny dla osób niewidomych, tylko z klawiatury, z mową czytnika ekranu.",
+        "fr": "Rend Overclocked: A History of Violence entièrement jouable pour les joueurs aveugles, uniquement au clavier, avec la synthèse vocale du lecteur d'écran.",
+        "zh-Hant": "讓全盲玩家只用鍵盤就能完整遊玩《Overclocked: A History of Violence》，並由螢幕閱讀器朗讀。"
+      },
+      "stores": {
+        "steam": [
+          "339850"
+        ],
+        "gog": [
+          "1438770870"
+        ],
+        "epic": []
+      },
+      "gameCheck": {
+        "anyOf": [
+          [
+            "ocd.exe"
+          ]
+        ]
+      },
+      "gameExe": "ocd.exe",
+      "asset": {
+        "include": [
+          "OverclockedAccess-*.zip"
+        ],
+        "exclude": []
+      },
+      "install": {
+        "type": "setup",
+        "setup": {
+          "path": "OverclockedAccess_Setup.exe",
+          "silentArgs": "/S /noreadme /D=\"{gameDir}\"",
+          "successExitCodes": [
+            0
+          ],
+          "uninstall": {
+            "method": "setupArgs",
+            "args": "/uninstall /S /D=\"{gameDir}\"",
+            "successExitCodes": [
+              0
+            ]
+          }
+        }
+      },
+      "installedCheck": {
+        "files": [
+          "d3d9.dll",
+          "OverclockedAccess.ini"
+        ],
+        "knownHashes": [
+          {
+            "file": "d3d9.dll",
+            "sha256": "a00dedc159cc14671ff598aa9ef93d81c3e043e315434ebe993bb25149d7214f",
+            "version": "1.0"
+          }
+        ]
+      },
+      "processNames": [
+        "ocd",
+        "launcher"
+      ],
+      "readme": "README.html"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "the-longest-journey-access",
+      "name": "The Longest Journey Access",
+      "gameName": "The Longest Journey",
+      "repo": "The-Longest-Journey-Access",
+      "description": {
+        "en": "Makes The Longest Journey fully playable for blind players: keyboard-only play, screen reader speech and audio descriptions, in 13 languages. It installs its own modified ScummVM and does not change the game folder.",
+        "pl": "Sprawia, że The Longest Journey jest w pełni grywalny dla osób niewidomych: gra tylko z klawiatury, mowa czytnika ekranu i audiodeskrypcja w 13 językach. Instaluje własny, zmodyfikowany ScummVM i nie zmienia folderu gry.",
+        "fr": "Rend The Longest Journey entièrement jouable pour les joueurs aveugles : jeu uniquement au clavier, synthèse vocale par le lecteur d'écran et audiodescription, en 13 langues. Il installe sa propre version modifiée de ScummVM et ne modifie pas le dossier du jeu.",
+        "zh-Hant": "讓全盲玩家能完整遊玩《The Longest Journey》：只用鍵盤操作、螢幕閱讀器語音與口述影像，支援 13 種語言。它會安裝自己修改過的 ScummVM，不會更動遊戲資料夾。"
+      },
+      "stores": {
+        "steam": [
+          "6310"
+        ],
+        "gog": [
+          "1207658794"
+        ],
+        "epic": []
+      },
+      "gameCheck": {
+        "anyOf": [
+          [
+            "x.xarc",
+            "chapters.ini"
+          ]
+        ]
+      },
+      "asset": {
+        "include": [
+          "TLJAccess-v*.zip"
+        ],
+        "exclude": [
+          "*source*"
+        ]
+      },
+      "install": {
+        "type": "setup",
+        "setup": {
+          "path": "TLJAccess-Setup.exe",
+          "silentArgs": null,
+          "successExitCodes": [
+            0
+          ],
+          "uninstall": {
+            "method": "registry",
+            "registryKey": "TLJAccess",
+            "successExitCodes": [
+              0
+            ]
+          }
+        }
+      },
+      "installedCheck": {
+        "registryKey": "TLJAccess"
+      },
+      "processNames": [
+        "scummvm"
+      ],
+      "notes": {
+        "en": "The Longest Journey Access is started from its own shortcut, The Longest Journey Access, in the Start menu or on the desktop, not from Steam or GOG.",
+        "pl": "The Longest Journey Access uruchamia się z własnego skrótu The Longest Journey Access w menu Start lub na pulpicie, a nie ze Steama ani GOG.",
+        "fr": "The Longest Journey Access se lance depuis son propre raccourci, The Longest Journey Access, dans le menu Démarrer ou sur le Bureau, et non depuis Steam ou GOG.",
+        "zh-Hant": "請從開始功能表或桌面上的「The Longest Journey Access」捷徑啟動，而不是從 Steam 或 GOG 啟動。"
+      },
+      "readme": "README.html"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "witcher-access",
+      "name": "Witcher Access",
+      "gameName": "The Witcher: Enhanced Edition",
+      "repo": "WitcherAccess",
+      "description": {
+        "en": "Accessibility mod for blind players of The Witcher: Enhanced Edition. The mod also checks for its own updates when the game starts.",
+        "pl": "Modyfikacja dostępności dla niewidomych graczy The Witcher: Enhanced Edition. Mod sprawdza też własne aktualizacje przy uruchomieniu gry.",
+        "fr": "Mod d'accessibilité pour les joueurs aveugles de The Witcher: Enhanced Edition. Le mod vérifie aussi ses propres mises à jour au lancement du jeu.",
+        "zh-Hant": "為全盲玩家打造的《巫師 加強版》無障礙模組。遊戲啟動時，模組也會自行檢查更新。"
+      },
+      "stores": {
+        "steam": [
+          "20900"
+        ],
+        "gog": [
+          "1207658924"
+        ],
+        "epic": []
+      },
+      "gameCheck": {
+        "anyOf": [
+          [
+            "System/witcher.exe"
+          ]
+        ]
+      },
+      "gameExe": "System/witcher.exe",
+      "asset": {
+        "include": [
+          "WitcherAccess_*.zip"
+        ],
+        "exclude": []
+      },
+      "install": {
+        "type": "setup",
+        "setup": {
+          "path": "WitcherAccessSetup.exe",
+          "silentArgs": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /NOCANCEL /NOCLOSEAPPLICATIONS /NORESTARTAPPLICATIONS /LANG={lang} \"/DIR={gameDir}\" \"/LOG={logFile}\"",
+          "languageMap": {
+            "en": "en",
+            "pl": "pl",
+            "fr": "fr"
+          },
+          "successExitCodes": [
+            0
+          ],
+          "needsAdmin": true,
+          "uninstall": {
+            "method": "registry",
+            "registryKey": "{6E2B1C4F-3A9D-4E57-9B0C-7A51D2E8F903}_is1",
+            "args": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+            "successExitCodes": [
+              0
+            ]
+          }
+        }
+      },
+      "installedCheck": {
+        "files": [
+          "System/WitcherAccess.asi"
+        ],
+        "registryKey": "{6E2B1C4F-3A9D-4E57-9B0C-7A51D2E8F903}_is1",
+        "knownHashes": [
+          {
+            "file": "System/WitcherAccess.asi",
+            "sha256": "d82d91299a1fd17b6e98fa27fdcf842ef7850dae7ede63fba07dcef43a40273a",
+            "version": "1.0.3"
+          }
+        ]
+      },
+      "processNames": [
+        "witcher"
+      ],
+      "notes": {
+        "en": "Windows asks for administrator rights while this mod installs. That is expected for this mod.",
+        "pl": "Podczas instalacji tego moda Windows prosi o uprawnienia administratora. Tak ma być w przypadku tego moda.",
+        "fr": "Windows demande les droits d'administrateur pendant l'installation de ce mod. C'est normal pour ce mod.",
+        "zh-Hant": "安裝這個模組時，Windows 會要求系統管理員權限，這是正常的。"
+      },
+      "readme": "WitcherAccess_README.html"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "jitsu-squad-accessibility",
+      "name": "Jitsu Squad Accessibility",
+      "gameName": "Jitsu Squad",
+      "repo": "jitsu-squad-accessibility",
+      "description": {
+        "en": "Full screen reader and audio cue support for Jitsu Squad: menus, dialogue, combat information and spatial audio cues.",
+        "pl": "Pełna obsługa czytnika ekranu i sygnałów dźwiękowych w Jitsu Squad: menu, dialogi, informacje o walce i przestrzenne sygnały dźwiękowe.",
+        "fr": "Prise en charge complète du lecteur d'écran et des repères sonores dans Jitsu Squad : menus, dialogues, informations de combat et repères sonores spatialisés.",
+        "zh-Hant": "為《Jitsu Squad》加入完整的螢幕閱讀器與音效提示支援：選單、對話、戰鬥資訊與空間音效提示。"
+      },
+      "stores": {
+        "steam": [
+          "1522080"
+        ],
+        "gog": [],
+        "epic": []
+      },
+      "gameCheck": {
+        "anyOf": [
+          [
+            "Jitsu Squad.exe",
+            "data.win"
+          ]
+        ]
+      },
+      "gameExe": "Jitsu Squad.exe",
+      "asset": {
+        "include": [
+          "JitsuSquad_Accessibility_Installer.zip"
+        ],
+        "exclude": []
+      },
+      "install": {
+        "type": "setup",
+        "compatibleFiles": [
+          {
+            "file": "data.win",
+            "sha256": [
+              "51416266b0c08c2605788bae125b6f066ed7dbdc99071b47b27c95647a9f8195",
+              "865ac44079854ed46bac84f77b5905ecaec7aaab2de1816f17300c9f432002dd"
+            ]
+          }
+        ],
+        "setup": {
+          "path": "JitsuSquad_Accessibility_Installer.exe",
+          "silentArgs": null,
+          "successExitCodes": [
+            0
+          ],
+          "uninstall": {
+            "method": "setupArgs",
+            "args": "",
+            "onlyIfHashes": [
+              {
+                "file": "data.win",
+                "sha256": [
+                  "865ac44079854ed46bac84f77b5905ecaec7aaab2de1816f17300c9f432002dd"
+                ]
+              },
+              {
+                "file": "data.win.backup",
+                "sha256": [
+                  "51416266b0c08c2605788bae125b6f066ed7dbdc99071b47b27c95647a9f8195"
+                ]
+              }
+            ],
+            "hint": {
+              "en": "In that window choose Uninstall / Restore Original, then close it.",
+              "pl": "W tym oknie wybierz Uninstall / Restore Original, a potem je zamknij.",
+              "fr": "Dans cette fenêtre, choisissez Uninstall / Restore Original, puis fermez-la.",
+              "zh-Hant": "請在該視窗選擇「Uninstall / Restore Original」，然後關閉視窗。"
+            },
+            "instructions": {
+              "en": "Jitsu Squad was updated by Steam after the mod was installed, so its old backup must not be restored. To remove the mod, use Steam: in your library open the properties of Jitsu Squad, go to Installed Files and choose Verify integrity of game files.",
+              "pl": "Jitsu Squad został zaktualizowany przez Steam po instalacji moda, więc nie wolno przywracać jego starej kopii zapasowej. Aby usunąć mod, użyj Steama: w bibliotece otwórz właściwości Jitsu Squad, przejdź do Zainstalowanych plików i wybierz Sprawdź spójność plików gry.",
+              "fr": "Jitsu Squad a été mis à jour par Steam après l'installation du mod, son ancienne sauvegarde ne doit donc pas être restaurée. Pour retirer le mod, utilisez Steam : dans votre bibliothèque, ouvrez les propriétés de Jitsu Squad, allez dans Fichiers installés et choisissez Vérifier l'intégrité des fichiers du jeu.",
+              "zh-Hant": "安裝模組後，Steam 已更新過 Jitsu Squad，因此不能還原舊的備份。若要移除模組，請使用 Steam：在收藏庫中開啟 Jitsu Squad 的內容，前往「已安裝檔案」，選擇「驗證遊戲檔案完整性」。"
+            }
+          }
+        }
+      },
+      "installedCheck": {
+        "files": [
+          "tolk_gm.dll"
+        ],
+        "knownHashes": [
+          {
+            "file": "data.win",
+            "sha256": "865ac44079854ed46bac84f77b5905ecaec7aaab2de1816f17300c9f432002dd",
+            "version": "1.0"
+          }
+        ],
+        "activeChecks": [
+          {
+            "file": "data.win",
+            "sha256": [
+              "865ac44079854ed46bac84f77b5905ecaec7aaab2de1816f17300c9f432002dd"
+            ]
+          }
+        ]
+      },
+      "processNames": [
+        "Jitsu Squad"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "marvel-cosmic-invasion-accessibility",
+      "name": "MARVEL Cosmic Invasion Accessibility",
+      "gameName": "MARVEL Cosmic Invasion",
+      "repo": "MarvelCosmicInvasion-Accessibility",
+      "description": {
+        "en": "Screen reader accessibility mod for MARVEL Cosmic Invasion. It patches the game, so after a game update it must be installed again.",
+        "pl": "Modyfikacja dostępności z obsługą czytnika ekranu dla MARVEL Cosmic Invasion. Modyfikuje pliki gry, więc po aktualizacji gry trzeba ją zainstalować ponownie.",
+        "fr": "Mod d'accessibilité avec lecteur d'écran pour MARVEL Cosmic Invasion. Il modifie le jeu, il faut donc le réinstaller après une mise à jour du jeu.",
+        "zh-Hant": "為《MARVEL Cosmic Invasion》提供螢幕閱讀器支援的無障礙模組。它會修改遊戲檔案，因此遊戲更新後需要重新安裝。"
+      },
+      "stores": {
+        "steam": [
+          "2753970"
+        ],
+        "gog": [],
+        "epic": []
+      },
+      "gameCheck": {
+        "anyOf": [
+          [
+            "Game.exe",
+            "ParisEngine.dll",
+            "Launcher.exe"
+          ]
+        ]
+      },
+      "gameExe": "Game.exe",
+      "asset": {
+        "include": [
+          "MCIAccessibilityInstaller.exe"
+        ],
+        "exclude": []
+      },
+      "install": {
+        "type": "setup",
+        "setup": {
+          "path": "",
+          "silentArgs": null,
+          "successExitCodes": [
+            0
+          ],
+          "uninstall": {
+            "method": "manual",
+            "instructions": {
+              "en": "This mod has no uninstaller. To remove it, use Steam: in your library open the properties of MARVEL Cosmic Invasion, go to Installed Files and choose Verify integrity of game files. The mod's files that stay in the folder are not used any more.",
+              "pl": "Ten mod nie ma deinstalatora. Aby go usunąć, użyj Steama: w bibliotece otwórz właściwości MARVEL Cosmic Invasion, przejdź do Zainstalowanych plików i wybierz Sprawdź spójność plików gry. Pliki moda, które zostaną w folderze, nie będą już używane.",
+              "fr": "Ce mod n'a pas de programme de désinstallation. Pour le retirer, utilisez Steam : dans votre bibliothèque, ouvrez les propriétés de MARVEL Cosmic Invasion, allez dans Fichiers installés et choisissez Vérifier l'intégrité des fichiers du jeu. Les fichiers du mod qui restent dans le dossier ne sont plus utilisés.",
+              "zh-Hant": "這個模組沒有解除安裝程式。若要移除，請使用 Steam：在收藏庫中開啟 MARVEL Cosmic Invasion 的內容，前往「已安裝檔案」，選擇「驗證遊戲檔案完整性」。留在資料夾中的模組檔案將不再被使用。"
+            }
+          }
+        }
+      },
+      "installedCheck": {
+        "files": [
+          "AccessibilityMod.dll"
+        ],
+        "knownHashes": [
+          {
+            "file": "AccessibilityMod.dll",
+            "sha256": "fac6a96d6d2ae579489068c4ecc5ccfd931e507cf7096be7f54d3894cda443d7",
+            "version": "1.0.0"
+          }
+        ],
+        "activeChecks": [
+          {
+            "file": "Game.exe",
+            "contains": "AccessibilityMod"
+          }
+        ]
+      },
+      "processNames": [
+        "Game",
+        "Launcher"
+      ],
+      "readme": "https://github.com/Lirin111/MarvelCosmicInvasion-Accessibility#readme"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "tmnt-shredders-revenge-accessibility",
+      "name": "TMNT: Shredder's Revenge Accessibility",
+      "gameName": "Teenage Mutant Ninja Turtles: Shredder's Revenge",
+      "repo": "tmnt-shredders-revenge-accessibility",
+      "description": {
+        "en": "Screen reader and audio cue accessibility mod for TMNT: Shredder's Revenge. It patches the game, so after a game update it must be installed again.",
+        "pl": "Modyfikacja dostępności z czytnikiem ekranu i sygnałami dźwiękowymi dla TMNT: Shredder's Revenge. Modyfikuje pliki gry, więc po aktualizacji gry trzeba ją zainstalować ponownie.",
+        "fr": "Mod d'accessibilité avec lecteur d'écran et repères sonores pour TMNT: Shredder's Revenge. Il modifie le jeu, il faut donc le réinstaller après une mise à jour du jeu.",
+        "zh-Hant": "為《忍者龜：施瑞德的復仇》提供螢幕閱讀器與音效提示的無障礙模組。它會修改遊戲檔案，因此遊戲更新後需要重新安裝。"
+      },
+      "stores": {
+        "steam": [
+          "1361510"
+        ],
+        "gog": [],
+        "epic": []
+      },
+      "gameCheck": {
+        "anyOf": [
+          [
+            "TMNT.exe",
+            "ParisEngine.dll"
+          ]
+        ]
+      },
+      "gameExe": "TMNT.exe",
+      "asset": {
+        "include": [
+          "TMNTAccessibilityInstaller.exe"
+        ],
+        "exclude": []
+      },
+      "install": {
+        "type": "setup",
+        "setup": {
+          "path": "",
+          "silentArgs": null,
+          "successExitCodes": [
+            0
+          ],
+          "moveAsideWhenInactive": [
+            "TMNT.exe.orig"
+          ],
+          "uninstall": {
+            "method": "manual",
+            "instructions": {
+              "en": "This mod has no uninstaller. To remove it, use Steam: in your library open the properties of Teenage Mutant Ninja Turtles: Shredder's Revenge, go to Installed Files and choose Verify integrity of game files. The mod's files that stay in the folder are not used any more.",
+              "pl": "Ten mod nie ma deinstalatora. Aby go usunąć, użyj Steama: w bibliotece otwórz właściwości Teenage Mutant Ninja Turtles: Shredder's Revenge, przejdź do Zainstalowanych plików i wybierz Sprawdź spójność plików gry. Pliki moda, które zostaną w folderze, nie będą już używane.",
+              "fr": "Ce mod n'a pas de programme de désinstallation. Pour le retirer, utilisez Steam : dans votre bibliothèque, ouvrez les propriétés de Teenage Mutant Ninja Turtles: Shredder's Revenge, allez dans Fichiers installés et choisissez Vérifier l'intégrité des fichiers du jeu. Les fichiers du mod qui restent dans le dossier ne sont plus utilisés.",
+              "zh-Hant": "這個模組沒有解除安裝程式。若要移除，請使用 Steam：在收藏庫中開啟《忍者龜：施瑞德的復仇》的內容，前往「已安裝檔案」，選擇「驗證遊戲檔案完整性」。留在資料夾中的模組檔案將不再被使用。"
+            }
+          }
+        }
+      },
+      "installedCheck": {
+        "files": [
+          "AccessibilityMod.dll"
+        ],
+        "knownHashes": [
+          {
+            "file": "AccessibilityMod.dll",
+            "sha256": "5a480ba6257df9168406785255b6a165ef27c4c069734e87ed948bf6270f09b2",
+            "version": "1.0.0"
+          }
+        ],
+        "activeChecks": [
+          {
+            "file": "TMNT.exe",
+            "contains": "AccessibilityMod"
+          }
+        ]
+      },
+      "processNames": [
+        "TMNT"
+      ],
+      "readme": "https://github.com/Lirin111/tmnt-shredders-revenge-accessibility#readme"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "the-drifter-accessibility",
+      "name": "The Drifter Accessibility Mod",
+      "gameName": "The Drifter",
+      "repo": "the-drifter-accessibility-mod",
+      "description": {
+        "en": "Full screen reader support for The Drifter: menus, dialogue, hotspots, inventory, chapter titles and the travel map. MelonLoader is included.",
+        "pl": "Pełna obsługa czytnika ekranu w The Drifter: menu, dialogi, aktywne punkty, ekwipunek, tytuły rozdziałów i mapa podróży. MelonLoader jest dołączony.",
+        "fr": "Prise en charge complète du lecteur d'écran dans The Drifter : menus, dialogues, points d'intérêt, inventaire, titres de chapitres et carte de voyage. MelonLoader est inclus.",
+        "zh-Hant": "為《The Drifter》加入完整的螢幕閱讀器支援：選單、對話、互動點、物品欄、章節標題與旅行地圖。已內含 MelonLoader。"
+      },
+      "stores": {
+        "steam": [
+          "1170570"
+        ],
+        "gog": [
+          "1629486561"
+        ],
+        "epic": []
+      },
+      "gameCheck": {
+        "anyOf": [
+          [
+            "TheDrifter.exe"
+          ]
+        ]
+      },
+      "gameExe": "TheDrifter.exe",
+      "asset": {
+        "include": [
+          "TheDrifterAccessibility-*.zip"
+        ],
+        "exclude": []
+      },
+      "install": {
+        "type": "extract",
+        "skip": [
+          "MelonLoader/Latest.log",
+          "MelonLoader/Logs/**",
+          "README.md"
+        ],
+        "stripTopFolder": true
+      },
+      "loader": {
+        "name": "MelonLoader",
+        "version": "0.7.1",
+        "architecture": "x64",
+        "included": true
+      },
+      "installedCheck": {
+        "files": [
+          "Mods/TheDrifterAccessibility.dll"
+        ],
+        "knownHashes": [
+          {
+            "file": "Mods/TheDrifterAccessibility.dll",
+            "sha256": "fd2ea1f24a0ddb7d88483d06e88070a93a028e7a45d8f932c2883b0e2d8f0329",
+            "version": "1.0.2"
+          },
+          {
+            "file": "Mods/TheDrifterAccessibility.dll",
+            "sha256": "61ab4dc6e4d8db888e632051a8d3443479daf1b97a1bc631d5eff3e2d777d972",
+            "version": "1.0.1"
+          },
+          {
+            "file": "Mods/TheDrifterAccessibility.dll",
+            "sha256": "8ea9ed9373a8e0be747c1b8337bf616e47c1dfd33a5db510b8609f4335b81e65",
+            "version": "1.0.0"
+          }
+        ]
+      },
+      "keepOnUpdate": [
+        "UserData/**"
+      ],
+      "processNames": [
+        "TheDrifter"
+      ],
+      "readme": "README.md"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "vampire-crawlers-accessibility",
+      "name": "Vampire Crawlers Accessibility",
+      "gameName": "Vampire Crawlers",
+      "repo": "VampireCrawlersAccessibility",
+      "description": {
+        "en": "Full accessibility mod for Vampire Crawlers for totally blind players. MelonLoader is included.",
+        "pl": "Pełna modyfikacja dostępności Vampire Crawlers dla całkowicie niewidomych graczy. MelonLoader jest dołączony.",
+        "fr": "Mod d'accessibilité complet de Vampire Crawlers pour les joueurs totalement aveugles. MelonLoader est inclus.",
+        "zh-Hant": "為全盲玩家打造的《Vampire Crawlers》完整無障礙模組。已內含 MelonLoader。"
+      },
+      "stores": {
+        "steam": [
+          "3265700"
+        ],
+        "gog": [],
+        "epic": []
+      },
+      "gameCheck": {
+        "anyOf": [
+          [
+            "Vampire Crawlers.exe",
+            "GameAssembly.dll"
+          ]
+        ]
+      },
+      "gameExe": "Vampire Crawlers.exe",
+      "asset": {
+        "include": [
+          "VC_Access*.zip",
+          "*.zip"
+        ],
+        "exclude": []
+      },
+      "install": {
+        "type": "extract",
+        "skip": [
+          "MelonLoader/Latest.log",
+          "MelonLoader/Logs/**",
+          "readme.html",
+          "changelog.txt"
+        ],
+        "stripTopFolder": true
+      },
+      "loader": {
+        "name": "MelonLoader",
+        "version": "0.7.3",
+        "architecture": "x64",
+        "included": true
+      },
+      "installedCheck": {
+        "files": [
+          "Mods/VampireCrawlersAccessibility.dll"
+        ],
+        "knownHashes": [
+          {
+            "file": "Mods/VampireCrawlersAccessibility.dll",
+            "sha256": "2af82c61c3ab2b007694089c87969478056897204f0f1a4cfadfed3715edbf11",
+            "version": "1.2"
+          },
+          {
+            "file": "Mods/VampireCrawlersAccessibility.dll",
+            "sha256": "386b884b0f97162ec269932644f3dc15c3bec00aae98474d19c258ef9f9df9ec",
+            "version": "1.0"
+          }
+        ]
+      },
+      "keepOnUpdate": [
+        "UserData/MelonPreferences.cfg",
+        "UserData/Loader.cfg",
+        "UserData/VampireCrawlersAccessibility/**"
+      ],
+      "processNames": [
+        "Vampire Crawlers"
+      ],
+      "readme": "readme.html"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "hand-of-fate-accessibility",
+      "name": "Hand of Fate Accessibility",
+      "gameName": "Hand of Fate",
+      "repo": "Hand-of-Fate-Accessibility",
+      "description": {
+        "en": "Adds full text-to-speech and audio cues to Hand of Fate, with an audio glossary to learn all sounds. Needs MelonLoader 0.5.4, which is installed automatically.",
+        "pl": "Dodaje do Hand of Fate pełną syntezę mowy i sygnały dźwiękowe oraz słownik dźwięków do nauki wszystkich odgłosów. Wymaga MelonLoadera 0.5.4, który instaluje się automatycznie.",
+        "fr": "Ajoute à Hand of Fate une synthèse vocale complète et des repères sonores, avec un glossaire audio pour apprendre tous les sons. Nécessite MelonLoader 0.5.4, installé automatiquement.",
+        "zh-Hant": "為《命運之手》加入完整的文字轉語音與音效提示，並附有音效詞彙表可學習所有聲音。需要 MelonLoader 0.5.4，會自動安裝。"
+      },
+      "stores": {
+        "steam": [
+          "266510"
+        ],
+        "gog": [],
+        "epic": []
+      },
+      "gameCheck": {
+        "anyOf": [
+          [
+            "Hand of Fate.exe"
+          ]
+        ]
+      },
+      "gameExe": "Hand of Fate.exe",
+      "asset": {
+        "include": [
+          "HandOfFateAccessibility-*.zip"
+        ],
+        "exclude": []
+      },
+      "install": {
+        "type": "files",
+        "files": [
+          {
+            "from": "HandOfFateAccessibility.dll",
+            "to": "Mods/"
+          },
+          {
+            "from": "Tolk.dll",
+            "to": ""
+          },
+          {
+            "from": "nvdaControllerClient32.dll",
+            "to": ""
+          },
+          {
+            "from": "SAAPI32.dll",
+            "to": ""
+          }
+        ],
+        "stripTopFolder": true
+      },
+      "loader": {
+        "name": "MelonLoader",
+        "version": "0.5.4",
+        "architecture": "auto",
+        "included": false
+      },
+      "installedCheck": {
+        "files": [
+          "Mods/HandOfFateAccessibility.dll"
+        ],
+        "knownHashes": [
+          {
+            "file": "Mods/HandOfFateAccessibility.dll",
+            "sha256": "2544aff3c3f413e8336597320c299c4d6b7d15b56b737f712a0861d73319fa81",
+            "version": "1.0"
+          }
+        ]
+      },
+      "processNames": [
+        "Hand of Fate"
+      ],
+      "readme": "README.txt"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "hand-of-fate-2-accessibility",
+      "name": "Hand of Fate 2 Accessibility",
+      "gameName": "Hand of Fate 2",
+      "repo": "HandOfFate2-AccessibilityMod",
+      "description": {
+        "en": "Full screen reader support, audio cues and better navigation in Hand of Fate 2 for blind and visually impaired players. MelonLoader is installed automatically.",
+        "pl": "Pełna obsługa czytnika ekranu, sygnały dźwiękowe i lepsza nawigacja w Hand of Fate 2 dla osób niewidomych i słabowidzących. MelonLoader instaluje się automatycznie.",
+        "fr": "Prise en charge complète du lecteur d'écran, repères sonores et meilleure navigation dans Hand of Fate 2 pour les joueurs aveugles et malvoyants. MelonLoader est installé automatiquement.",
+        "zh-Hant": "為全盲與視障玩家在《命運之手 2》中加入完整的螢幕閱讀器支援、音效提示與更好的導覽。MelonLoader 會自動安裝。"
+      },
+      "stores": {
+        "steam": [
+          "456670"
+        ],
+        "gog": [
+          "1819469826"
+        ],
+        "epic": []
+      },
+      "gameCheck": {
+        "anyOf": [
+          [
+            "Hand of Fate 2.exe"
+          ]
+        ]
+      },
+      "gameExe": "Hand of Fate 2.exe",
+      "asset": {
+        "include": [
+          "HandOfFate2_Accessibility_Mod_*.zip",
+          "*.zip"
+        ],
+        "exclude": []
+      },
+      "install": {
+        "type": "files",
+        "files": [
+          {
+            "from": "Mods/HandOfFate2_AccessibilityMod.dll",
+            "to": "Mods/"
+          },
+          {
+            "from": "*.dll",
+            "to": ""
+          }
+        ],
+        "stripTopFolder": true
+      },
+      "loader": {
+        "name": "MelonLoader",
+        "version": "0.6.5",
+        "architecture": "auto",
+        "included": false
+      },
+      "installedCheck": {
+        "files": [
+          "Mods/HandOfFate2_AccessibilityMod.dll"
+        ],
+        "knownHashes": [
+          {
+            "file": "Mods/HandOfFate2_AccessibilityMod.dll",
+            "sha256": "d7a07bf1b1ef65a83b836de748c9e7c3685e00cab84e9c7c2b0198c1bf84bc31",
+            "version": "1.4.0"
+          },
+          {
+            "file": "Mods/HandOfFate2_AccessibilityMod.dll",
+            "sha256": "a3548f7fde7d457f60bb25cf84293b6115181d02198a61fbbd19faac8009890e",
+            "version": "1.3.0"
+          },
+          {
+            "file": "Mods/HandOfFate2_AccessibilityMod.dll",
+            "sha256": "d2a871196126c1d24b418a4e391087b08a5f18fc7e3bcc1e56641241e3c1aa07",
+            "version": "1.2.1"
+          },
+          {
+            "file": "Mods/HandOfFate2_AccessibilityMod.dll",
+            "sha256": "27729f2bf2c599a5d2c43f2deecb6806b09fdb2c83fb27e9a8236bdd919c23db",
+            "version": "1.2.0"
+          }
+        ]
+      },
+      "processNames": [
+        "Hand of Fate 2"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "silence-access",
+      "name": "Silence Access",
+      "gameName": "Silence",
+      "repo": "Silence---Access",
+      "description": {
+        "en": "Makes all puzzles of Silence playable for blind players, with text-to-speech, audio cues and auto-aim assistance. MelonLoader 0.5.4 (32-bit) is installed automatically.",
+        "pl": "Sprawia, że wszystkie zagadki w Silence są dostępne dla osób niewidomych, dzięki syntezie mowy, sygnałom dźwiękowym i automatycznemu celowaniu. MelonLoader 0.5.4 (32-bitowy) instaluje się automatycznie.",
+        "fr": "Rend toutes les énigmes de Silence jouables pour les joueurs aveugles, avec synthèse vocale, repères sonores et visée automatique. MelonLoader 0.5.4 (32 bits) est installé automatiquement.",
+        "zh-Hant": "讓全盲玩家能玩《Silence》的所有謎題，提供文字轉語音、音效提示與自動瞄準輔助。MelonLoader 0.5.4（32 位元）會自動安裝。"
+      },
+      "stores": {
+        "steam": [
+          "314790"
+        ],
+        "gog": [],
+        "epic": []
+      },
+      "gameCheck": {
+        "anyOf": [
+          [
+            "Silence.exe"
+          ]
+        ]
+      },
+      "gameExe": "Silence.exe",
+      "asset": {
+        "include": [
+          "SilenceAccessibilityMod_*.zip"
+        ],
+        "exclude": []
+      },
+      "install": {
+        "type": "extract",
+        "skip": [
+          "README.md"
+        ],
+        "stripTopFolder": true
+      },
+      "loader": {
+        "name": "MelonLoader",
+        "version": "0.5.4",
+        "architecture": "auto",
+        "included": false
+      },
+      "installedCheck": {
+        "files": [
+          "Mods/SilenceAccessibilityMod.dll"
+        ],
+        "knownHashes": [
+          {
+            "file": "Mods/SilenceAccessibilityMod.dll",
+            "sha256": "77e1bb9b16165f50593808eb724f754c91e375033d863e424ae774a2b578890b",
+            "version": "1.1"
+          },
+          {
+            "file": "Mods/SilenceAccessibilityMod.dll",
+            "sha256": "f5becf653132173f1976f419e06c04ce71df05185e614c8ab84b33fe870f2154",
+            "version": "1.0"
+          }
+        ]
+      },
+      "processNames": [
+        "Silence"
+      ],
+      "readme": "README.md"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "a-space-for-the-unbound-accessibility",
+      "name": "A Space for the Unbound Accessibility",
+      "gameName": "A Space for the Unbound",
+      "repo": "A-Space-For-The-Unbound-accessibility",
+      "description": {
+        "en": "Makes A Space for the Unbound fully accessible for totally blind players, with screen reader speech and spatial audio cues for objects, stealth sections and minigames. MelonLoader is installed automatically.",
+        "pl": "Sprawia, że A Space for the Unbound jest w pełni dostępny dla całkowicie niewidomych graczy, z mową czytnika ekranu i przestrzennymi sygnałami dźwiękowymi dla obiektów, sekcji skradania i minigier. MelonLoader instaluje się automatycznie.",
+        "fr": "Rend A Space for the Unbound entièrement accessible aux joueurs totalement aveugles, avec la synthèse vocale du lecteur d'écran et des repères sonores spatialisés pour les objets, les passages d'infiltration et les mini-jeux. MelonLoader est installé automatiquement.",
+        "zh-Hant": "讓全盲玩家能完整遊玩《A Space for the Unbound》，提供螢幕閱讀器語音，以及物件、潛行段落與小遊戲的空間音效提示。MelonLoader 會自動安裝。"
+      },
+      "stores": {
+        "steam": [
+          "1201270"
+        ],
+        "gog": [
+          "1918442274"
+        ],
+        "epic": []
+      },
+      "gameCheck": {
+        "anyOf": [
+          [
+            "A Space for the Unbound.exe"
+          ]
+        ]
+      },
+      "gameExe": "A Space for the Unbound.exe",
+      "asset": {
+        "include": [
+          "*.zip"
+        ],
+        "exclude": []
+      },
+      "install": {
+        "type": "files",
+        "files": [
+          {
+            "from": "*.dll",
+            "to": "Mods/"
+          }
+        ],
+        "stripTopFolder": true
+      },
+      "loader": {
+        "name": "MelonLoader",
+        "version": "0.7.2",
+        "architecture": "auto",
+        "included": false
+      },
+      "installedCheck": {
+        "files": [
+          "Mods/AsftuAccessibilityMod.dll"
+        ],
+        "knownHashes": [
+          {
+            "file": "Mods/AsftuAccessibilityMod.dll",
+            "sha256": "9130239062799b87886c2f1154aa92f04758c18a88e3d0406b1ae1c914f0f5f9",
+            "version": "1.2.0"
+          },
+          {
+            "file": "Mods/AsftuAccessibilityMod.dll",
+            "sha256": "2a4f906477cf1b571b25607afeb0512c89761f2be18754132c1c4f32f723b709",
+            "version": "1.0.3"
+          },
+          {
+            "file": "Mods/AsftuAccessibilityMod.dll",
+            "sha256": "d3c63d2edfd04bbacd6d0b70c73f078aeb47bc61cd607029221bf9160e7bb340",
+            "version": "1.0.2"
+          }
+        ]
+      },
+      "processNames": [
+        "A Space for the Unbound"
+      ],
+      "readme": "README.html"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "loco-motive-accessibility",
+      "name": "Loco Motive Accessibility",
+      "gameName": "Loco Motive",
+      "repo": "LocoMotive-Accessibility-Mod",
+      "description": {
+        "en": "Full screen reader support for Loco Motive for blind players. MelonLoader is installed automatically.",
+        "pl": "Pełna obsługa czytnika ekranu w Loco Motive dla osób niewidomych. MelonLoader instaluje się automatycznie.",
+        "fr": "Prise en charge complète du lecteur d'écran dans Loco Motive pour les joueurs aveugles. MelonLoader est installé automatiquement.",
+        "zh-Hant": "為全盲玩家在《Loco Motive》中加入完整的螢幕閱讀器支援。MelonLoader 會自動安裝。"
+      },
+      "stores": {
+        "steam": [
+          "1709880"
+        ],
+        "gog": [
+          "1690056578"
+        ],
+        "epic": []
+      },
+      "gameCheck": {
+        "anyOf": [
+          [
+            "Loco Motive.exe"
+          ]
+        ]
+      },
+      "gameExe": "Loco Motive.exe",
+      "asset": {
+        "include": [
+          "*.zip"
+        ],
+        "exclude": []
+      },
+      "install": {
+        "type": "files",
+        "files": [
+          {
+            "from": "Mods/LocoMotiveAccessibilityMod.dll",
+            "to": "Mods/"
+          },
+          {
+            "from": "*.dll",
+            "to": ""
+          }
+        ],
+        "obsoleteFiles": [
+          "Mods/LocoMotiveAccessibility.dll"
+        ],
+        "stripTopFolder": true
+      },
+      "loader": {
+        "name": "MelonLoader",
+        "version": "0.7.1",
+        "architecture": "auto",
+        "included": false
+      },
+      "installedCheck": {
+        "files": [
+          "Mods/LocoMotiveAccessibilityMod.dll"
+        ],
+        "knownHashes": [
+          {
+            "file": "Mods/LocoMotiveAccessibilityMod.dll",
+            "sha256": "571788cb2e01fcceddf0b270a8bdca85a848529959fb7b2a31b3cbf185a39f3b",
+            "version": "1.4.1"
+          },
+          {
+            "file": "Mods/LocoMotiveAccessibilityMod.dll",
+            "sha256": "f8126af812b0ec0ca65dda24cd7c27bd253d20d67d834e05b8a5e9116078d60e",
+            "version": "1.4.0"
+          }
+        ]
+      },
+      "processNames": [
+        "Loco Motive"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "slots-and-daggers-access",
+      "name": "Slots and Daggers Access",
+      "gameName": "Slots and Daggers",
+      "repo": "Slots-and-daggers-access",
+      "description": {
+        "en": "Adds full text-to-speech to Slots and Daggers for totally blind players, with keys to hear the reels, health, coins, inventory and enemies. MelonLoader is installed automatically.",
+        "pl": "Dodaje pełną syntezę mowy do Slots and Daggers dla całkowicie niewidomych graczy, z klawiszami do odczytu bębnów, zdrowia, monet, ekwipunku i przeciwników. MelonLoader instaluje się automatycznie.",
+        "fr": "Ajoute une synthèse vocale complète à Slots and Daggers pour les joueurs totalement aveugles, avec des touches pour entendre les rouleaux, la santé, les pièces, l'inventaire et les ennemis. MelonLoader est installé automatiquement.",
+        "zh-Hant": "為全盲玩家在《Slots and Daggers》中加入完整的文字轉語音，可用按鍵聽取轉輪、生命值、金幣、物品欄與敵人資訊。MelonLoader 會自動安裝。"
+      },
+      "stores": {
+        "steam": [
+          "3631290"
+        ],
+        "gog": [],
+        "epic": []
+      },
+      "gameCheck": {
+        "anyOf": [
+          [
+            "Slots and Daggers.exe"
+          ]
+        ]
+      },
+      "gameExe": "Slots and Daggers.exe",
+      "asset": {
+        "include": [
+          "SlotsAndDaggers-Accessibility-*.zip",
+          "*.zip"
+        ],
+        "exclude": []
+      },
+      "install": {
+        "type": "files",
+        "files": [
+          {
+            "from": "SlotsAndDaggersAccessibilityMod.dll",
+            "to": "Mods/"
+          },
+          {
+            "from": "Tolk.dll",
+            "to": ""
+          },
+          {
+            "from": "nvdaControllerClient64.dll",
+            "to": ""
+          }
+        ],
+        "stripTopFolder": true
+      },
+      "loader": {
+        "name": "MelonLoader",
+        "version": "0.7.2",
+        "architecture": "auto",
+        "included": false
+      },
+      "installedCheck": {
+        "files": [
+          "Mods/SlotsAndDaggersAccessibilityMod.dll"
+        ],
+        "knownHashes": [
+          {
+            "file": "Mods/SlotsAndDaggersAccessibilityMod.dll",
+            "sha256": "31f28f51f47f8b218eb0ed3a1023c54d6d12804fd35e443ea783d02493099c53",
+            "version": "1.0.0"
+          }
+        ]
+      },
+      "processNames": [
+        "Slots and Daggers"
+      ],
+      "readme": "README.md"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "hades2-blind-accessibility",
+      "name": "Hades II Blind Accessibility",
+      "gameName": "Hades II",
+      "repo": "Hades2BlindAccessibility",
+      "extraRepos": [
+        "Hades2TolkCompatability"
+      ],
+      "description": {
+        "en": "Makes Hades II playable for blind players with screen reader speech. Installed from Thunderstore together with Hell2Modding and the modules it needs.",
+        "pl": "Sprawia, że Hades II jest grywalny dla osób niewidomych dzięki mowie czytnika ekranu. Instalowany z Thunderstore razem z Hell2Modding i potrzebnymi modułami.",
+        "fr": "Rend Hades II jouable pour les joueurs aveugles grâce à la synthèse vocale du lecteur d'écran. Installé depuis Thunderstore avec Hell2Modding et les modules nécessaires.",
+        "zh-Hant": "透過螢幕閱讀器語音讓全盲玩家能遊玩《黑帝斯 II》。會從 Thunderstore 安裝，並一併安裝 Hell2Modding 及所需模組。"
+      },
+      "stores": {
+        "steam": [
+          "1145350"
+        ],
+        "gog": [],
+        "epic": [
+          "07c634c7291a49b5b2455e14b9a83950"
+        ]
+      },
+      "gameCheck": {
+        "anyOf": [
+          [
+            "Ship/Hades2.exe"
+          ]
+        ]
+      },
+      "gameExe": "Ship/Hades2.exe",
+      "source": "thunderstore",
+      "install": {
+        "type": "thunderstore",
+        "targetFolder": "Ship",
+        "thunderstore": {
+          "community": "hades-ii",
+          "namespace": "Lirin",
+          "name": "Blind_Accessibility",
+          "pluginsFolder": "ReturnOfModding/plugins",
+          "loaderPackages": [
+            {
+              "fullName": "Hell2Modding-Hell2Modding",
+              "files": [
+                {
+                  "from": "ReturnOfModdingPack/d3d12.dll",
+                  "to": "d3d12.dll"
+                }
+              ]
+            }
+          ],
+          "appFiles": [
+            {
+              "from": "nvdaControllerClient64.dll",
+              "to": "nvdaControllerClient64.dll"
+            },
+            {
+              "from": "SAAPI64.dll",
+              "to": "SAAPI64.dll"
+            }
+          ],
+          "writeFiles": [
+            {
+              "path": "ReturnOfModdingFirstEnabledReason.txt",
+              "content": "6"
+            }
+          ],
+          "generatedFolders": [
+            "ReturnOfModding"
+          ]
+        }
+      },
+      "installedCheck": {
+        "files": [
+          "Ship/ReturnOfModding/plugins/Lirin-Blind_Accessibility/manifest.json",
+          "Ship/d3d12.dll"
+        ],
+        "versionFile": {
+          "path": "Ship/ReturnOfModding/plugins/Lirin-Blind_Accessibility/manifest.json",
+          "regex": "\"version_number\"\\s*:\\s*\"(?<v>[^\"]+)\""
+        },
+        "activeChecks": [
+          {
+            "file": "Ship/ReturnOfModdingFirstEnabledReason.txt",
+            "equalsText": "6"
+          }
+        ]
+      },
+      "keepOnUpdate": [
+        "Ship/ReturnOfModding/config/**"
+      ],
+      "processNames": [
+        "Hades2"
+      ],
+      "notes": {
+        "en": "Start Hades II from Steam or Epic as usual. If you also use r2modman for Hades II, it can replace these files when it starts the game; use only one of the two.",
+        "pl": "Uruchamiaj Hades II jak zwykle ze Steama lub Epic. Jeśli używasz też r2modmana do Hades II, może on podmienić te pliki przy uruchamianiu gry; używaj tylko jednego z tych dwóch sposobów.",
+        "fr": "Lancez Hades II depuis Steam ou Epic comme d'habitude. Si vous utilisez aussi r2modman pour Hades II, il peut remplacer ces fichiers au lancement du jeu ; n'utilisez qu'une seule des deux méthodes.",
+        "zh-Hant": "請照常從 Steam 或 Epic 啟動《黑帝斯 II》。如果你也用 r2modman 管理《黑帝斯 II》，它啟動遊戲時可能會替換這些檔案；兩者請只用一種。"
+      },
+      "readme": "https://thunderstore.io/c/hades-ii/p/Lirin/Blind_Accessibility/"
+    }
+  ]
+}
