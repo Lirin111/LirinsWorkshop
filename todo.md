@@ -12,11 +12,14 @@
 - Tests: 150 unit tests, 12 interface tests with Axe scans, keyboard tests for the runner, end-to-end self-update test for the runner.
 - Workflows: build, release, index, installer test.
 
-## In progress
-- Milestone 9: repository, workflows on GitHub, prerelease v0.9.0, tests on a clean Windows.
+- Milestone 9: repository Lirin111/LirinsWorkshop, workflows green, prereleases v0.9.0 and v0.9.1, installer and self-update tested on Windows Server 2022 and 2025 runners (0.9.0 to 0.9.1, 0.9.1 to 1.0.0), NVDA speech checked on a runner.
+- Milestone 10: v1.0.0 released as latest; downloaded through the public link, sha256 matches the notes and GitHub's digest; the app found the live index.
 
-## Next
-- Milestone 10: release v1.0.0, final check through the public link, final report.
+## Waiting for Lirin
+- Which licence to use for the source code (no licence file until then).
+
+## Next (not needed for users)
+- Test the setups of the mods for real on a PC with the games, outside Lirin's own folders.
 
 ## Problems and limits
 - Inno Setup 7.1.1 cannot be installed silently per user on this PC (it shows a dialog); the setup is built with it on GitHub Actions. Local test builds used Inno Setup 6.
