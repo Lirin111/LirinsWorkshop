@@ -9,3 +9,4 @@ publish/
 *.log
 .sixth/
 installer/Output/
+CLAUDE.md
