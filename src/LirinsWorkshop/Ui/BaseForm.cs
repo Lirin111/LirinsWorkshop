@@ -67,6 +67,21 @@ public class BaseForm : Form
         return tcs.Task;
     }
 
+    /// <summary>Test mode: the control that would have focus is written here, because test windows never take real focus.</summary>
+    public static string? FocusLogFile { get; set; }
+
+    /// <summary>Moves focus to a control. In test mode it only records the control, so Lirin's own focus is never touched.</summary>
+    public void FocusControl(Control? c)
+    {
+        if (c is null) return;
+        if (TestMode)
+        {
+            if (FocusLogFile is not null) File.AppendAllText(FocusLogFile, $"{Name}: {c.Name}{Environment.NewLine}");
+            return;
+        }
+        if (c.CanFocus) c.Focus();
+    }
+
     /// <summary>Makes a button size itself to its text, for large fonts and long translations.</summary>
     public static Button MakeButton(string name)
     {

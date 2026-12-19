@@ -106,7 +106,7 @@ public sealed partial class MainForm
             it.Focused = true;
             it.EnsureVisible();
         }
-        _list.Focus();
+        FocusControl(_list);
     }
 
     /// <summary>Detects one mod again and updates its row.</summary>
@@ -240,7 +240,7 @@ public sealed partial class MainForm
         var summary = string.Join(Environment.NewLine, lines);
         SetStatus(failed.Count > 0 ? lines[0] + " " + L.Plural("UpdateAllFailed", failed.Count) : lines[0], speak: false, error: failed.Count > 0);
         await ModalAsync(async () => { await Dialogs.InfoAsync(this, L.T("TitleUpdateAll"), summary); return true; });
-        _list.Focus();
+        FocusControl(_list);
     }
 
     private void ShowContextMenu()
@@ -284,7 +284,7 @@ public sealed partial class MainForm
             SetStatus(L.T("MsgSettingsSaved"), speak: false);
             if (oldTest != _s.Settings.IncludeTestVersions || f.FoldersChanged) await RunChecksAsync(userRequested: true);
         }
-        _list.Focus();
+        FocusControl(_list);
     }
 
     private async Task ShowHelpAsync()

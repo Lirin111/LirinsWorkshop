@@ -59,7 +59,7 @@ public sealed class SettingsForm : BaseForm
                 FoldersChanged = true;
                 FillFolders();
                 if (_folders.Items.Count > 0) _folders.SelectedIndex = Math.Min(idx, _folders.Items.Count - 1);
-                (_folders.Items.Count > 0 ? (Control)_folders : _logs).Focus();
+                FocusControl((_folders.Items.Count > 0 ? (Control)_folders : _logs));
             }
         };
         _logs.Click += (_, _) => GameLauncher.OpenFolder(s.Paths.Logs);
@@ -79,7 +79,7 @@ public sealed class SettingsForm : BaseForm
         Controls.Add(layout);
         AcceptButton = ok;
         CancelButton = cancel;
-        Shown += (_, _) => _lang.Select();
+        Shown += (_, _) => FocusControl(_lang);
     }
 
     private sealed record FolderItem(string ModId, string Text)

@@ -222,7 +222,7 @@ public sealed partial class MainForm : BaseForm
                 break;
             case Keys.Control | Keys.F:
                 e.Handled = e.SuppressKeyPress = true;
-                _txtSearch.Focus();
+                FocusControl(_txtSearch);
                 _txtSearch.SelectAll();
                 break;
             case Keys.Control | Keys.U:
@@ -231,7 +231,7 @@ public sealed partial class MainForm : BaseForm
                 break;
             case Keys.Control | Keys.L:
                 e.Handled = e.SuppressKeyPress = true;
-                _list.Focus();
+                FocusControl(_list);
                 break;
             case Keys.Control | Keys.Oemcomma:
                 e.Handled = e.SuppressKeyPress = true;
@@ -282,7 +282,7 @@ public sealed partial class MainForm : BaseForm
         foreach (var e in _entries) e.IsNew = _s.State.NewModIds.Contains(e.Id, StringComparer.OrdinalIgnoreCase);
         RefreshListContents(resort: true, snapshot: restored);
         if (_list.Items.Count > 0) { _list.Items[0].Selected = true; _list.Items[0].Focused = true; }
-        _list.Focus();
+        FocusControl(_list);
 
         HandlePendingSelfUpdate();
         await RunChecksAsync(userRequested: false);
@@ -436,6 +436,7 @@ public sealed partial class MainForm : BaseForm
             {
                 _emptyItem ??= new ListViewItem([L.T("ListEmpty"), "", "", "", ""]) { Name = "EmptyItem" };
                 _emptyItem.Text = L.T("ListEmpty");
+                for (int c = 1; c < _emptyItem.SubItems.Count; c++) _emptyItem.SubItems[c].Text = L.T("CellNone");
                 if (_emptyItem.ListView is null) _list.Items.Add(_emptyItem);
             }
             else if (_emptyItem?.ListView is not null) _list.Items.Remove(_emptyItem);
@@ -463,6 +464,8 @@ public sealed partial class MainForm : BaseForm
 
     private static void SetCell(ListViewItem it, int col, string text)
     {
+        // An empty cell has no accessible name; screen readers and Axe need a word.
+        if (string.IsNullOrWhiteSpace(text)) text = L.T("CellNone");
         if (col == 0) { if (it.Text != text) it.Text = text; return; }
         if (it.SubItems[col].Text != text) it.SubItems[col].Text = text;
     }
@@ -534,7 +537,7 @@ public sealed partial class MainForm : BaseForm
         var allText = L.Plural("BtnUpdateAll", updates);
         if (_btnUpdateAll.Text != allText) _btnUpdateAll.Text = allText;
         Show(_btnUpdateAll, updates > 0);
-        if (focusWasOnHiddenButton) _list.Focus();
+        if (focusWasOnHiddenButton) FocusControl(_list);
     }
 
     private void UpdateDetails()

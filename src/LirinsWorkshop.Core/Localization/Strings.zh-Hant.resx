@@ -45,6 +45,7 @@
   <data name="BtnUpdateNow" xml:space="preserve"><value>立即更新(&amp;U)</value></data>
   <data name="BtnUpdateTo" xml:space="preserve"><value>將 {0} 更新至 {1}(&amp;U)</value></data>
   <data name="BtnYes" xml:space="preserve"><value>是(&amp;Y)</value></data>
+  <data name="CellNone" xml:space="preserve"><value>無</value></data>
   <data name="ChkCheckAtStart" xml:space="preserve"><value>Lirin's Workshop 啟動時檢查更新(&amp;C)</value></data>
   <data name="ChkDeleteDownloads" xml:space="preserve"><value>安裝後刪除下載的檔案(&amp;D)</value></data>
   <data name="ChkSpeakStatus" xml:space="preserve"><value>朗讀狀態訊息(&amp;S)</value></data>

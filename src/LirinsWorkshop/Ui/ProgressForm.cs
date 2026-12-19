@@ -64,7 +64,7 @@ public sealed class ProgressForm : BaseForm, IInstallUi
         layout.Controls.Add(_bar);
         layout.Controls.Add(_cancel);
         Controls.Add(layout);
-        Shown += (_, _) => _cancel.Select();
+        Shown += (_, _) => FocusControl(_cancel);
         FormClosing += (_, e) =>
         {
             if (!_finished) { e.Cancel = true; RequestCancel(); }

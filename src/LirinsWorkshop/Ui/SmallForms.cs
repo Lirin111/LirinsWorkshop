@@ -11,7 +11,6 @@ public sealed class ResultForm : BaseForm
     {
         Name = "ResultForm";
         Text = entry.Name;
-        AccessibleRole = AccessibleRole.Dialog;
         FormBorderStyle = FormBorderStyle.Sizable;
         MinimizeBox = false;
         ShowInTaskbar = false;
@@ -48,7 +47,7 @@ public sealed class ResultForm : BaseForm
         AcceptButton = close;
         CancelButton = close;
         // Focus starts on the text so the screen reader reads the result first.
-        Shown += (_, _) => { box.Select(); box.SelectionStart = 0; box.SelectionLength = 0; };
+        Shown += (_, _) => { FocusControl(box); box.SelectionStart = 0; box.SelectionLength = 0; };
     }
 }
 
@@ -83,7 +82,7 @@ public sealed class ChoiceForm : BaseForm
         layout.Controls.Add(lbl); layout.Controls.Add(_list); layout.Controls.Add(flow);
         Controls.Add(layout);
         AcceptButton = ok; CancelButton = cancel;
-        Shown += (_, _) => _list.Select();
+        Shown += (_, _) => FocusControl(_list);
     }
 }
 
@@ -98,7 +97,6 @@ public sealed class UpdateForm : BaseForm
     {
         Name = "UpdateForm";
         Text = L.T("TitleAppUpdate");
-        AccessibleRole = AccessibleRole.Dialog;
         MinimizeBox = false; ShowInTaskbar = true;
         Size = new Size(640, 420);
         MinimumSize = new Size(420, 300);
@@ -113,7 +111,10 @@ public sealed class UpdateForm : BaseForm
         var box = new TextBox
         {
             Name = "ChangesBox", ReadOnly = true, Multiline = true, ScrollBars = ScrollBars.Vertical, Dock = DockStyle.Fill,
-            Text = notes.Replace("\r\n", "\n").Replace("\n", Environment.NewLine), AccessibleName = MainForm.Clean(L.T("LblChanges")),
+            // The first line repeats the message, so a screen reader reads it as soon as the dialog opens.
+            Text = L.T("MsgAppUpdateAvailable", newVersion, currentVersion) + Environment.NewLine + Environment.NewLine
+                   + notes.Replace("\r\n", "\n").Replace("\n", Environment.NewLine),
+            AccessibleName = MainForm.Clean(L.T("LblChanges")),
         };
         var flow = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill };
         var now = MakeButton("UpdateNowButton"); now.Text = L.T("BtnUpdateNow");
@@ -130,7 +131,7 @@ public sealed class UpdateForm : BaseForm
         AcceptButton = now;
         CancelButton = later;
         AccessibleDescription = msg.Text;
-        Shown += (_, _) => now.Select();
+        Shown += (_, _) => { FocusControl(box); box.SelectionStart = 0; box.SelectionLength = 0; };
     }
 }
 
@@ -161,6 +162,6 @@ public sealed class HelpForm : BaseForm
         layout.Controls.Add(lbl); layout.Controls.Add(box); layout.Controls.Add(close);
         Controls.Add(layout);
         CancelButton = close;
-        Shown += (_, _) => { box.Select(); box.SelectionStart = 0; box.SelectionLength = 0; };
+        Shown += (_, _) => { FocusControl(box); box.SelectionStart = 0; box.SelectionLength = 0; };
     }
 }

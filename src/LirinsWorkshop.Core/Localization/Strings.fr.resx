@@ -45,6 +45,7 @@
   <data name="BtnUpdateNow" xml:space="preserve"><value>Mettre à jour &amp;maintenant</value></data>
   <data name="BtnUpdateTo" xml:space="preserve"><value>Mettre à jo&amp;ur {0} vers la version {1}</value></data>
   <data name="BtnYes" xml:space="preserve"><value>&amp;Oui</value></data>
+  <data name="CellNone" xml:space="preserve"><value>aucune</value></data>
   <data name="ChkCheckAtStart" xml:space="preserve"><value>&amp;Vérifier les mises à jour au démarrage de Lirin's Workshop</value></data>
   <data name="ChkDeleteDownloads" xml:space="preserve"><value>&amp;Supprimer les fichiers téléchargés après l'installation</value></data>
   <data name="ChkSpeakStatus" xml:space="preserve"><value>&amp;Annoncer les messages d'état</value></data>

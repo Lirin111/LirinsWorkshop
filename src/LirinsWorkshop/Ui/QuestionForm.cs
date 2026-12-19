@@ -12,7 +12,6 @@ public sealed class QuestionForm : BaseForm
     {
         Name = "QuestionForm";
         Text = title;
-        AccessibleRole = AccessibleRole.Dialog;
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MinimizeBox = false;
         MaximizeBox = false;
@@ -38,6 +37,6 @@ public sealed class QuestionForm : BaseForm
         layout.Controls.Add(flow);
         Controls.Add(layout);
         AccessibleDescription = message;
-        Shown += (_, _) => (AcceptButton as Control)?.Select();
+        Shown += (_, _) => FocusControl(AcceptButton as Control);
     }
 }

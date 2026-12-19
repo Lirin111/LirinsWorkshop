@@ -45,6 +45,7 @@
   <data name="BtnUpdateNow" xml:space="preserve"><value>&amp;Update now</value></data>
   <data name="BtnUpdateTo" xml:space="preserve"><value>&amp;Update {0} to {1}</value></data>
   <data name="BtnYes" xml:space="preserve"><value>&amp;Yes</value></data>
+  <data name="CellNone" xml:space="preserve"><value>none</value></data>
   <data name="ChkCheckAtStart" xml:space="preserve"><value>&amp;Check for updates when Lirin's Workshop starts</value></data>
   <data name="ChkDeleteDownloads" xml:space="preserve"><value>&amp;Delete downloaded files after installation</value></data>
   <data name="ChkSpeakStatus" xml:space="preserve"><value>&amp;Speak status messages</value></data>

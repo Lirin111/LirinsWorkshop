@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lirin111/LirinsWorkshop/main/catalog/workshop.schema.json",
+  "title": "Lirin's Workshop recipe (workshop.json)",
+  "description": "How Lirin's Workshop installs one mod. Put it as workshop.json in the mod's repository, or in catalog/mods.json. See docs/adding-a-mod.md.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "name", "repo", "description", "stores", "gameCheck", "install"],
+  "additionalProperties": false,
+  "$defs": {
+    "relPath": { "type": "string", "minLength": 1, "pattern": "^(?![/\\\\])(?!.*(^|[/\\\\])\\.\\.?([/\\\\]|$))[^:*?\"<>|]+$" },
+    "pattern": { "type": "string", "minLength": 1 },
+    "texts": {
+      "type": "object",
+      "properties": { "en": { "type": "string" }, "pl": { "type": "string" }, "fr": { "type": "string" }, "zh-Hant": { "type": "string" } },
+      "additionalProperties": { "type": "string" }
+    },
+    "sha256": { "type": "string", "pattern": "^(sha256:)?[0-9a-fA-F]{64}$" },
+    "fileMap": {
+      "type": "object", "required": ["from", "to"], "additionalProperties": false,
+      "properties": { "from": { "$ref": "#/$defs/pattern" }, "to": { "type": "string" } }
+    },
+    "fileHashes": {
+      "type": "object", "required": ["file", "sha256"], "additionalProperties": false,
+      "properties": { "file": { "$ref": "#/$defs/relPath" }, "sha256": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/sha256" } } }
+    }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "type": "integer", "minimum": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "gameName": { "type": "string" },
+    "repo": { "type": "string", "minLength": 1 },
+    "extraRepos": { "type": "array", "items": { "type": "string" } },
+    "description": { "allOf": [{ "$ref": "#/$defs/texts" }, { "required": ["en"] }] },
+    "stores": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "steam": { "type": "array", "items": { "type": "string", "pattern": "^[0-9]+$" } },
+        "gog": { "type": "array", "items": { "type": "string", "pattern": "^[0-9]+$" } },
+        "epic": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "gameCheck": {
+      "type": "object", "required": ["anyOf"], "additionalProperties": false,
+      "properties": { "anyOf": { "type": "array", "minItems": 1, "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/relPath" } } } }
+    },
+    "gameExe": { "$ref": "#/$defs/relPath" },
+    "source": { "enum": ["github", "thunderstore"] },
+    "asset": {
+      "type": "object", "additionalProperties": false,
+      "properties": { "include": { "type": "array", "items": { "$ref": "#/$defs/pattern" } }, "exclude": { "type": "array", "items": { "$ref": "#/$defs/pattern" } } }
+    },
+    "install": {
+      "type": "object", "required": ["type"], "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["extract", "files", "setup", "thunderstore"] },
+        "stripTopFolder": { "type": "boolean" },
+        "targetFolder": { "$ref": "#/$defs/relPath" },
+        "skip": { "type": "array", "items": { "$ref": "#/$defs/pattern" } },
+        "files": { "type": "array", "items": { "$ref": "#/$defs/fileMap" } },
+        "compatibleFiles": { "type": "array", "items": { "$ref": "#/$defs/fileHashes" } },
+        "obsoleteFiles": { "type": "array", "items": { "$ref": "#/$defs/relPath" } },
+        "setup": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "path": { "type": "string" },
+            "silentArgs": { "type": ["string", "null"] },
+            "languageMap": { "type": "object", "additionalProperties": { "type": "string" } },
+            "successExitCodes": { "type": "array", "items": { "type": "integer" } },
+            "needsAdmin": { "type": "boolean" },
+            "timeoutMinutes": { "type": "integer", "minimum": 1 },
+            "moveAsideWhenInactive": { "type": "array", "items": { "$ref": "#/$defs/relPath" } },
+            "uninstall": {
+              "type": "object", "required": ["method"], "additionalProperties": false,
+              "properties": {
+                "method": { "enum": ["registry", "command", "setupArgs", "receipt", "manual"] },
+                "registryKey": { "type": "string" },
+                "path": { "type": "string" },
+                "args": { "type": "string" },
+                "successExitCodes": { "type": "array", "items": { "type": "integer" } },
+                "instructions": { "$ref": "#/$defs/texts" },
+                "hint": { "$ref": "#/$defs/texts" },
+                "onlyIfHashes": { "type": "array", "items": { "$ref": "#/$defs/fileHashes" } }
+              }
+            }
+          }
+        },
+        "thunderstore": {
+          "type": "object", "required": ["namespace", "name"], "additionalProperties": false,
+          "properties": {
+            "community": { "type": "string" },
+            "namespace": { "type": "string" },
+            "name": { "type": "string" },
+            "pluginsFolder": { "type": "string" },
+            "loaderPackages": {
+              "type": "array",
+              "items": {
+                "type": "object", "required": ["fullName", "files"], "additionalProperties": false,
+                "properties": { "fullName": { "type": "string" }, "files": { "type": "array", "items": { "$ref": "#/$defs/fileMap" } } }
+              }
+            },
+            "appFiles": { "type": "array", "items": { "$ref": "#/$defs/fileMap" } },
+            "writeFiles": {
+              "type": "array",
+              "items": { "type": "object", "required": ["path", "content"], "additionalProperties": false, "properties": { "path": { "$ref": "#/$defs/relPath" }, "content": { "type": "string" } } }
+            },
+            "generatedFolders": { "type": "array", "items": { "$ref": "#/$defs/relPath" } }
+          }
+        }
+      }
+    },
+    "loader": {
+      "type": "object", "required": ["name", "version"], "additionalProperties": false,
+      "properties": {
+        "name": { "const": "MelonLoader" },
+        "version": { "type": "string", "pattern": "^[vV]?[0-9]+(\\.[0-9]+)*$" },
+        "architecture": { "enum": ["auto", "x86", "x64"] },
+        "included": { "type": "boolean" }
+      }
+    },
+    "installedCheck": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "files": { "type": "array", "items": { "$ref": "#/$defs/relPath" } },
+        "knownHashes": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["file", "sha256", "version"], "additionalProperties": false,
+            "properties": { "file": { "$ref": "#/$defs/relPath" }, "sha256": { "$ref": "#/$defs/sha256" }, "version": { "type": "string" } }
+          }
+        },
+        "versionFile": {
+          "type": "object", "required": ["path"], "additionalProperties": false,
+          "properties": { "path": { "$ref": "#/$defs/relPath" }, "regex": { "type": "string" } }
+        },
+        "fileVersion": { "$ref": "#/$defs/relPath" },
+        "registryKey": { "type": "string" },
+        "exactFiles": { "type": "array", "items": { "$ref": "#/$defs/relPath" } },
+        "activeChecks": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["file"], "additionalProperties": false,
+            "properties": {
+              "file": { "$ref": "#/$defs/relPath" }, "contains": { "type": "string" }, "equalsText": { "type": "string" },
+              "sha256": { "type": "array", "items": { "$ref": "#/$defs/sha256" } }
+            }
+          }
+        }
+      }
+    },
+    "keepOnUpdate": { "type": "array", "items": { "$ref": "#/$defs/pattern" } },
+    "processNames": { "type": "array", "items": { "type": "string" } },
+    "notes": { "$ref": "#/$defs/texts" },
+    "readme": { "type": "string" },
+    "hidden": { "type": "boolean" },
+    "minAppVersion": { "type": "string" },
+    "playable": { "type": "boolean" }
+  }
+}

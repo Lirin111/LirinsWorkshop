@@ -26,6 +26,14 @@ internal static class Program
             return ElevatedJob.Run(args[ej + 1]);
         }
 
+        // Developer tool: create the invented sample environment used by --test-mode and the interface tests.
+        int ms = Array.IndexOf(args, "--make-sample");
+        if (ms >= 0 && ms + 1 < args.Length)
+        {
+            Core.Testing.SampleData.Create(args[ms + 1]);
+            return 0;
+        }
+
         string? testDir = null;
         int tm = Array.IndexOf(args, "--test-mode");
         if (tm >= 0 && tm + 1 < args.Length) testDir = args[tm + 1];
@@ -50,6 +58,7 @@ internal static class Program
         {
             Dialogs.DialogLogFile = Path.Combine(services.TestDataDir!, "dialogs.txt");
             GameLauncher.TestLogFile = Path.Combine(services.TestDataDir!, "opened.txt");
+            BaseForm.FocusLogFile = Path.Combine(services.TestDataDir!, "focus.txt");
         }
         else services.PlanRunner.Elevated = new ElevatedRunner(services).RunAsync;
 
