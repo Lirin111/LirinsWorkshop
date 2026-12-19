@@ -360,6 +360,8 @@ public sealed partial class MainForm
         }
         try
         {
+            _s.SaveSettings();
+            Program.ReleaseSingleInstanceMutex();
             Process.Start(new ProcessStartInfo(setup, args) { UseShellExecute = true })?.Dispose();
             Close();
         }

@@ -8,11 +8,21 @@ using LirinsWorkshop.Ui;
 namespace LirinsWorkshop;
 
 [SupportedOSPlatform("windows")]
-internal static class Program
+public static class Program
 {
     /// <summary>Also used by the installer (AppMutex) to see whether the app is running.</summary>
     public const string MutexName = "LirinsWorkshop_AppMutex_7D3B";
     private const string ActivateEventName = "LirinsWorkshop_Activate_7D3B";
+
+    private static Mutex? _mutex;
+
+    /// <summary>Before a self-update starts its setup: the setup waits for this mutex, so let it go first.</summary>
+    public static void ReleaseSingleInstanceMutex()
+    {
+        try { _mutex?.ReleaseMutex(); } catch (ApplicationException) { }
+        _mutex?.Dispose();
+        _mutex = null;
+    }
 
     [STAThread]
     private static int Main(string[] args)
@@ -39,6 +49,7 @@ internal static class Program
         if (tm >= 0 && tm + 1 < args.Length) testDir = args[tm + 1];
 
         using var mutex = new Mutex(true, testDir is null ? MutexName : MutexName + "_test_" + Environment.ProcessId, out bool first);
+        _mutex = mutex;
         if (!first)
         {
             // Another copy runs: ask it to come to the front (the user just started the app) and quit.

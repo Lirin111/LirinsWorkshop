@@ -14,6 +14,12 @@ First stable release.
 - English, Polish, French and Traditional Chinese.
 - Works completely from the keyboard and with NVDA, JAWS and Narrator.
 
+## 0.9.1
+
+Second test version, used to test the self-update from 0.9.0.
+
+- Before starting the new setup, the app lets go of its single-instance lock, so the setup never waits for it.
+
 ## 0.9.0
 
 Test version for checking the setup and the self-update on a clean Windows.
