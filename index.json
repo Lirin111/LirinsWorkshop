@@ -1,11 +1,26 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-19T19:23:21.3996723+00:00",
+  "generated": "2026-12-19T19:26:04.3510851+00:00",
   "origin": "index",
   "owner": "Lirin111",
   "app": {
     "repo": "Lirin111/LirinsWorkshop",
     "releases": [
+      {
+        "tag": "v0.9.1",
+        "name": "Lirin's Workshop 0.9.1",
+        "date": "2026-12-19T19:25:28+00:00",
+        "prerelease": true,
+        "notes": "Second test version, used to test the self-update from 0.9.0.\r\n\r\n- Before starting the new setup, the app lets go of its single-instance lock, so the setup never waits for it.\r\n\r\nDownload: https://github.com/Lirin111/LirinsWorkshop/releases/download/v0.9.1/LirinsWorkshopSetup.exe\r\n\r\nsha256 of LirinsWorkshopSetup.exe: 6c855cc08227b2f80213eb42f303f942f6f575917f122d05ff99b9388aa42c4c\r\n\r\nTo check it in PowerShell: Get-FileHash LirinsWorkshopSetup.exe\r\n",
+        "assets": [
+          {
+            "name": "LirinsWorkshopSetup.exe",
+            "size": 37050110,
+            "url": "https://github.com/Lirin111/LirinsWorkshop/releases/download/v0.9.1/LirinsWorkshopSetup.exe",
+            "sha256": "6c855cc08227b2f80213eb42f303f942f6f575917f122d05ff99b9388aa42c4c"
+          }
+        ]
+      },
       {
         "tag": "v0.9.0",
         "name": "Lirin's Workshop 0.9.0",
