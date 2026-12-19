@@ -1,6 +1,14 @@
 # Suggestions for the mod repositories
 
-These are proposals only. Lirin's Workshop never changes the other repositories. Details and source references are in docs/mod-packages.md.
+Details and source references are in docs/mod-packages.md.
+
+## Done on 19 December 2026, at Lirin's request
+
+- workshop.json added to all 18 mod repositories; the online index now takes every recipe from the mod's own repository.
+- README corrections: Silence (the DLLs in the package), Slots and Daggers (MelonLoader 0.7.2), Hand of Fate 2 (MelonLoader 0.6.5, version 1.4.0), The Drifter (title says 1.0.2), Jitsu Squad (do not restore the old data.win.backup after a Steam update).
+- Hades2BlindAccessibility: manifest.json and thunderstore.toml now say version 1.0.7 and namespace Lirin, as on Thunderstore; 1.0.7 added to src/CHANGELOG.md.
+
+Not done, because Lirin chose to leave the setup programs unchanged: everything below that needs code changes or new releases.
 
 ## For every mod: add a workshop.json
 
