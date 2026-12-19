@@ -79,14 +79,13 @@ public sealed partial class ModVersion : IComparable<ModVersion>, IEquatable<Mod
         return h.ToHashCode();
     }
 
-    /// <summary>Normalized display form: numbers joined by dots, at least two parts (1 becomes 1.0).</summary>
+    /// <summary>The version as published, without a leading v: "v1.2.0" is shown as "1.2.0", "V1.3.2" as "1.3.2".</summary>
     public string Display
     {
         get
         {
-            var p = _parts.Length == 1 ? new[] { _parts[0], 0 } : _parts;
-            var s = string.Join('.', p.Select(x => x.ToString(CultureInfo.InvariantCulture)));
-            return Suffix.Length > 0 ? s + "-" + Suffix : s;
+            var t = Original.Trim().TrimStart('v', 'V').Trim();
+            return t.Length > 0 ? t : string.Join('.', _parts.Select(x => x.ToString(CultureInfo.InvariantCulture)));
         }
     }
 

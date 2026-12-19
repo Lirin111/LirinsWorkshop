@@ -88,7 +88,7 @@ public class ThunderstoreTests
         Assert.Equal("nvda64 from app", File.ReadAllText(Path.Combine(ship, "nvdaControllerClient64.dll")));
         var installed = env.Entry("lua-mod");
         Assert.Equal(ModStatus.Installed, installed.Status);
-        Assert.Equal("1.0", installed.Installed.Version!.Display);
+        Assert.Equal("1.0.0", installed.Installed.Version!.Display);
 
         // r2modman launches the game once and rewrites the reason file: the mod is inactive.
         File.WriteAllText(Path.Combine(ship, "ReturnOfModdingFirstEnabledReason.txt"), "4");

@@ -284,7 +284,8 @@ public sealed partial class MainForm : BaseForm
         foreach (var e in _entries) e.IsNew = _s.State.NewModIds.Contains(e.Id, StringComparer.OrdinalIgnoreCase);
         RefreshListContents(resort: true, snapshot: restored);
         if (_list.Items.Count > 0) { _list.Items[0].Selected = true; _list.Items[0].Focused = true; }
-        FocusControl(_list);
+        // The list is already the active control; focusing it again would make screen readers read the row twice.
+        if (!_list.Focused) FocusControl(_list);
 
         HandlePendingSelfUpdate();
         await RunChecksAsync(userRequested: false);

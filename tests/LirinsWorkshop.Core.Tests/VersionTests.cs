@@ -10,7 +10,7 @@ public class VersionTests
     [InlineData("1.4.1", "1.4.1")]
     [InlineData("V1.3.2", "1.3.2")]
     [InlineData("1.2", "1.2")]
-    [InlineData("v1", "1.0")]
+    [InlineData("v1", "1")]
     [InlineData(" v0.10.5 ", "0.10.5")]
     public void ParsesAllTagForms(string tag, string display) => Assert.Equal(display, ModVersion.Parse(tag).Display);
 
