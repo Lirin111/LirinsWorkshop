@@ -34,7 +34,7 @@ public sealed partial class MainForm : BaseForm
     private readonly Label _lblSearch = MakeLabel("SearchLabel");
     private readonly TextBox _txtSearch = new() { Name = "SearchBox", Width = 260 };
     private readonly Label _lblMods = MakeLabel("ModsLabel");
-    private readonly ListView _list = new()
+    private readonly ListView _list = new NativeListView()
     {
         Name = "ModList", View = View.Details, FullRowSelect = true, MultiSelect = false, HideSelection = false,
         CheckBoxes = false, ShowGroups = false, OwnerDraw = false, Dock = DockStyle.Fill, LabelEdit = false,
@@ -73,6 +73,8 @@ public sealed partial class MainForm : BaseForm
         ApplyTexts();
         _s.Announcer.SetNotificationSource(_txtStatus);
         WireEvents();
+        // The list is the control that gets focus whenever the window is activated, from the very start.
+        ActiveControl = _list;
     }
 
     // ------------------------------------------------------------------ layout

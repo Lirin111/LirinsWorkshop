@@ -19,7 +19,7 @@ public class MainWindowTests
         {
             ("ShowCombo", ControlType.ComboBox, "Show"),
             ("SearchBox", ControlType.Edit, "Search"),
-            ("ModList", ControlType.Table, "Mods"),
+            ("ModList", ControlType.List, "Mods"),
             ("DetailsBox", ControlType.Edit, "Details"),
             ("CheckButton", ControlType.Button, "Check for updates"),
             ("SettingsButton", ControlType.Button, "Settings"),
@@ -30,7 +30,8 @@ public class MainWindowTests
         {
             var e = s.El(id);
             Assert.Equal(type, e.ControlType);
-            Assert.Equal(name, e.Name);
+            // The list uses Windows' own list view accessibility, which names it from its label ("Mods:").
+            if (id == "ModList") Assert.Equal(name, e.Name.TrimEnd(':')); else Assert.Equal(name, e.Name);
         }
         // Read-only fields stay reachable and readable.
         Assert.True(s.El("DetailsBox").Patterns.Value.Pattern.IsReadOnly);
