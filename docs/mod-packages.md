@@ -119,3 +119,13 @@ Release files whose name contains source, src, symbols or pdb are skipped (for e
 - A Space for the Unbound: v1.2.0 (1 January 2026) is newer than v1.0.3 (7 January 2026). The newest version is the highest number, not the newest date.
 - Hand of Fate 2: tag v1.2.0 (1 January 2026, file named v1.1) is older than tag 1.2.1 (file named v1.2.0).
 - Loco Motive: releases v1.0.1 to v1.2.0 and v1.1.x have no files and are skipped.
+
+## Read-only check on the development PC
+
+On 19 December 2026 the detection code ran against the live index and the real Steam, GOG and Epic data of the development PC, without changing anything:
+
+- Installed, with the right version: Broken Sword Reforged Access 1.1.0, Gibbous Access 1.0.2, Monkey Island Access 1.0.1, Overclocked Access 1.0, Witcher Access 1.0.3, Jitsu Squad Accessibility 1.0.
+- MARVEL Cosmic Invasion Accessibility: "inactive after a game update, reinstall needed" (Steam replaced the patched Game.exe in November).
+- The Longest Journey Access: installed 1.1 according to its registry entry, update to 1.2.2 offered.
+- Vampire Crawlers Accessibility: "installed, version unknown" (the game folder holds a development build of the mod), update offered.
+- The other nine games are not installed (only leftover folders), shown as "game not found".

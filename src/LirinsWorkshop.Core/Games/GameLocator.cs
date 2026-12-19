@@ -150,9 +150,10 @@ public sealed class GameLocator
             p = p.Replace('/', '\\').TrimEnd('\\');
             if (!roots.Contains(p, StringComparer.OrdinalIgnoreCase)) roots.Add(p);
         }
-        AddRoot(_env.GetRegistryString(@"HKEY_CURRENT_USER\Software\Valve\Steam", "SteamPath"));
+        // InstallPath keeps the real letter case (E:\Steam); SteamPath is often lower case with forward slashes (e:/steam).
         AddRoot(_env.GetRegistryString(@"HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Valve\Steam", "InstallPath"));
         AddRoot(_env.GetRegistryString(@"HKEY_LOCAL_MACHINE\SOFTWARE\Valve\Steam", "InstallPath"));
+        AddRoot(_env.GetRegistryString(@"HKEY_CURRENT_USER\Software\Valve\Steam", "SteamPath"));
 
         var libs = new List<string>();
         void AddLib(string p)
