@@ -43,6 +43,27 @@ public static class FileUtil
         catch (UnauthorizedAccessException) { return null; }
     }
 
+    private sealed record SavedHash(string Path, long Size, DateTime Time, string Hash);
+
+    /// <summary>Loads remembered hashes (so large game files are not hashed again at every start).</summary>
+    public static void LoadHashCache(string file)
+    {
+        try
+        {
+            var list = Json.ReadFile<List<SavedHash>>(file);
+            if (list is null) return;
+            lock (HashCache) foreach (var h in list) HashCache[h.Path] = (h.Size, h.Time, h.Hash);
+        }
+        catch (Exception e) when (e is IOException or System.Text.Json.JsonException) { }
+    }
+
+    public static void SaveHashCache(string file)
+    {
+        List<SavedHash> list;
+        lock (HashCache) list = HashCache.Where(kv => kv.Value.size > 1_000_000).Select(kv => new SavedHash(kv.Key, kv.Value.size, kv.Value.time, kv.Value.hash)).ToList();
+        try { Json.WriteFileAtomic(file, list); } catch (IOException) { }
+    }
+
     /// <summary>Searches a file for a byte sequence without loading it all at once.</summary>
     public static bool FileContains(string path, byte[] needle)
     {

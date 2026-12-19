@@ -276,12 +276,23 @@ public sealed partial class MainForm : BaseForm
 
     private async Task OnFirstShownAsync()
     {
-        var restored = LoadSnapshot() ?? new Dictionary<string, SnapshotRow>(StringComparer.OrdinalIgnoreCase);
-        // Until the first check has run, rows without saved data say "checking" instead of a guess.
-        foreach (var m in ModCatalog.VisibleMods(_index))
-            if (!restored.ContainsKey(m.Id)) restored[m.Id] = new SnapshotRow { Status = L.T("StatusCheckingItem"), Installed = "" };
+        var restored = LoadSnapshot();
         _entries = ModCatalog.VisibleMods(_index).Select(m => new ModEntry { Index = m, Recipe = m.GetRecipe(), Newest = ReleaseSelector.Newest(m, _s.Settings.IncludeTestVersions) }).ToList();
         foreach (var e in _entries) e.IsNew = _s.State.NewModIds.Contains(e.Id, StringComparer.OrdinalIgnoreCase);
+        if (restored is null)
+        {
+            // Very first start: nothing saved yet. Detect games first (local work only, at most 3 seconds) so that the
+            // rows are complete when focus reaches them and screen readers do not read a row twice.
+            var settings = _s.Settings;
+            var state = _s.State;
+            var detect = Task.Run(() => _s.Catalog.Build(_index, settings, state));
+            if (await Task.WhenAny(detect, Task.Delay(3000)) == detect && detect.IsCompletedSuccessfully) _entries = detect.Result;
+            else
+            {
+                restored = new Dictionary<string, SnapshotRow>(StringComparer.OrdinalIgnoreCase);
+                foreach (var m in _entries) restored[m.Id] = new SnapshotRow { Status = L.T("StatusCheckingItem"), Installed = "" };
+            }
+        }
         RefreshListContents(resort: true, snapshot: restored);
         if (_list.Items.Count > 0) { _list.Items[0].Selected = true; _list.Items[0].Focused = true; }
         // The list is already the active control; focusing it again would make screen readers read the row twice.

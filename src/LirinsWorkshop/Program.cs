@@ -74,6 +74,9 @@ public static class Program
         }
         else services.PlanRunner.Elevated = new ElevatedRunner(services).RunAsync;
 
+        var hashCache = Path.Combine(services.Paths.Cache, "hashes.json");
+        FileUtil.LoadHashCache(hashCache);
+
         // An installation interrupted by a crash or power loss is undone before anything else.
         int recovered = PlanExecutor.RecoverInterrupted(services.Paths.Journals);
 
@@ -111,6 +114,7 @@ public static class Program
         }
         Application.Run(form);
         services.SaveState();
+        FileUtil.SaveHashCache(hashCache);
         return 0;
     }
 }
