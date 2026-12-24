@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-24T12:25:12.0234235+00:00",
+  "generated": "2026-12-24T14:20:56.5031237+00:00",
   "origin": "index",
   "owner": "Lirin111",
   "app": {
@@ -1504,6 +1504,113 @@
               "size": 220853,
               "url": "https://github.com/Lirin111/LocoMotive-Accessibility-Mod/releases/download/v1.0.0/LocoMotive-Accessibility-Mod-v1.0.0.zip",
               "sha256": "9c43aa91974f326467b6fcfa073d50845e89b04304b09c933f067aecb536fbe0"
+            }
+          ]
+        }
+      ],
+      "hidden": false,
+      "thunderstorePackages": [],
+      "recipeSchemaVersion": 1,
+      "recipeTooNew": false
+    },
+    {
+      "id": "lsl7-access",
+      "repo": "LSL7Access",
+      "repos": [
+        "LSL7Access"
+      ],
+      "name": "LSL7 Access",
+      "repoDescription": "LSL7 Access: accessibility mod that makes Leisure Suit Larry 7: Love for Sail! fully playable for blind players. Screen reader speech, full keyboard play, audio descriptions, 7 languages. Based on ScummVM. Installer in Releases.",
+      "htmlUrl": "https://github.com/Lirin111/LSL7Access",
+      "defaultBranch": "main",
+      "recipeSource": "workshop.json",
+      "recipe": {
+        "$schema": "https://raw.githubusercontent.com/Lirin111/LirinsWorkshop/main/catalog/workshop.schema.json",
+        "schemaVersion": 1,
+        "id": "lsl7-access",
+        "name": "LSL7 Access",
+        "gameName": "Leisure Suit Larry 7: Love for Sail!",
+        "repo": "LSL7Access",
+        "description": {
+          "en": "Makes Leisure Suit Larry 7: Love for Sail! fully playable for blind players: keyboard-only play, screen reader speech and audio descriptions, in 7 languages. It installs its own modified ScummVM and does not change the game folder.",
+          "pl": "Sprawia, że Leisure Suit Larry 7: Miłość na Fali jest w pełni grywalny dla osób niewidomych: gra tylko z klawiatury, mowa czytnika ekranu i audiodeskrypcja w 7 językach. Instaluje własny, zmodyfikowany ScummVM i nie zmienia folderu gry.",
+          "fr": "Rend Leisure Suit Larry 7: Love for Sail! entièrement jouable pour les joueurs aveugles : jeu uniquement au clavier, synthèse vocale par le lecteur d'écran et audiodescription, en 7 langues. Il installe sa propre version modifiée de ScummVM et ne modifie pas le dossier du jeu.",
+          "zh-Hant": "讓全盲玩家能完整遊玩《Leisure Suit Larry 7: Love for Sail!》：只用鍵盤操作、螢幕閱讀器語音與口述影像，支援 7 種語言。它會安裝自己修改過的 ScummVM，不會更動遊戲資料夾。"
+        },
+        "stores": {
+          "steam": [],
+          "gog": [
+            "1207659174"
+          ],
+          "epic": []
+        },
+        "gameCheck": {
+          "anyOf": [
+            [
+              "RESSCI.000",
+              "RESMAP.000"
+            ]
+          ]
+        },
+        "asset": {
+          "include": [
+            "LSL7Access-v*.zip"
+          ],
+          "exclude": [
+            "*source*"
+          ]
+        },
+        "install": {
+          "type": "setup",
+          "setup": {
+            "path": "LSL7Access-Setup.exe",
+            "silentArgs": null,
+            "successExitCodes": [
+              0
+            ],
+            "uninstall": {
+              "method": "registry",
+              "registryKey": "LSL7Access",
+              "successExitCodes": [
+                0
+              ]
+            }
+          }
+        },
+        "installedCheck": {
+          "registryKey": "LSL7Access"
+        },
+        "processNames": [
+          "scummvm"
+        ],
+        "notes": {
+          "en": "LSL7 Access is started from its own shortcut, Play LSL7 Access, in the Start menu or on the desktop, not from GOG.",
+          "pl": "LSL7 Access uruchamia się z własnego skrótu Larry 7 - Miłość na fali (dostępny) w menu Start lub na pulpicie, a nie z GOG.",
+          "fr": "LSL7 Access se lance depuis son propre raccourci, Jouer à LSL7 Access, dans le menu Démarrer ou sur le Bureau, et non depuis GOG.",
+          "zh-Hant": "請從開始功能表或桌面上的「Play LSL7 Access」捷徑啟動，而不是從 GOG 啟動。"
+        },
+        "readme": "README.html",
+        "playable": false
+      },
+      "releases": [
+        {
+          "tag": "v1.0",
+          "name": "LSL7 Access 1.0",
+          "date": "2026-12-24T13:38:47+00:00",
+          "prerelease": false,
+          "notes": "LSL7 Access 1.0 is the first release. It makes Leisure Suit Larry 7: Love for Sail! fully playable for blind players, with the keyboard only and your screen reader.\n\nWhat is in it:\n- Every line of dialogue and narration is spoken with the speaker's name, and each location's name is spoken when you enter it.\n- Every hotspot, person and exit is reachable with the arrow keys, with a direction from Larry and the game's own verb menus.\n- The inventory, conversations, the typed verb and topic boxes, the menu bar, the option screens, the ship map and all the contests work from the keyboard.\n- Cutscenes and movies have audio descriptions, spoken only in the pauses between voiced lines. D describes the current location, Shift+D the focused character.\n- English, German, French, Spanish, Italian, Polish and Russian, chosen automatically from your copy of the game. The read-me and the installer are in all seven languages.\n\nHow to install: download LSL7Access-v1.0.zip, unpack it and run LSL7Access-Setup.exe. Choose the language, check the game folder (the GOG edition is found automatically) and choose where to install. Start the game with the shortcut it creates. Your game folder is not changed.\n\nThe second download, LSL7Access-v1.0-source.zip, is the complete source code of the program, offered as the GNU General Public License requires. You do not need it to play.\n\n---\n\nLSL7 Access 1.0 to pierwsze wydanie. Sprawia, że Leisure Suit Larry 7: Miłość na Fali jest w pełni grywalny dla osób niewidomych, tylko z klawiatury i z czytnikiem ekranu.\n\nInstalacja: pobierz LSL7Access-v1.0.zip, rozpakuj i uruchom LSL7Access-Setup.exe. Wybierz język, sprawdź folder gry (wydanie GOG zostaje znalezione samo) i wybierz miejsce instalacji. Uruchamiaj grę utworzonym skrótem. Folder gry nie jest zmieniany.\n\nDrugi plik, LSL7Access-v1.0-source.zip, to pełny kod źródłowy programu, udostępniony zgodnie z licencją GNU GPL. Nie jest potrzebny do gry.\n",
+          "assets": [
+            {
+              "name": "LSL7Access-v1.0-source.zip",
+              "size": 282294131,
+              "url": "https://github.com/Lirin111/LSL7Access/releases/download/v1.0/LSL7Access-v1.0-source.zip",
+              "sha256": "170aef06b7b86ff8c0b23bbb827b74f9b4863fa009ad4c2774f6617e9dcd9222"
+            },
+            {
+              "name": "LSL7Access-v1.0.zip",
+              "size": 71462812,
+              "url": "https://github.com/Lirin111/LSL7Access/releases/download/v1.0/LSL7Access-v1.0.zip",
+              "sha256": "dfdc7f7ada3ed1c9f950e7cb6b88e79d0319504d2659105dfd657094b2ec9a5c"
             }
           ]
         }
