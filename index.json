@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-19T20:44:52.9243976+00:00",
+  "generated": "2026-12-24T12:25:12.0234235+00:00",
   "origin": "index",
   "owner": "Lirin111",
   "app": {
@@ -418,6 +418,11 @@
           "knownHashes": [
             {
               "file": "A11y/GibbousAccess.dll",
+              "sha256": "42a6606ca9465ffa781f0bd5b28a31b47fe2b67931005a768ed2e95db25bea94",
+              "version": "1.0.3"
+            },
+            {
+              "file": "A11y/GibbousAccess.dll",
               "sha256": "2c47a7ee9247a10abd2bca474c0bf0f0175912429a1b8bf6366643bff2f9a941",
               "version": "1.0.2"
             },
@@ -439,6 +444,21 @@
         "readme": "Gibbous accessibility readme.html"
       },
       "releases": [
+        {
+          "tag": "v1.0.3",
+          "name": "Gibbous Access 1.0.3",
+          "date": "2026-12-24T11:29:52+00:00",
+          "prerelease": false,
+          "notes": "New in 1.0.3:\n\n- Options: the game's two effects switches (effects off, and shadows and effects off) exclude each other, so turning one on turns the other off. The mod now says so at once, for example \"on. Disable effects: off\", so it is clear which one is active. Thanks to the player who reported it.\n- Options: the game's note that a change needs a restart of the game is now read when it appears.\n- The readme explains the two effects switches in all 14 languages.\n\nDownload GibbousAccess-1.0.3.zip. It contains GibbousAccessSetup.exe (the installer: it finds the game in your Steam libraries, installs the mod and can remove it), Gibbous accessibility readme.html (the manual in all 14 languages of the game) and THIRD-PARTY-NOTICES.txt. Close the game, run the installer and choose Install; to update, just install again.\n",
+          "assets": [
+            {
+              "name": "GibbousAccess-1.0.3.zip",
+              "size": 1708070,
+              "url": "https://github.com/Lirin111/GibbousAccess/releases/download/v1.0.3/GibbousAccess-1.0.3.zip",
+              "sha256": "7384b2612c6ce5eb96355f419d79b2a12afd1be10c271903bb36f21090f5ce7d"
+            }
+          ]
+        },
         {
           "tag": "v1.0.2",
           "name": "Gibbous Access 1.0.2",
@@ -1837,6 +1857,39 @@
       "hidden": false,
       "thunderstorePackages": [],
       "recipeSchemaVersion": 1,
+      "recipeTooNew": false
+    },
+    {
+      "id": "pillars-of-the-earth-accessibility",
+      "repo": "pillars-of-the-earth-accessibility",
+      "repos": [
+        "pillars-of-the-earth-accessibility"
+      ],
+      "name": "pillars-of-the-earth-accessibility",
+      "repoDescription": "Accessibility mod for Ken Follett's The Pillars of the Earth: screen reader speech, full keyboard and controller control, and audio descriptions in ten languages.",
+      "htmlUrl": "https://github.com/Lirin111/pillars-of-the-earth-accessibility",
+      "defaultBranch": "main",
+      "recipeSource": "none",
+      "releases": [
+        {
+          "tag": "v1.0",
+          "name": "1.0",
+          "date": "2026-12-24T11:25:13+00:00",
+          "prerelease": false,
+          "notes": "First release of the Pillars of the Earth Accessibility Mod.\n\nThe zip contains:\n- PillarsAccessibilitySetup.exe: the installer. Close the game, run it, and press Install. It finds the game on its own.\n- readme.html: the full guide in all ten languages, with a language picker at the top.\n\nWhat is included:\n- Screen reader speech for everything on screen: spoken lines with the speaker's name, film subtitles, menus, options, saves, the book screens, documents, summaries and credits.\n- Full keyboard and controller control of places, the inventory, dialogues, menus, maps and the book.\n- Audio descriptions of films, cutscenes, places (D) and characters (Shift+D) in all ten languages of the game.\n- Manual timing games with a guide tone: press Enter when the tone is at its highest.\n- F2 switches the reading of dialogue lines off or on; R repeats the last line.\n\nRequires the normal Windows version of the game from Steam and a screen reader (or the Windows speech voice).\n",
+          "assets": [
+            {
+              "name": "PillarsOfTheEarthAccessibility-1.0.zip",
+              "size": 2272675,
+              "url": "https://github.com/Lirin111/pillars-of-the-earth-accessibility/releases/download/v1.0/PillarsOfTheEarthAccessibility-1.0.zip",
+              "sha256": "f361542c4311f28de1bd2ed796ddfead6c9a246fa4ae89cc9f29306f626f9f9e"
+            }
+          ]
+        }
+      ],
+      "hidden": false,
+      "thunderstorePackages": [],
+      "recipeSchemaVersion": 0,
       "recipeTooNew": false
     },
     {
