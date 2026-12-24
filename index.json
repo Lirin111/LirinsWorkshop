@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-24T14:20:56.5031237+00:00",
+  "generated": "2026-12-24T15:21:14.5120524+00:00",
   "origin": "index",
   "owner": "Lirin111",
   "app": {
@@ -2216,6 +2216,114 @@
               "size": 147297,
               "url": "https://github.com/Lirin111/Slots-and-daggers-access/releases/download/v1.0.0/SlotsAndDaggers-Accessibility-v1.0.0.zip",
               "sha256": "60ed1460a04b34a7cb013f0802b629ddd1057ba1354346a2f3dfa6a868360ea7"
+            }
+          ]
+        }
+      ],
+      "hidden": false,
+      "thunderstorePackages": [],
+      "recipeSchemaVersion": 1,
+      "recipeTooNew": false
+    },
+    {
+      "id": "streets-of-rage-4-access",
+      "repo": "StreetsOfRage4Access",
+      "repos": [
+        "StreetsOfRage4Access"
+      ],
+      "name": "Streets of Rage 4 Access",
+      "repoDescription": "Streets of Rage 4 Access: accessibility mod that makes Streets of Rage 4 playable for blind players. Screen reader speech, stereo sound cues, attack warnings, keyboard and controller, audio descriptions, 12 languages. Installer in Releases.",
+      "htmlUrl": "https://github.com/Lirin111/StreetsOfRage4Access",
+      "defaultBranch": "main",
+      "recipeSource": "workshop.json",
+      "recipe": {
+        "$schema": "https://raw.githubusercontent.com/Lirin111/LirinsWorkshop/main/catalog/workshop.schema.json",
+        "schemaVersion": 1,
+        "id": "streets-of-rage-4-access",
+        "name": "Streets of Rage 4 Access",
+        "gameName": "Streets of Rage 4",
+        "repo": "StreetsOfRage4Access",
+        "description": {
+          "en": "Makes Streets of Rage 4 playable for blind players: screen reader speech, stereo sound cues, attack warnings, keyboard and controller play, audio descriptions, 12 languages.",
+          "pl": "Sprawia, że Streets of Rage 4 jest grywalny dla osób niewidomych: mowa czytnika ekranu, stereofoniczne sygnały dźwiękowe, ostrzeżenia przed atakami, gra klawiaturą i padem, audiodeskrypcja, 12 języków.",
+          "fr": "Rend Streets of Rage 4 jouable pour les joueurs aveugles : synthèse vocale par le lecteur d'écran, repères sonores en stéréo, alertes d'attaque, jeu au clavier et à la manette, audiodescription, 12 langues.",
+          "zh-Hant": "讓全盲玩家能遊玩《怒之鐵拳4》：螢幕閱讀器語音、立體聲音效提示、攻擊警告、鍵盤與手把操作、口述影像，支援 12 種語言。"
+        },
+        "stores": {
+          "steam": [
+            "985890"
+          ],
+          "gog": [],
+          "epic": []
+        },
+        "gameCheck": {
+          "anyOf": [
+            [
+              "x64/SOR4.exe"
+            ]
+          ]
+        },
+        "gameExe": "x64/SOR4.exe",
+        "asset": {
+          "include": [
+            "StreetsOfRage4Access-*.zip"
+          ],
+          "exclude": []
+        },
+        "install": {
+          "type": "setup",
+          "setup": {
+            "path": "StreetsOfRage4AccessSetup.exe",
+            "silentArgs": "\"/install={gameDir}\" \"/log={logFile}\" /lang={lang}",
+            "languageMap": {
+              "en": "en",
+              "pl": "en",
+              "fr": "fr",
+              "zh-Hant": "zt"
+            },
+            "successExitCodes": [
+              0
+            ],
+            "uninstall": {
+              "method": "setupArgs",
+              "args": "\"/uninstall={gameDir}\"",
+              "successExitCodes": [
+                0
+              ]
+            }
+          }
+        },
+        "installedCheck": {
+          "files": [
+            "x64/bcrypt.dll",
+            "x64/A11y/SoR4Access.dll"
+          ],
+          "knownHashes": [
+            {
+              "file": "x64/A11y/SoR4Access.dll",
+              "sha256": "2e40751cf0578ba90494b424e559c6084382fe441cc55c7afe8440f6bf93c971",
+              "version": "1.0.7"
+            }
+          ]
+        },
+        "processNames": [
+          "SOR4"
+        ],
+        "readme": "readme.html"
+      },
+      "releases": [
+        {
+          "tag": "v1.0.7",
+          "name": "Streets of Rage 4 Access 1.0.7",
+          "date": "2026-12-24T14:25:12+00:00",
+          "prerelease": false,
+          "notes": "First public release. It makes Streets of Rage 4 (Steam) playable for blind players, with the keyboard or a controller: screen reader speech, stereo sound cues, attack warnings and audio descriptions, in all 12 languages of the game.\n\nDownload StreetsOfRage4Access-1.0.7.zip. It contains:\n\n- StreetsOfRage4AccessSetup.exe: the installer, a single file. It finds the game in Steam, installs the mod and can remove it again. If it does not find your game, type the game folder or choose Browse.\n- readme.html: the manual in all 12 languages, with the language choice at the top.\n\nClose the game, run the installer, choose Install, then start the game from Steam as usual. To update later, just install again; your settings are kept.\n\nIf Windows says that it protected your PC, choose \"More info\", then \"Run anyway\". This appears because the installer has no paid signature.\n",
+          "assets": [
+            {
+              "name": "StreetsOfRage4Access-1.0.7.zip",
+              "size": 9568377,
+              "url": "https://github.com/Lirin111/StreetsOfRage4Access/releases/download/v1.0.7/StreetsOfRage4Access-1.0.7.zip",
+              "sha256": "89ccac50b7405ce063bc8a68f53217207898f8b7fd507a7d28bbd12cfab4f94c"
             }
           ]
         }
