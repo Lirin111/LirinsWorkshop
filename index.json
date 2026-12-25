@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-24T15:21:14.5120524+00:00",
+  "generated": "2026-12-25T00:37:39.3322473+00:00",
   "origin": "index",
   "owner": "Lirin111",
   "app": {
@@ -1678,10 +1678,10 @@
             "uninstall": {
               "method": "manual",
               "instructions": {
-                "en": "This mod has no uninstaller. To remove it, use Steam: in your library open the properties of MARVEL Cosmic Invasion, go to Installed Files and choose Verify integrity of game files. The mod's files that stay in the folder are not used any more.",
-                "pl": "Ten mod nie ma deinstalatora. Aby go usunąć, użyj Steama: w bibliotece otwórz właściwości MARVEL Cosmic Invasion, przejdź do Zainstalowanych plików i wybierz Sprawdź spójność plików gry. Pliki moda, które zostaną w folderze, nie będą już używane.",
-                "fr": "Ce mod n'a pas de programme de désinstallation. Pour le retirer, utilisez Steam : dans votre bibliothèque, ouvrez les propriétés de MARVEL Cosmic Invasion, allez dans Fichiers installés et choisissez Vérifier l'intégrité des fichiers du jeu. Les fichiers du mod qui restent dans le dossier ne sont plus utilisés.",
-                "zh-Hant": "這個模組沒有解除安裝程式。若要移除，請使用 Steam：在收藏庫中開啟 MARVEL Cosmic Invasion 的內容，前往「已安裝檔案」，選擇「驗證遊戲檔案完整性」。留在資料夾中的模組檔案將不再被使用。"
+                "en": "Run MCIAccessibilityInstaller.exe and choose Uninstall. It restores the original Game.exe and removes the mod files. You can also use Steam: open the properties of MARVEL Cosmic Invasion, go to Installed Files and choose Verify integrity of game files.",
+                "pl": "Uruchom MCIAccessibilityInstaller.exe i wybierz Uninstall. Przywraca on oryginalny Game.exe i usuwa pliki moda. Możesz też użyć Steama: otwórz właściwości MARVEL Cosmic Invasion, przejdź do Zainstalowanych plików i wybierz Sprawdź spójność plików gry.",
+                "fr": "Lancez MCIAccessibilityInstaller.exe et choisissez Uninstall. Il restaure le Game.exe d'origine et supprime les fichiers du mod. Vous pouvez aussi utiliser Steam : ouvrez les propriétés de MARVEL Cosmic Invasion, allez dans Fichiers installés et choisissez Vérifier l'intégrité des fichiers du jeu.",
+                "zh-Hant": "執行 MCIAccessibilityInstaller.exe 並選擇 Uninstall。它會還原原始的 Game.exe 並刪除模組檔案。也可以使用 Steam：開啟 MARVEL Cosmic Invasion 的內容，前往「已安裝檔案」，選擇「驗證遊戲檔案完整性」。"
               }
             }
           }
@@ -1695,6 +1695,11 @@
               "file": "AccessibilityMod.dll",
               "sha256": "fac6a96d6d2ae579489068c4ecc5ccfd931e507cf7096be7f54d3894cda443d7",
               "version": "1.0.0"
+            },
+            {
+              "file": "AccessibilityMod.dll",
+              "sha256": "cc032ab14c838e0e45e192aa6fe6b39d248bf821a085fd568b8e9920817b96bd",
+              "version": "1.1.0"
             }
           ],
           "activeChecks": [
@@ -1711,6 +1716,33 @@
         "readme": "https://github.com/Lirin111/MarvelCosmicInvasion-Accessibility#readme"
       },
       "releases": [
+        {
+          "tag": "v1.1.0",
+          "name": "MARVEL Cosmic Invasion – Accessibility Mod 1.1.0",
+          "date": "2026-12-24T23:53:55+00:00",
+          "prerelease": false,
+          "notes": "Download **MCIAccessibilityInstaller.exe** below (or the zip, which also contains the full guide). Close the game, run the installer and choose Install. The guide, **README.html**, is available in all 13 game languages with a language selector at the top.\n\n## What's new in 1.1.0\n\n### The Siege of Castle Doom (DLC) – full support\n- Castle Doom menu, Progression statistics and Reed's Lab.\n- How to Play tutorial, welcome and launch tips.\n- The vote before each run: cards, descriptions, your vote and the results.\n- Doors: what each door offers, and the door type plus the button to enter when you stand in front of one.\n- Rifts, events with countdowns and hits taken, the Siege Gauge and Stabilizer charging.\n- Perk selection and equipment (found, picked up, charging, ready, used).\n- Run status in the pause menu, the failure reason and the results screen.\n- New audio cues for open doors, equipment, batteries and ammo.\n\n### Languages\n- The mod now speaks in the game's language: English, French, Japanese, German, Simplified Chinese, Spanish (Spain and Latin America), Italian, Brazilian Portuguese, Korean, Traditional Chinese, Russian and Ukrainian.\n\n### Improvements\n- Hero details on the character select screen are read right after the name.\n- Credits are read line by line as they roll.\n- Cosmic Matrix: cubes owned is read on the centre cube, on every locked cube and after each unlock.\n- Menu items are read with their descriptions, and each screen reads the focused item when it opens.\n- Dialogue uses the characters' real names; picked-up items use real names.\n- Button names are read correctly during gameplay, including with Steam Input.\n- Wall cues play only when you are about to touch a wall.\n- Audio cues play only during real gameplay: silent in menus, pause, cutscenes, pop-ups, tutorials, perk selection and results.\n- Your own WAV files in `accessibility\\sounds` now replace the built-in sounds.\n\n### Installer\n- Finds the game in every Steam library folder.\n- New **Uninstall** button: restores the original Game.exe and removes the mod.\n- Checks that the game is closed, and copies the guide to the game folder.\n",
+          "assets": [
+            {
+              "name": "MarvelCosmicInvasion-AccessibilityMod-v1.1.0.zip",
+              "size": 6806719,
+              "url": "https://github.com/Lirin111/MarvelCosmicInvasion-Accessibility/releases/download/v1.1.0/MarvelCosmicInvasion-AccessibilityMod-v1.1.0.zip",
+              "sha256": "dd0c939ce1a8aae4cc447891355a856a0773a0cf3ce5b156807b15b25e52ba2f"
+            },
+            {
+              "name": "MCIAccessibilityInstaller.exe",
+              "size": 11172864,
+              "url": "https://github.com/Lirin111/MarvelCosmicInvasion-Accessibility/releases/download/v1.1.0/MCIAccessibilityInstaller.exe",
+              "sha256": "3f50860dd86f386a52afe405492f50b0378911cde8cf71b15deedef6b3144773"
+            },
+            {
+              "name": "README.html",
+              "size": 126299,
+              "url": "https://github.com/Lirin111/MarvelCosmicInvasion-Accessibility/releases/download/v1.1.0/README.html",
+              "sha256": "a879314ff29d32ea38ba75f8aaf52edefaab0d78159bd321013c832622468b6a"
+            }
+          ]
+        },
         {
           "tag": "v1.0.0",
           "name": "MARVEL Cosmic Invasion – Accessibility Mod",
