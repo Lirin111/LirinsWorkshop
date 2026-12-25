@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-25T00:37:39.3322473+00:00",
+  "generated": "2026-12-25T11:20:29.4871118+00:00",
   "origin": "index",
   "owner": "Lirin111",
   "app": {
@@ -2010,6 +2010,21 @@
       "defaultBranch": "main",
       "recipeSource": "none",
       "releases": [
+        {
+          "tag": "v1.0.1",
+          "name": "1.0.1",
+          "date": "2026-12-25T11:05:44+00:00",
+          "prerelease": false,
+          "notes": "Bug fix release.\n\nFixed: in the settings, after changing the resolution (Graphics) or a language (Language), the question asking whether to apply the change could not be answered with Enter and kept coming back. Now you hear the new value, then the question, then \"Yes\". Enter applies the change; Down and Enter chooses No; Escape cancels.\n\nThe zip contains:\n- PillarsAccessibilitySetup.exe: the installer. If you already have version 1.0, close the game, run the new setup and press Install.\n- readme.html: the full guide in all ten languages.\n",
+          "assets": [
+            {
+              "name": "PillarsOfTheEarthAccessibility-1.0.1.zip",
+              "size": 2273270,
+              "url": "https://github.com/Lirin111/pillars-of-the-earth-accessibility/releases/download/v1.0.1/PillarsOfTheEarthAccessibility-1.0.1.zip",
+              "sha256": "9fc2fabb3de917832e0afe56f6c59971c6309779ef9d5256b203ee4fbe7bd75d"
+            }
+          ]
+        },
         {
           "tag": "v1.0",
           "name": "1.0",
