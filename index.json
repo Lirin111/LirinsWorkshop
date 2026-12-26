@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-25T11:20:29.4871118+00:00",
+  "generated": "2026-12-26T05:20:46.2436931+00:00",
   "origin": "index",
   "owner": "Lirin111",
   "app": {
@@ -2348,6 +2348,11 @@
           "knownHashes": [
             {
               "file": "x64/A11y/SoR4Access.dll",
+              "sha256": "03c9ef09456e728fefe4827f0a16c771faf4b41775bac5c2ddfe4ac8efd36cc7",
+              "version": "1.0.8"
+            },
+            {
+              "file": "x64/A11y/SoR4Access.dll",
               "sha256": "2e40751cf0578ba90494b424e559c6084382fe441cc55c7afe8440f6bf93c971",
               "version": "1.0.7"
             }
@@ -2359,6 +2364,21 @@
         "readme": "readme.html"
       },
       "releases": [
+        {
+          "tag": "v1.0.8",
+          "name": "Streets of Rage 4 Access 1.0.8",
+          "date": "2026-12-26T05:18:28+00:00",
+          "prerelease": false,
+          "notes": "Fix for players whose game stayed silent after installing the mod.\r\n\r\nOn some versions of Windows the mod may never have been started: the game said nothing and there was no a11y.log. Version 1.0.8 adds a second way to start the mod.\r\n\r\nIf this happened to you, or if you already have an older version: close the game, run StreetsOfRage4AccessSetup.exe from this release and choose Install. You do not need to uninstall first, and your settings are kept.\r\n\r\nIf the game is still silent, please open an issue with your Windows version (press Windows+R, type winver, press Enter) and the file x64\\A11y\\loader.log from the game folder, or say that there is no such file.\r\n\r\nThe zip contains the setup and readme.html, the manual in all 12 languages of the game.\r\n",
+          "assets": [
+            {
+              "name": "StreetsOfRage4Access-1.0.8.zip",
+              "size": 9629357,
+              "url": "https://github.com/Lirin111/StreetsOfRage4Access/releases/download/v1.0.8/StreetsOfRage4Access-1.0.8.zip",
+              "sha256": "93d351175c2714348842d2e72d852a5059a123c2a7b3004c118074fb8d890ec6"
+            }
+          ]
+        },
         {
           "tag": "v1.0.7",
           "name": "Streets of Rage 4 Access 1.0.7",
